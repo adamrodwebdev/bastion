@@ -218,6 +218,11 @@ export class PlaygamaAdService extends AdService {
     this.#send(won ? 'level_completed' : 'level_failed');
   }
 
+  /** A second chance: the level goes on, so the next start is `level_resumed`, not `level_started`. */
+  levelRevived() {
+    this.#inLevel = true;
+  }
+
   _showInterstitial(pause) {
     const ads = this.#bridge?.advertisement;
     if (!ads || !this.#canShow(ads.isInterstitialSupported === true)) return Promise.resolve(false);

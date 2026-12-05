@@ -178,3 +178,32 @@ describe('Playgama: the language comes from the portal only (rule 3.4.2)', () =>
     });
   }
 });
+
+describe('Playgama: the level messages follow the level', () => {
+  test('a level played then lost sends level_started, then level_failed', async () => {
+    const bridge = fakeBridge();
+    const ads = await started(bridge);
+    ads.gameplayStart();
+    ads.levelEnded(false);
+    assert.deepEqual(bridge.messages, ['level_started', 'level_failed']);
+  });
+
+  test('a second chance after a defeat resumes the level (regression: it sent level_started)', async () => {
+    const bridge = fakeBridge();
+    const ads = await started(bridge);
+    ads.gameplayStart();
+    ads.levelEnded(false);
+    ads.levelRevived();
+    ads.gameplayStart();
+    assert.deepEqual(bridge.messages, ['level_started', 'level_failed', 'level_resumed']);
+  });
+
+  test('the next level after a defeat without a second chance starts afresh', async () => {
+    const bridge = fakeBridge();
+    const ads = await started(bridge);
+    ads.gameplayStart();
+    ads.levelEnded(false);
+    ads.gameplayStart();
+    assert.equal(bridge.messages.at(-1), 'level_started');
+  });
+});

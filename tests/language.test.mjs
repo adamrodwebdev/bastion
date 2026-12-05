@@ -43,7 +43,7 @@ describe('readLanguageTag: a language tag from the address, the browser or a por
 });
 
 describe('I18nService#match: the language the game has for a tag', () => {
-  const i18n = new I18nService(LOADERS, LANGUAGE_NAMES, 'en');
+  const i18n = new I18nService(LOADERS, LANGUAGE_NAMES);
   for (const [tag, code] of [
     ['fr-CA', 'fr'],
     ['EN_gb', 'en'],
@@ -82,7 +82,7 @@ describe('I18nService: names that are not languages (regressions)', () => {
   for (const name of ['constructor', '__proto__']) {
     test(`?lang=${name} keeps every text translated`, async () => {
       openedAt(`?lang=${name}`);
-      const i18n = new I18nService(LOADERS, LANGUAGE_NAMES, 'en');
+      const i18n = new I18nService(LOADERS, LANGUAGE_NAMES);
       const code = i18n.detect(null);
       assert.ok(Object.keys(LANGUAGE_NAMES).includes(code), `detected ${code}`);
       await i18n.setLocale(code);
@@ -90,11 +90,38 @@ describe('I18nService: names that are not languages (regressions)', () => {
     });
 
     test(`a language list offering "${name}" changes nothing`, async () => {
-      const i18n = new I18nService(LOADERS, LANGUAGE_NAMES, 'en');
+      const i18n = new I18nService(LOADERS, LANGUAGE_NAMES);
       await i18n.setLocale('fr');
       await i18n.setLocale(name);
       assert.equal(i18n.locale, 'fr');
       assert.notEqual(i18n.t('settings.title'), 'settings.title');
     });
   }
+});
+
+describe('I18nService: the page around the game', () => {
+  /** A page as the game finds it: a title and a language, and no search tags. */
+  function withPage(run) {
+    const page = { title: 'Bastion Tower Defense', documentElement: { lang: 'en' }, querySelector: () => null };
+    const real = Object.getOwnPropertyDescriptor(globalThis, 'document');
+    Object.defineProperty(globalThis, 'document', { value: page, configurable: true });
+    return run(page).finally(() => {
+      if (real) Object.defineProperty(globalThis, 'document', real);
+      else delete globalThis.document;
+    });
+  }
+
+  test("our own site: the title follows the player's language", () =>
+    withPage(async (page) => {
+      await new I18nService(LOADERS, LANGUAGE_NAMES).setLocale('fr');
+      assert.equal(page.documentElement.lang, 'fr');
+      assert.notEqual(page.title, 'Bastion Tower Defense');
+    }));
+
+  test('a portal page keeps the title of its listing (regression: it took the site title)', () =>
+    withPage(async (page) => {
+      await new I18nService(LOADERS, LANGUAGE_NAMES, { pageMeta: false }).setLocale('fr');
+      assert.equal(page.documentElement.lang, 'fr');
+      assert.equal(page.title, 'Bastion Tower Defense');
+    }));
 });
