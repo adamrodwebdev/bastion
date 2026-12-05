@@ -117,9 +117,7 @@ export class BallistaTower extends Tower {
     const dy = Math.sin(this.angle);
     const ex = this.x + dx * this.range;
     const ey = this.y + dy * this.range;
-    game.addEffect(
-      new Effect('beam', { x: this.x, y: this.y, x2: ex, y2: ey, ttl: 0.2, color: this.constructor.color }),
-    );
+    game.addEffect(new Effect('beam', { x: this.x, y: this.y, x2: ex, y2: ey, ttl: 0.2, color: this.kind.color }));
     for (const e of game.enemies) {
       if (!this.canHit(e)) continue;
       const t = (e.x - this.x) * dx + (e.y - this.y) * dy;
@@ -206,7 +204,7 @@ export class StormTower extends Tower {
           x2: current.x,
           y2: current.y,
           ttl: 0.18,
-          color: this.constructor.color,
+          color: this.kind.color,
         }),
       );
       const p = this.buildPayload(game);
@@ -250,6 +248,7 @@ export class BarracksTower extends Tower {
   ];
   static elite = { soldiers: 3, hp: 320, dps: 26, armor: 0.4, respawn: 5, range: 3.0, knights: true };
 
+  /** @param {ConstructorParameters<typeof Tower>} args */
   constructor(...args) {
     super(...args);
     this.soldiers = [];

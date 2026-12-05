@@ -459,8 +459,11 @@ export const TEMPLATES = Object.freeze(
  * Mirrors a layout.
  * @param {Array<Array<[number,number]>>} paths
  * @param {{x?:boolean, y?:boolean}} flip
+ * @returns {Array<Array<[number,number]>>}
  */
 export function transform(paths, { x = false, y = false } = {}) {
   const { cols, rows } = GRID;
-  return paths.map((wp) => wp.map(([c, r]) => [x ? cols - 1 - c : c, y ? rows - 1 - r : r]));
+  return paths.map((wp) =>
+    wp.map(([c, r]) => /** @type {[number,number]} */ ([x ? cols - 1 - c : c, y ? rows - 1 - r : r])),
+  );
 }

@@ -27,7 +27,14 @@ export const store = reactive({
   /** Bumped on every progress change: computed properties read it to refresh. */
   progressTick: 0,
   savedGame: null,
-  game: { levelNumber: 1, resume: false, key: 0, track: 'solo', loadout: [] },
+  /** The game to play: a campaign level, or a training lesson (`training`: 't1'…). */
+  game: /** @type {{levelNumber: number, resume: boolean, key: number, track: string, loadout: string[], training?: string}} */ ({
+    levelNumber: 1,
+    resume: false,
+    key: 0,
+    track: 'solo',
+    loadout: [],
+  }),
   duel: { key: 0, arena: 1 },
   toasts: [],
   adBusy: false,

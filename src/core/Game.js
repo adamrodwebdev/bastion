@@ -19,6 +19,10 @@ import { isReadSnapshot, readGameSnapshot } from './GameSnapshot.js';
 /**
  * Bonuses coming from the workshop (see progression/UpgradeCatalog.js).
  * Multipliers default to 1, flat bonuses to 0.
+ * @typedef {{startGold: number, lives: number, physical: number, magic: number, fire: number, splash: number,
+ *   soldierHp: number, soldierDamage: number, towerCost: number, sellRatio: number, powerCooldown: number,
+ *   income: number, elite: string[], powerSlots?: number}} Mods
+ * @type {Readonly<Mods>}
  */
 export const DEFAULT_MODS = Object.freeze({
   startGold: 0,

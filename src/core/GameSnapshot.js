@@ -152,7 +152,8 @@ function readPlayers(snap) {
   players.forEach((player, i) => {
     readNumber(player.id, { min: i + 1, max: i + 1, integer: true }, `currentGame.players[${i}].id`);
   });
-  return players;
+  // The reader hands back a frozen list; the game keeps a list of its own.
+  return [...players];
 }
 
 /**

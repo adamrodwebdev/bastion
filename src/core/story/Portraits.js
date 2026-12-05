@@ -27,7 +27,7 @@ const cache = new Map();
 /**
  * Decodes a portrait into RGBA pixels (cached).
  * @param {string} id
- * @returns {{w:number, h:number, pixels:Uint8ClampedArray}}
+ * @returns {{w:number, h:number, pixels:Uint8ClampedArray<ArrayBuffer>}}
  */
 export function decodePortrait(id) {
   if (!CHARACTERS[id]) throw new Error(`Unknown portrait: ${id}`);

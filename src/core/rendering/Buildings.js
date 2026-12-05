@@ -892,7 +892,7 @@ export class BuildingCache {
  * @param {object} t tower
  * @param {number} time seconds
  * @param {number} aim screen-space aim angle (radians)
- * @param {(hex:string)=>string} [ownerColor]
+ * @param {{reduced?: boolean, banner?: string | null}} [options] `banner`: the owner's colour (two players)
  */
 export function drawLive(ctx, t, time, aim, { reduced = false, banner: bannerColor = null } = {}) {
   const level = t.level;
@@ -1194,6 +1194,7 @@ function archerFigure(ctx, kick, elite) {
 
 /** Layered flickering flames (brazier, burning ground). */
 export function flames(ctx, x, y, size, time, reduced) {
+  /** @type {Array<[string, number]>} */
   const layers = [
     ['rgba(255,90,20,0.9)', 1],
     ['rgba(255,170,40,0.95)', 0.68],

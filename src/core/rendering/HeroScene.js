@@ -13,6 +13,7 @@ import { tree, banner } from './props.js';
 
 const W = 8;
 const H = 3.6;
+/** @type {ReadonlyArray<[string, number]>} */
 const ARMY = [
   ['grunt', 0.26],
   ['grunt', 0.26],

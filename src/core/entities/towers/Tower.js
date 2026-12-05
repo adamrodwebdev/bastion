@@ -15,18 +15,32 @@ import { DAMAGE } from '../../config/damage.js';
  * `targets` says what the tower can hit: 'ground', 'air', 'both' or 'none'
  * (support towers). Invisible enemies can only be targeted once revealed.
  */
+/**
+ * Stats of one tower level: each tower uses the fields it needs.
+ * @typedef {{damage?: number, range?: number, fireRate?: number, splash?: number, shots?: number,
+ *   minRange?: number, slow?: number, slowDuration?: number, freezeChance?: number, stun?: number,
+ *   burn?: number, ground?: boolean, chains?: number, line?: boolean, soldiers?: number, hp?: number,
+ *   dps?: number, armor?: number, respawn?: number, knights?: boolean, rangeBuff?: number, crit?: number,
+ *   income?: number}} TowerStats
+ */
+
 export class Tower extends Entity {
   static type = 'tower';
   static cost = 50;
   static color = '#888';
+  /** @type {string} */
   static targets = 'both';
+  /** @type {string} */
   static dtype = DAMAGE.PHYSICAL;
   /** 'attack' | 'barracks' | 'support' | 'economy' (UI grouping). */
+  /** @type {string} */
   static category = 'attack';
+  /** @type {{speed: number, size: number, kind: string, arc: number} | undefined} */
   static projectile = { speed: 8, size: 0.09, kind: 'ball', arc: 0 };
   /** One entry per normal level (1 to 3). */
+  /** @type {TowerStats[]} */
   static levels = [{ damage: 10, range: 2.5, fireRate: 1 }];
-  /** Mastery level stats (level 4), or null. */
+  /** Mastery level stats (level 4), or null. @type {TowerStats | null} */
   static elite = null;
 
   /**
@@ -38,7 +52,7 @@ export class Tower extends Entity {
     super(col + 0.5, row + 0.5);
     this.col = col;
     this.row = row;
-    this.type = this.constructor.type;
+    this.type = /** @type {typeof Tower} */ (this.constructor).type;
     this.owner = owner;
     this.eliteUnlocked = eliteUnlocked;
     this.priceFactor = priceFactor;
@@ -54,13 +68,18 @@ export class Tower extends Entity {
     this.targeting = createTargeting('first');
   }
 
+  /** The tower's class, with its static data (cost, levels, targets…). */
+  get kind() {
+    return /** @type {typeof Tower} */ (this.constructor);
+  }
+
   /** Price paid to build this tower (with workshop discounts). */
   get buildPrice() {
-    return Math.round(this.constructor.cost * this.priceFactor);
+    return Math.round(this.kind.cost * this.priceFactor);
   }
 
   get baseLevels() {
-    return this.constructor.levels.length;
+    return this.kind.levels.length;
   }
 
   get isElite() {
@@ -68,7 +87,7 @@ export class Tower extends Entity {
   }
 
   get stats() {
-    return this.isElite ? this.constructor.elite : this.constructor.levels[this.level - 1];
+    return this.isElite ? this.kind.elite : this.kind.levels[this.level - 1];
   }
 
   get range() {
@@ -76,7 +95,7 @@ export class Tower extends Entity {
   }
 
   get maxLevel() {
-    return this.baseLevels + (this.eliteUnlocked && this.constructor.elite ? 1 : 0);
+    return this.baseLevels + (this.eliteUnlocked && this.kind.elite ? 1 : 0);
   }
 
   get canUpgrade() {
@@ -86,7 +105,7 @@ export class Tower extends Entity {
   /** Price of the next level (0 when maxed). The mastery costs more. */
   get upgradePrice() {
     if (!this.canUpgrade) return 0;
-    const c = this.constructor.cost;
+    const c = this.kind.cost;
     const raw = this.level >= this.baseLevels ? c * 1.9 : c * (0.7 + 0.45 * this.level);
     return Math.round(raw * this.priceFactor);
   }
@@ -113,7 +132,7 @@ export class Tower extends Entity {
   /** Can this tower attack this enemy right now? */
   canHit(enemy) {
     if (!enemy.targetable) return false;
-    const t = this.constructor.targets;
+    const t = this.kind.targets;
     if (t === 'none') return false;
     if (enemy.flying) return t !== 'ground';
     return t !== 'air';
@@ -168,7 +187,7 @@ export class Tower extends Entity {
    */
   update(dt, game) {
     if (this.recoil > 0) this.recoil = Math.max(0, this.recoil - dt * 4);
-    if (this.constructor.targets === 'none') return;
+    if (this.kind.targets === 'none') return;
     this.cooldown -= dt * game.towerRateModifier(this);
     if (this.cooldown > 0) return;
     const target = this.findTarget(game.enemies);
@@ -187,7 +206,7 @@ export class Tower extends Entity {
    * @returns {{damage:number, crit:boolean}}
    */
   rollDamage(game) {
-    const base = this.stats.damage * game.damageModifier(this.constructor.dtype, this);
+    const base = this.stats.damage * game.damageModifier(this.kind.dtype, this);
     const crit = this.critChance > 0 && game.random() < this.critChance;
     return { damage: crit ? base * 2 : base, crit };
   }
@@ -199,7 +218,7 @@ export class Tower extends Entity {
     return {
       damage,
       crit,
-      dtype: this.constructor.dtype,
+      dtype: this.kind.dtype,
       splash: s.splash ? s.splash * game.modifier('splash') : 0,
       pierce: false,
       source: this,
@@ -210,7 +229,7 @@ export class Tower extends Entity {
 
   /** Default attack: launches a projectile at the target. */
   fire(target, game) {
-    const p = this.constructor.projectile;
+    const p = this.kind.projectile;
     game.addProjectile(
       new Projectile({
         x: this.x + Math.cos(this.angle) * 0.3,
@@ -218,7 +237,7 @@ export class Tower extends Entity {
         target,
         speed: p.speed,
         payload: this.buildPayload(game),
-        color: this.constructor.color,
+        color: this.kind.color,
         size: p.size,
         kind: p.kind,
         arc: p.arc,
@@ -236,7 +255,7 @@ export class Tower extends Entity {
       level: this.level,
       invested: this.invested,
       kills: this.kills,
-      targeting: this.targeting.constructor.id,
+      targeting: /** @type {typeof import('./Targeting.js').TargetingStrategy} */ (this.targeting.constructor).id,
     };
   }
 

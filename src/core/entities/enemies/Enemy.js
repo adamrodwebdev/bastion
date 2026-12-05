@@ -52,8 +52,9 @@ export class Enemy extends Entity {
   constructor(path, scaling = {}, { pathIndex = 0, distance = 0 } = {}) {
     const start = path.pointAt(distance);
     super(start.x, start.y);
-    const s = this.constructor.stats;
-    this.type = this.constructor.type;
+    const kind = /** @type {typeof Enemy} */ (this.constructor);
+    const s = kind.stats;
+    this.type = kind.type;
     this.scaling = scaling; // kept so summoned children scale the same way
     this.path = path;
     this.pathIndex = pathIndex;
@@ -92,7 +93,9 @@ export class Enemy extends Entity {
     this.hitFlash = 0;
     this.reachedEnd = false;
     this.lastOwner = null; // player who dealt the last hit (coop rewards)
-    this.killCause = null; // 'tower:<type>' | 'power:<id>' | 'soldier' | 'burn'
+    this.killCause = null;
+    this.summoned = false; // raised during the wave (skeletons, siege crews, Mordrac's knights)
+    this.sent = false; // sent by the other player (duel) // 'tower:<type>' | 'power:<id>' | 'soldier' | 'burn'
   }
 
   get hpRatio() {

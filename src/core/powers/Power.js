@@ -23,16 +23,21 @@ export class Power {
   static radius = 0;
 
   constructor() {
-    this.id = this.constructor.id;
+    this.id = this.kind.id;
     this.state = 'ready';
     this.timer = 0;
-    this.cooldownTotal = this.constructor.cooldown;
+    this.cooldownTotal = this.kind.cooldown;
     this.uses = 0;
     this.target = null;
   }
 
+  /** The power's class, with its static data (id, duration, cooldown…). */
+  get kind() {
+    return /** @type {typeof Power} */ (this.constructor);
+  }
+
   get duration() {
-    return this.constructor.duration;
+    return this.kind.duration;
   }
 
   get cooldown() {
@@ -40,7 +45,7 @@ export class Power {
   }
 
   get targeted() {
-    return this.constructor.targeted;
+    return this.kind.targeted;
   }
 
   get isReady() {
@@ -78,7 +83,7 @@ export class Power {
     if (this.targeted && !target) return false;
     this.target = target;
     this.uses += 1;
-    this.cooldownTotal = this.constructor.cooldown * game.modifier('powerCooldown');
+    this.cooldownTotal = this.kind.cooldown * game.modifier('powerCooldown');
     this.onActivate(game, target);
     if (this.duration > 0) {
       this.state = 'active';

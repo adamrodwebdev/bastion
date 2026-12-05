@@ -61,6 +61,7 @@ export class I18nService extends EventEmitter {
   /**
    * Is this one of the languages the game has?
    * @param {unknown} code
+   * @returns {code is string}
    */
   supports(code) {
     return typeof code === 'string' && this.loaders.has(code);

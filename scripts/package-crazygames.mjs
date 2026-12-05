@@ -58,6 +58,7 @@ const urls = [...new Set(code.match(/https?:\/\/[^\s"'`)<>\\]+/g) ?? [])].filter
   (url) => url !== SDK && url !== 'https://sdk.crazygames.com' && !TEXT_ONLY.some((prefix) => url.startsWith(prefix)),
 );
 
+/** @type {Array<[name: string, ok: boolean, detail: string]>} */
 const checks = [
   ['index.html at the root', names.includes('index.html'), 'archive root'],
   ['Total size ≤ 250 MB', total <= 250 * MB, `${(total / MB).toFixed(2)} MB`],

@@ -68,7 +68,7 @@ docs: explique comment ajouter une langue
 
 ## Avant d'ouvrir une pull request
 
-- [ ] `npm run lint` ne signale ni erreur ni avertissement, et `npm run format:check` passe (sinon `npm run format`).
+- [ ] `npm run lint` ne signale ni erreur ni avertissement, `npm run typecheck` aucune erreur de types, et `npm run format:check` passe (sinon `npm run format`).
 - [ ] `npm run build` fonctionne sans erreur.
 - [ ] `npm run e2e` passe : les parcours de bout en bout sur le build (`npm run build` d'abord). En local, au moins Chromium (`npx playwright test --project=chromium-desktop --project=chromium-phone`), et WebKit aussi quand l'affichage change. Les navigateurs de Playwright s'installent une fois avec `npx playwright install chromium webkit`.
 - [ ] `npm test` termine sans erreur, et les 100 niveaux restent gagnables en Facile et en Normal.
@@ -78,12 +78,12 @@ docs: explique comment ajouter une langue
 - [ ] Si le changement touche le mode à deux joueurs, il a été testé en coopération **et** en duel.
 - [ ] Les nouveaux textes sont traduits dans **tous** les fichiers de `src/locales/`, avec les mêmes clés.
 - [ ] Les nouveaux fichiers commencent par un commentaire `@file` qui explique leur rôle.
-- [ ] Les méthodes publiques ont un commentaire JSDoc (`@param`, `@returns`).
+- [ ] Les méthodes publiques ont un commentaire JSDoc (`@param`, `@returns`) : TypeScript les vérifie (`checkJs`, sans mode strict pour l'instant ; les tests unitaires restent hors de la vérification, leurs entrées hostiles passent exprès de mauvais types).
 - [ ] Le CHANGELOG est à jour.
 
 **Vérification automatique (CI).** À chaque pull request et à chaque envoi sur `main` ou `dev`, GitHub Actions
 ([.github/workflows/ci.yml](.github/workflows/ci.yml)) installe le projet sous Node 20 (la version des
-builds Netlify) et Node 24, puis lance le lint et le formatage, les builds (site, CrazyGames, Poki, et Playgama avec les contrôles de son paquet), `npm run check:i18n`,
+builds Netlify) et Node 24, puis lance le lint, la vérification des types et le formatage, les builds (site, CrazyGames, Poki, et Playgama avec les contrôles de son paquet), `npm run check:i18n`,
 `npm run test:unit`, `npm test` et la campagne en Facile (`node scripts/simulate.mjs --diff=easy`). Un troisième job joue les parcours
 de bout en bout sous Chromium et WebKit, téléphone et ordinateur, dans l'image officielle de Playwright. Le résultat s'affiche en bas
 de la pull request. Les deux vérifications sont **obligatoires** : `main` et `dev` sont protégées, et une pull request

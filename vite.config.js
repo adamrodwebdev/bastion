@@ -49,7 +49,11 @@ const PLAYGAMA_CONFIG = {
   },
 };
 
-/** Injects the CSP, allowing the inline (non-module) scripts of index.html by hash. */
+/**
+ * Injects the CSP, allowing the inline (non-module) scripts of index.html by hash.
+ * @param {string} target
+ * @returns {import('vite').Plugin}
+ */
 function cspPlugin(target) {
   return {
     name: 'bastion-csp',
@@ -70,6 +74,7 @@ function cspPlugin(target) {
  * module scripts and fonts served without CORS headers there. We ship a single
  * classic script and fonts inlined in the CSS. SEO extras (manifest, canonical,
  * structured data, crawler text) are dropped: the portal page does that job.
+ * @returns {import('vite').Plugin}
  */
 function portalPlugin() {
   return {
@@ -97,6 +102,7 @@ function portalPlugin() {
  * Nothing of the game shows before Bridge is initialized (Playgama's startup order): the
  * pre-rendered title, in French, is removed, and the page starts in English, the
  * platform's default language, until the player's language is loaded.
+ * @returns {import('vite').Plugin}
  */
 function playgamaPlugin() {
   return {
@@ -126,6 +132,7 @@ function playgamaPlugin() {
  * CrazyGames: SDK v3 first in the <head>, before the game code, as its documentation
  * asks (the game then awaits its init). The portal's page has its own social and
  * search tags: ours (pointing to our site) and the home-screen icon are removed.
+ * @returns {import('vite').Plugin}
  */
 function crazygamesPlugin() {
   return {

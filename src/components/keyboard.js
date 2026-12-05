@@ -6,6 +6,7 @@
  */
 
 /** Grid step of each arrow key: column, row. */
+/** @type {ReadonlyMap<unknown, readonly [number, number]>} */
 const ARROWS = new Map([
   ['ArrowLeft', Object.freeze([-1, 0])],
   ['ArrowRight', Object.freeze([1, 0])],

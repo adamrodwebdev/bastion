@@ -149,7 +149,8 @@ export class AdService extends EventEmitter {
 
   /* To be provided by subclasses. `pause` must be called when the ad starts. */
   /** @returns {Promise<boolean>} */
-  async _showInterstitial() {
+  /** @param {() => void} _pause pauses the game when the ad really opens */
+  async _showInterstitial(_pause) {
     return false;
   }
   /** @returns {Promise<boolean>} video watched to the end (`purpose`: the reward, for the placement) */

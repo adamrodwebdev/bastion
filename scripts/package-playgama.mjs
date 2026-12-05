@@ -63,6 +63,7 @@ try {
   // Reported below.
 }
 
+/** @type {Array<[name: string, ok: boolean, detail: string]>} */
 const checks = [
   ['index.html at the root', names.includes('index.html'), 'archive root'],
   ['Total size ≤ 300 MB', total <= 300 * MB, `${(total / MB).toFixed(2)} MB`],

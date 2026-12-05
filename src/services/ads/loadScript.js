@@ -9,6 +9,7 @@
  */
 // Each portal build keeps only its own address (__TARGET__ is replaced at build time):
 // no other portal's SDK is ever named in it.
+/** @type {Readonly<Record<string, string>>} */
 export const SDK_URLS = Object.freeze({
   ...(__TARGET__ === 'crazygames' ? { crazygames: 'https://sdk.crazygames.com/crazygames-sdk-v3.js' } : {}),
   ...(__TARGET__ === 'poki' ? { poki: 'https://game-cdn.poki.com/scripts/v2/poki-sdk.js' } : {}),

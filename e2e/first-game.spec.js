@@ -7,6 +7,7 @@ import { test, expect, tileCentre } from './fixtures.js';
 
 const GRID = { cols: 16, rows: 9 };
 /** Level 1's road (layout "snake"): these tiles each watch two of its stretches. */
+/** @type {Array<[number, number]>} */
 const TOWER_TILES = [
   [5, 5],
   [9, 5],
