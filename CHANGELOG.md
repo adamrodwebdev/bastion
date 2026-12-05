@@ -10,6 +10,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les n
 
 ## [Non publié]
 
+### Corrigé
+
+- Gagner sans rien vendre un niveau qui propose le défi « Sans regret » (15 niveaux, dont le 100) bloquait la fin du niveau : la victoire n'était pas enregistrée et le résultat ne s'affichait pas.
+
 ## [2.1.0] - 2026-12-05
 
 ### Ajouté
