@@ -21,7 +21,15 @@ const SDK = 'https://sdk.crazygames.com/crazygames-sdk-v3.js';
 const ADS = process.env.VITE_CRAZYGAMES_ADS === 'on';
 
 /** Files our own site needs, not the portal (its page has its own tags and icons). */
-const SITE_ONLY = ['og-image.png', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
+const SITE_ONLY = [
+  'og-image.png',
+  'manifest.webmanifest',
+  'robots.txt',
+  'sitemap.xml',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png',
+];
 
 execSync('npx vite build --mode crazygames', { stdio: 'inherit' });
 for (const file of SITE_ONLY) rmSync(join(OUT, file), { force: true });
@@ -56,10 +64,22 @@ const checks = [
   ['File count ≤ 1500', files.length <= 1500, `${files.length} files`],
   // Everything loads before the first gameplayStart, so the whole build is the initial download.
   ['Initial download ≤ 20 MB (mobile home)', total <= 20 * MB, `${(total / MB).toFixed(2)} MB`],
-  ['Relative paths only', !/(src|href)="\/(?!\/)/.test(html) && !/["'(]\/assets\//.test(code), 'no absolute asset path'],
-  ['SDK v3 first in <head>', /<head>\s*<script src="https:\/\/sdk\.crazygames\.com\/crazygames-sdk-v3\.js"><\/script>/.test(html), 'before the game code'],
+  [
+    'Relative paths only',
+    !/(src|href)="\/(?!\/)/.test(html) && !/["'(]\/assets\//.test(code),
+    'no absolute asset path',
+  ],
+  [
+    'SDK v3 first in <head>',
+    /<head>\s*<script src="https:\/\/sdk\.crazygames\.com\/crazygames-sdk-v3\.js"><\/script>/.test(html),
+    'before the game code',
+  ],
   ['No other external request or link', urls.length === 0, urls.join(' ') || 'SDK only'],
-  ['No other portal\'s SDK in the build', !/bridge\.playgama\.com|playgama-bridge|poki-sdk|game-cdn\.poki|gamedistribution\.com/i.test(code), 'Playgama, Poki, GameDistribution'],
+  [
+    "No other portal's SDK in the build",
+    !/bridge\.playgama\.com|playgama-bridge|poki-sdk|game-cdn\.poki|gamedistribution\.com/i.test(code),
+    'Playgama, Poki, GameDistribution',
+  ],
   ['No external analytics', !/googletagmanager|google-analytics|gtag\(|youtube\.com/.test(code), 'GA4, gtag, YouTube'],
   ['No in-game fullscreen button', !/requestFullscreen|webkitRequestFullscreen/.test(code), 'the portal provides it'],
   ['No social or search tags', !/og:|twitter:|ld\+json|rel="manifest"/.test(html), 'the portal page has its own'],

@@ -30,7 +30,15 @@ export function hexToRgb(hex) {
   return v;
 }
 
-const toHex = (r, g, b) => '#' + [r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
+const toHex = (r, g, b) =>
+  '#' +
+  [r, g, b]
+    .map((x) =>
+      Math.max(0, Math.min(255, Math.round(x)))
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('');
 
 /** Mixes two hex colours (t = 0 → a, t = 1 → b). */
 export function mix(a, b, t) {

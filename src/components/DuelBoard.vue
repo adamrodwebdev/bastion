@@ -23,12 +23,20 @@
     <div class="duel-controls">
       <div v-if="towerView" class="duel-tower">
         <span>{{ $t('towers.' + towerView.type + '.name') }} · {{ $t('tower.level', { n: towerView.level }) }}</span>
-        <button v-if="towerView.canUpgrade" type="button" class="btn btn-primary btn-sm" :disabled="!towerView.affordable" @click="upgrade">
+        <button
+          v-if="towerView.canUpgrade"
+          type="button"
+          class="btn btn-primary btn-sm"
+          :disabled="!towerView.affordable"
+          @click="upgrade"
+        >
           {{ $t('tower.upgrade') }} · {{ towerView.upgradePrice }}
         </button>
         <span v-else class="badge">{{ $t('tower.max') }}</span>
         <button type="button" class="btn btn-secondary btn-sm" @click="sell">{{ $t('tower.sell') }}</button>
-        <button type="button" class="btn-close btn-close--sm" :aria-label="$t('tower.deselect')" @click="clear"><AppIcon name="close" /></button>
+        <button type="button" class="btn-close btn-close--sm" :aria-label="$t('tower.deselect')" @click="clear">
+          <AppIcon name="close" />
+        </button>
       </div>
       <div v-else class="duel-shop" role="group" :aria-label="$t('shop.title')">
         <button
@@ -55,7 +63,14 @@
           type="button"
           class="duel-send-item"
           :disabled="!s.can"
-          :title="$t('duel.sendTitle', { n: s.count, enemy: $t('enemies.' + s.type + '.name'), cost: s.cost, income: s.income })"
+          :title="
+            $t('duel.sendTitle', {
+              n: s.count,
+              enemy: $t('enemies.' + s.type + '.name'),
+              cost: s.cost,
+              income: s.income,
+            })
+          "
           @click="$emit('send', s.type)"
         >
           <SpriteIcon kind="enemy" :type="s.type" :px="20" />
@@ -101,19 +116,16 @@ export default {
     },
     /** The mouse cursor over this board: the hand only over a tile where a click acts, the arrow elsewhere. */
     boardCursor() {
-      // eslint-disable-next-line no-unused-expressions
       this.tick;
       const cell = this.hover;
       if (!cell || this.out || this.match.over) return null;
       return this.game.map.actsAt(cell.col, cell.row) ? 'pointer' : null;
     },
     hud() {
-      // eslint-disable-next-line no-unused-expressions
       this.tick;
       return { lives: this.game.lives, gold: this.game.gold, income: this.match.income[this.player - 1] };
     },
     out() {
-      // eslint-disable-next-line no-unused-expressions
       this.tick;
       return this.game.state === 'lost';
     },
@@ -121,22 +133,35 @@ export default {
       return TowerFactory.catalogue().filter((c) => this.game.isTowerAllowed(c.type));
     },
     sendable() {
-      // eslint-disable-next-line no-unused-expressions
       this.tick;
-      return Object.entries(SENDABLE).map(([type, s]) => ({ type, ...s, color: EnemyFactory.get(type).stats.color, can: this.match.canSend(this.player, type) }));
+      return Object.entries(SENDABLE).map(([type, s]) => ({
+        type,
+        ...s,
+        color: EnemyFactory.get(type).stats.color,
+        can: this.match.canSend(this.player, type),
+      }));
     },
     selectedTower() {
-      // eslint-disable-next-line no-unused-expressions
       this.tick;
       return this.towerId ? this.game.towers.find((t) => t.id === this.towerId) || null : null;
     },
     /** Fresh copy of what the panel shows, rebuilt on every refresh (the tower object itself never changes identity). */
     towerView() {
-      // eslint-disable-next-line no-unused-expressions
       this.tick;
       const t = this.selectedTower;
       if (!t) return null;
-      return { type: t.type, level: t.level, canUpgrade: t.canUpgrade, upgradePrice: t.upgradePrice, affordable: this.game.gold >= t.upgradePrice };
+      return {
+        type: t.type,
+        level: t.level,
+        canUpgrade: t.canUpgrade,
+        upgradePrice: t.upgradePrice,
+        affordable: this.game.gold >= t.upgradePrice,
+      };
+    },
+  },
+  watch: {
+    '$store.theme'(mode) {
+      this.r?.setMode(mode);
     },
   },
   created() {
@@ -151,11 +176,6 @@ export default {
     r.attach(this.game);
     this.r = markRaw(r);
     this.resize();
-  },
-  watch: {
-    '$store.theme'(mode) {
-      this.r?.setMode(mode);
-    },
   },
   methods: {
     resize(maxHeight) {
@@ -221,7 +241,10 @@ export default {
     /** Keyboard: moves this player's cursor. */
     move(dc, dr) {
       const g = this.game;
-      this.cursor = { col: Math.min(g.map.cols - 1, Math.max(0, this.cursor.col + dc)), row: Math.min(g.map.rows - 1, Math.max(0, this.cursor.row + dr)) };
+      this.cursor = {
+        col: Math.min(g.map.cols - 1, Math.max(0, this.cursor.col + dc)),
+        row: Math.min(g.map.rows - 1, Math.max(0, this.cursor.row + dr)),
+      };
       const t = g.map.towerAt(this.cursor.col, this.cursor.row);
       this.towerId = t ? t.id : null;
       this.cell = t ? null : { ...this.cursor };

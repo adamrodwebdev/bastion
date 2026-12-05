@@ -171,7 +171,9 @@ body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  background: radial-gradient(120% 60% at 50% -10%, var(--bg-glow), transparent 70%) no-repeat, var(--bg);
+  background:
+    radial-gradient(120% 60% at 50% -10%, var(--bg-glow), transparent 70%) no-repeat,
+    var(--bg);
   color: var(--text);
   font: 16px/1.5 var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -217,7 +219,16 @@ label[for],
 [role='menuitem'],
 [role='option'],
 [role='switch'],
-input:is([type='checkbox'], [type='radio'], [type='submit'], [type='button'], [type='reset'], [type='file'], [type='color'], [type='range']):not(:disabled) {
+input:is(
+    [type='checkbox'],
+    [type='radio'],
+    [type='submit'],
+    [type='button'],
+    [type='reset'],
+    [type='file'],
+    [type='color'],
+    [type='range']
+  ):not(:disabled) {
   cursor: pointer;
 }
 
@@ -226,7 +237,16 @@ label:has(> input:not(:disabled)) {
   cursor: pointer;
 }
 
-input:is(:not([type]), [type='text'], [type='email'], [type='search'], [type='password'], [type='number'], [type='tel'], [type='url']):not(:disabled),
+input:is(
+    :not([type]),
+    [type='text'],
+    [type='email'],
+    [type='search'],
+    [type='password'],
+    [type='number'],
+    [type='tel'],
+    [type='url']
+  ):not(:disabled),
 textarea:not(:disabled),
 [contenteditable='true'] {
   cursor: text;
@@ -324,7 +344,9 @@ textarea:not(:disabled),
   --scroll-groove: rgb(59 42 23 / 0.16);
   --scroll-groove-edge: rgb(59 42 23 / 0.38);
   color-scheme: light;
-  background: var(--tex-parchment) 0 0 / 320px repeat, var(--parch);
+  background:
+    var(--tex-parchment) 0 0 / 320px repeat,
+    var(--parch);
   color: var(--text);
 }
 
@@ -337,7 +359,10 @@ textarea:not(:disabled),
 .p2-card {
   --drop: 4px;
   border: 2px solid var(--parch-edge);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 0 38px rgb(150 100 40 / 0.36), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.3),
+    inset 0 0 38px rgb(150 100 40 / 0.36),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 .mat-wood,
@@ -367,7 +392,9 @@ textarea:not(:disabled),
   --scroll-groove: rgb(0 0 0 / 0.3);
   --scroll-groove-edge: rgb(255 220 170 / 0.2);
   color-scheme: dark;
-  background: var(--tex-wood) 0 0 / 360px auto repeat, var(--wood);
+  background:
+    var(--tex-wood) 0 0 / 360px auto repeat,
+    var(--wood);
   color: var(--text);
 }
 
@@ -379,7 +406,10 @@ textarea:not(:disabled),
 .scroll-rod {
   --drop: 4px;
   border: 2px solid var(--c-ink);
-  box-shadow: inset 0 1px 0 rgb(255 220 170 / 0.4), inset 0 -3px 0 rgb(0 0 0 / 0.3), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 220 170 / 0.4),
+    inset 0 -3px 0 rgb(0 0 0 / 0.3),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 /* Buttons and rods are cut from wider boards: no seam crosses their text. */
@@ -416,7 +446,9 @@ textarea:not(:disabled),
   --focus: #f2c45c;
   --highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
   color-scheme: dark;
-  background: var(--tex-iron) 0 0 / 280px repeat, linear-gradient(180deg, var(--iron-hi), var(--iron-lo));
+  background:
+    var(--tex-iron) 0 0 / 280px repeat,
+    linear-gradient(180deg, var(--iron-hi), var(--iron-lo));
   color: var(--text);
 }
 
@@ -431,7 +463,10 @@ textarea:not(:disabled),
 .power-btn {
   --drop: 3px;
   border: 2px solid var(--c-ink);
-  box-shadow: inset 0 0 0 2px var(--rim-gold), inset 0 1px 0 3px rgb(255 255 255 / 0.08), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--rim-gold),
+    inset 0 1px 0 3px rgb(255 255 255 / 0.08),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 /* Cloth: woad unless a banner or a button picks its dye. */
@@ -439,7 +474,9 @@ textarea:not(:disabled),
 .btn-danger,
 .toast--power,
 .screen-wipe-cloth {
-  background: var(--tex-weave) 0 0 / 48px repeat, linear-gradient(180deg, var(--cloth-hi, var(--woad-hi)), var(--cloth-lo, var(--woad-lo)));
+  background:
+    var(--tex-weave) 0 0 / 48px repeat,
+    linear-gradient(180deg, var(--cloth-hi, var(--woad-hi)), var(--cloth-lo, var(--woad-lo)));
 }
 
 .cloth--madder {
@@ -473,8 +510,14 @@ textarea:not(:disabled),
   border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, var(--madder-glow), var(--madder-mid) 68%, var(--madder-deep));
   color: var(--cream);
-  box-shadow: inset 0 0 0 2px rgb(242 196 92 / 0.65), inset 0 1px 0 3px rgb(255 255 255 / 0.18), 0 var(--drop) 0 var(--c-ink);
-  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out), filter var(--t) ease;
+  box-shadow:
+    inset 0 0 0 2px rgb(242 196 92 / 0.65),
+    inset 0 1px 0 3px rgb(255 255 255 / 0.18),
+    0 var(--drop) 0 var(--c-ink);
+  transition:
+    transform var(--t-press) var(--ease-out),
+    box-shadow var(--t-press) var(--ease-out),
+    filter var(--t) ease;
 }
 
 /* The finger gets 48 px around the medal (the insets start inside its border). */
@@ -537,7 +580,9 @@ textarea:not(:disabled),
   ::-webkit-scrollbar-track {
     border-radius: 999px;
     background: var(--scroll-groove);
-    box-shadow: inset 0 0 0 1px var(--scroll-groove-edge), inset 0 2px 3px rgb(0 0 0 / 0.35);
+    box-shadow:
+      inset 0 0 0 1px var(--scroll-groove-edge),
+      inset 0 2px 3px rgb(0 0 0 / 0.35);
   }
 
   ::-webkit-scrollbar-thumb {
@@ -708,7 +753,10 @@ textarea:not(:disabled),
   height: var(--tap);
   padding: 0;
   border-radius: 50%;
-  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out), filter var(--t) ease;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    box-shadow var(--t-press) var(--ease-out),
+    filter var(--t) ease;
 }
 
 .icon-btn:hover:not(:disabled) {
@@ -854,7 +902,11 @@ textarea:not(:disabled),
   background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.3) 44%, transparent 58%), var(--gilt-bg);
   color: #2b1a05;
   text-shadow: 0 1px 0 rgb(255 246 214 / 0.7);
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.6), inset 0 -4px 0 rgb(90 55 8 / 0.4), inset 0 0 0 2px rgb(255 240 190 / 0.35), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.6),
+    inset 0 -4px 0 rgb(90 55 8 / 0.4),
+    inset 0 0 0 2px rgb(255 240 190 / 0.35),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 /* A coin on gilt: engraved, or it would vanish. */
@@ -864,7 +916,10 @@ textarea:not(:disabled),
 
 /* Everything else a player may do: a wooden plank. */
 .btn-secondary {
-  box-shadow: inset 0 1px 0 rgb(255 220 170 / 0.4), inset 0 -3px 0 rgb(0 0 0 / 0.3), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 220 170 / 0.4),
+    inset 0 -3px 0 rgb(0 0 0 / 0.3),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 .btn-ghost {
@@ -888,7 +943,10 @@ textarea:not(:disabled),
   --cloth-hi: #8f2a21;
   --cloth-lo: #571610;
   color: var(--cream);
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.18), inset 0 -3px 0 rgb(0 0 0 / 0.3), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.18),
+    inset 0 -3px 0 rgb(0 0 0 / 0.3),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 .btn-danger-text {
@@ -1128,7 +1186,10 @@ kbd {
   color: var(--muted);
   font-weight: 700;
   font-size: 0.9rem;
-  transition: color var(--t) ease, box-shadow var(--t) var(--ease-out), transform var(--t-press) var(--ease-out);
+  transition:
+    color var(--t) ease,
+    box-shadow var(--t) var(--ease-out),
+    transform var(--t-press) var(--ease-out);
 }
 
 .segmented-option:active {
@@ -1147,10 +1208,15 @@ kbd {
 
 /* The choice made: a woad pennant. */
 .segmented-option.is-active {
-  background: var(--tex-weave) 0 0 / 48px repeat, linear-gradient(180deg, var(--woad-hi), var(--woad-lo));
+  background:
+    var(--tex-weave) 0 0 / 48px repeat,
+    linear-gradient(180deg, var(--woad-hi), var(--woad-lo));
   color: var(--cream);
   text-shadow: 0 1px 0 rgb(30 26 43 / 0.5);
-  box-shadow: 0 0 0 2px var(--c-ink), inset 0 0 0 2px rgb(242 196 92 / 0.45), 0 3px 0 2px var(--c-ink);
+  box-shadow:
+    0 0 0 2px var(--c-ink),
+    inset 0 0 0 2px rgb(242 196 92 / 0.45),
+    0 3px 0 2px var(--c-ink);
 }
 
 .segmented-hint {
@@ -1176,18 +1242,57 @@ kbd {
   pointer-events: none;
 }
 
-
 /* Chapter colours (cards, tabs, previews) */
-.theme-meadow { --t1: #bfe3a5; --t2: #4f8a3c; --road: #ead7ac; }
-.theme-swamp { --t1: #a8c99a; --t2: #3f6b4a; --road: #cdbf95; }
-.theme-desert { --t1: #f0d4a0; --t2: #b07e52; --road: #fbeacc; }
-.theme-mountain { --t1: #c9cfbd; --t2: #6d7480; --road: #e6dfcc; }
-.theme-winter { --t1: #e8f0f5; --t2: #5b84a8; --road: #cfd6dc; }
-.theme-forest { --t1: #98c08a; --t2: #2f5e2c; --road: #d6c49a; }
-.theme-storm { --t1: #a9b8a8; --t2: #4a5560; --road: #d2cbb8; }
-.theme-ashlands { --t1: #d8b3a3; --t2: #8a3a2a; --road: #6b5753; }
-.theme-ramparts { --t1: #c9ced6; --t2: #55607a; --road: #e8e3d6; }
-.theme-capital { --t1: #d9cfe9; --t2: #5b4b8a; --road: #efe6d2; }
+.theme-meadow {
+  --t1: #bfe3a5;
+  --t2: #4f8a3c;
+  --road: #ead7ac;
+}
+.theme-swamp {
+  --t1: #a8c99a;
+  --t2: #3f6b4a;
+  --road: #cdbf95;
+}
+.theme-desert {
+  --t1: #f0d4a0;
+  --t2: #b07e52;
+  --road: #fbeacc;
+}
+.theme-mountain {
+  --t1: #c9cfbd;
+  --t2: #6d7480;
+  --road: #e6dfcc;
+}
+.theme-winter {
+  --t1: #e8f0f5;
+  --t2: #5b84a8;
+  --road: #cfd6dc;
+}
+.theme-forest {
+  --t1: #98c08a;
+  --t2: #2f5e2c;
+  --road: #d6c49a;
+}
+.theme-storm {
+  --t1: #a9b8a8;
+  --t2: #4a5560;
+  --road: #d2cbb8;
+}
+.theme-ashlands {
+  --t1: #d8b3a3;
+  --t2: #8a3a2a;
+  --road: #6b5753;
+}
+.theme-ramparts {
+  --t1: #c9ced6;
+  --t2: #55607a;
+  --road: #e8e3d6;
+}
+.theme-capital {
+  --t1: #d9cfe9;
+  --t2: #5b4b8a;
+  --road: #efe6d2;
+}
 
 .lp-ground {
   fill: var(--t1, #bfe3a5);
@@ -1220,7 +1325,9 @@ kbd {
    iron plates, and Gontran for newcomers. Phones: one column; wide screens: the
    title and the menu on the left, the panorama and Gontran on the right. */
 :root[data-view='home'] body {
-  background: radial-gradient(120% 70% at 50% 0%, var(--sky-hi) 0%, var(--sky-mid) 55%, var(--sky-lo) 100%) no-repeat, var(--sky-lo);
+  background:
+    radial-gradient(120% 70% at 50% 0%, var(--sky-hi) 0%, var(--sky-mid) 55%, var(--sky-lo) 100%) no-repeat,
+    var(--sky-lo);
 }
 
 /* Stars over the title screen at night. */
@@ -1260,8 +1367,12 @@ kbd {
 .app-header--bare .crowns-badge,
 .app-header--bare .lang-select {
   border: 2px solid var(--c-ink);
-  background: var(--tex-iron) 0 0 / 280px repeat, linear-gradient(180deg, var(--iron-hi), var(--iron-lo));
-  box-shadow: inset 0 0 0 2px var(--rim-gold), var(--hard-sm);
+  background:
+    var(--tex-iron) 0 0 / 280px repeat,
+    linear-gradient(180deg, var(--iron-hi), var(--iron-lo));
+  box-shadow:
+    inset 0 0 0 2px var(--rim-gold),
+    var(--hard-sm);
 }
 
 /* The title screen sits in the middle of the height the window leaves; auto
@@ -1321,7 +1432,9 @@ kbd {
   border: 2px solid var(--c-ink);
   border-radius: 18px;
   background: linear-gradient(180deg, var(--gilt-hi), var(--gilt) 50%, var(--gilt-lo));
-  box-shadow: 0 5px 0 var(--c-ink), 0 18px 30px -16px rgb(0 0 0 / 0.6);
+  box-shadow:
+    0 5px 0 var(--c-ink),
+    0 18px 30px -16px rgb(0 0 0 / 0.6);
   animation: drop-in 420ms var(--spring-bouncy) 60ms backwards;
 }
 
@@ -1490,7 +1603,10 @@ kbd {
   padding: 10px 4px;
   border-radius: 14px;
   text-align: center;
-  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out), filter var(--t) ease;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    box-shadow var(--t-press) var(--ease-out),
+    filter var(--t) ease;
 }
 
 .tile:hover {
@@ -1620,7 +1736,9 @@ kbd {
   .hero-frame {
     padding: 5px;
     border-radius: 22px;
-    box-shadow: 0 6px 0 var(--c-ink), 0 30px 50px -24px rgb(0 0 0 / 0.7);
+    box-shadow:
+      0 6px 0 var(--c-ink),
+      0 30px 50px -24px rgb(0 0 0 / 0.7);
   }
 
   .hero-window {
@@ -1729,9 +1847,15 @@ kbd {
   min-height: 64px;
   padding: 10px 10px 8px;
   border-radius: 12px;
-  background: linear-gradient(var(--t1), var(--t1)) top / 100% 5px no-repeat, var(--tex-wood) 0 0 / 720px auto repeat, var(--wood);
+  background:
+    linear-gradient(var(--t1), var(--t1)) top / 100% 5px no-repeat,
+    var(--tex-wood) 0 0 / 720px auto repeat,
+    var(--wood);
   text-align: left;
-  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out), filter var(--t) ease;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    box-shadow var(--t-press) var(--ease-out),
+    filter var(--t) ease;
 }
 
 .chapter-tab:active:not(:disabled) {
@@ -1741,8 +1865,13 @@ kbd {
 
 /* The chapter on show: a gilt rim, and its colour runs deeper down the plank. */
 .chapter-tab.is-active {
-  background-size: 100% 9px, 720px auto;
-  box-shadow: inset 0 0 0 2px var(--c-gold), inset 0 1px 0 3px rgb(255 220 170 / 0.3), 0 var(--drop) 0 var(--c-ink);
+  background-size:
+    100% 9px,
+    720px auto;
+  box-shadow:
+    inset 0 0 0 2px var(--c-gold),
+    inset 0 1px 0 3px rgb(255 220 170 / 0.3),
+    0 var(--drop) 0 var(--c-ink);
   filter: brightness(1.12);
 }
 
@@ -1881,7 +2010,9 @@ kbd {
   border: 3px solid var(--c-ink);
   border-radius: var(--radius-lg);
   background: var(--parch);
-  box-shadow: 0 0 0 2px var(--rim-gold), 0 5px 0 2px var(--c-ink);
+  box-shadow:
+    0 0 0 2px var(--rim-gold),
+    0 5px 0 2px var(--c-ink);
   touch-action: pan-y;
   user-select: none;
 }
@@ -1908,7 +2039,9 @@ kbd {
 .cmap-wash {
   position: absolute;
   inset: 0;
-  background: var(--tex-parchment) 0 0 / 320px repeat, var(--parch);
+  background:
+    var(--tex-parchment) 0 0 / 320px repeat,
+    var(--parch);
   mix-blend-mode: multiply;
   opacity: 0.55;
   pointer-events: none;
@@ -1998,7 +2131,10 @@ kbd {
   color: #3a3448;
   box-shadow: 0 var(--drop) 0 var(--c-ink);
   font: 700 calc(1.1rem * var(--k, 1)) / 1 var(--font-display);
-  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out), filter var(--t) ease;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    box-shadow var(--t-press) var(--ease-out),
+    filter var(--t) ease;
 }
 
 .node:hover:not(:disabled) {
@@ -2025,7 +2161,9 @@ kbd {
 .node.is-done {
   background: radial-gradient(circle at 38% 32%, #5b84c8, var(--woad-lo) 72%);
   color: var(--cream);
-  box-shadow: inset 0 0 0 3px rgb(242 196 92 / 0.55), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 0 0 3px rgb(242 196 92 / 0.55),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 /* The level to play: gilt, bigger, and beckoning (the scale leaves the press free). */
@@ -2034,7 +2172,9 @@ kbd {
   --drop: 4px;
   background: var(--gilt-bg);
   color: #2b1a05;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 var(--drop) 0 var(--c-ink);
   font-size: calc(1.5rem * var(--k, 1));
   animation: beckon 1.6s ease-in-out 1.2s infinite;
 }
@@ -2058,7 +2198,9 @@ kbd {
 .node.is-boss:not(.is-done):not(.is-next) {
   background: radial-gradient(circle at 38% 32%, #4b4060, var(--c-ink) 72%);
   color: var(--cream);
-  box-shadow: inset 0 0 0 3px rgb(242 196 92 / 0.7), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 0 0 3px rgb(242 196 92 / 0.7),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 .node-skull {
@@ -2083,7 +2225,11 @@ kbd {
   font-size: calc(0.75rem * var(--k, 1));
   letter-spacing: 1px;
   line-height: 1;
-  text-shadow: 0 1px 0 var(--c-ink), 1px 0 0 var(--c-ink), -1px 0 0 var(--c-ink), 0 -1px 0 var(--c-ink);
+  text-shadow:
+    0 1px 0 var(--c-ink),
+    1px 0 0 var(--c-ink),
+    -1px 0 0 var(--c-ink),
+    0 -1px 0 var(--c-ink);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -2178,7 +2324,9 @@ kbd {
   border-radius: 4px;
   background: rgb(255 246 224 / 0.35);
   box-shadow: 0 0 0 2px var(--c-ink);
-  transition: width var(--t) var(--ease-out), background-color var(--t) ease;
+  transition:
+    width var(--t) var(--ease-out),
+    background-color var(--t) ease;
 }
 
 .cmap-dot.is-on::before {
@@ -2269,7 +2417,9 @@ kbd {
   gap: 10px;
   margin: 14px -18px -16px;
   padding: 12px 18px;
-  background: var(--tex-parchment) 0 0 / 320px repeat, var(--parch);
+  background:
+    var(--tex-parchment) 0 0 / 320px repeat,
+    var(--parch);
   border-top: 2px solid var(--border);
   box-shadow: 0 -8px 12px -10px rgb(59 42 23 / 0.5);
 }
@@ -2497,12 +2647,18 @@ kbd {
 
 .stat--p1 {
   border-color: var(--p1);
-  box-shadow: inset 4px 0 0 var(--p1), inset 0 0 0 2px var(--rim-gold), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 4px 0 0 var(--p1),
+    inset 0 0 0 2px var(--rim-gold),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 .stat--p2 {
   border-color: var(--p2);
-  box-shadow: inset 4px 0 0 var(--p2), inset 0 0 0 2px var(--rim-gold), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 4px 0 0 var(--p2),
+    inset 0 0 0 2px var(--rim-gold),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 .stat-label {
@@ -2625,7 +2781,10 @@ kbd {
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 3px solid var(--c-ink);
-  box-shadow: 0 0 0 2px var(--rim-gold), 0 5px 0 2px var(--c-ink), var(--shadow-lg);
+  box-shadow:
+    0 0 0 2px var(--rim-gold),
+    0 5px 0 2px var(--c-ink),
+    var(--shadow-lg);
 }
 
 /* The board shows the arrow; the hand only over a tile where a tap acts (set by the board's
@@ -2859,9 +3018,16 @@ kbd {
   padding: 6px 8px 6px 6px;
   border: 2px solid var(--c-ink);
   border-radius: 12px;
-  box-shadow: var(--highlight), inset 0 0 18px rgb(150 100 40 / 0.3), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    var(--highlight),
+    inset 0 0 18px rgb(150 100 40 / 0.3),
+    0 var(--drop) 0 var(--c-ink);
   text-align: left;
-  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out), opacity var(--t) ease, filter var(--t) ease;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    box-shadow var(--t-press) var(--ease-out),
+    opacity var(--t) ease,
+    filter var(--t) ease;
 }
 
 .shop-item:hover:not(:disabled) {
@@ -2876,7 +3042,10 @@ kbd {
 /* The tower in hand: a gilt rim. */
 .shop-item.is-armed {
   border-color: var(--gilt-edge);
-  box-shadow: 0 0 0 3px var(--c-gold), inset 0 0 18px rgb(150 100 40 / 0.3), 0 calc(var(--drop) + 3px) 0 var(--c-ink);
+  box-shadow:
+    0 0 0 3px var(--c-gold),
+    inset 0 0 18px rgb(150 100 40 / 0.3),
+    0 calc(var(--drop) + 3px) 0 var(--c-ink);
 }
 
 .shop-item.is-poor {
@@ -3030,7 +3199,10 @@ kbd {
   padding: 4px 6px;
   border-radius: 12px;
   text-align: left;
-  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out), opacity var(--t) ease;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    box-shadow var(--t-press) var(--ease-out),
+    opacity var(--t) ease;
 }
 
 .power-btn:active:not(.is-off) {
@@ -3040,7 +3212,10 @@ kbd {
 
 /* Ready: the rim turns to full gold, and a ring flashes off it once. */
 .power-btn.is-ready:not(.is-off) {
-  box-shadow: inset 0 0 0 2px var(--c-gold), 0 0 14px -2px color-mix(in srgb, var(--c-gold) 70%, transparent), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--c-gold),
+    0 0 14px -2px color-mix(in srgb, var(--c-gold) 70%, transparent),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 /* Back at rest once it has flashed: unseen, and no wider than the button. */
@@ -3058,7 +3233,9 @@ kbd {
 /* Running, or waiting for its target: a moss rim. */
 .power-btn.is-active,
 .power-btn.is-aiming {
-  box-shadow: inset 0 0 0 2px var(--success), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--success),
+    0 var(--drop) 0 var(--c-ink);
 }
 
 .power-btn.is-off:not(.is-active) {
@@ -3448,7 +3625,9 @@ kbd {
 .story-portrait {
   opacity: 0.55;
   filter: grayscale(0.5);
-  transition: opacity 0.2s, filter 0.2s;
+  transition:
+    opacity 0.2s,
+    filter 0.2s;
 }
 
 .story-portrait.is-speaking,
@@ -3728,7 +3907,9 @@ kbd {
   padding: 8px;
   border-radius: var(--radius-lg);
   border: 3px solid var(--p1);
-  box-shadow: inset 0 0 0 2px var(--rim-gold), var(--hard);
+  box-shadow:
+    inset 0 0 0 2px var(--rim-gold),
+    var(--hard);
 }
 
 .duel-board--p2 {
@@ -3862,11 +4043,15 @@ kbd {
 }
 
 .toast--success {
-  box-shadow: inset 0 0 0 2px #8db86a, 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 0 0 2px #8db86a,
+    0 var(--drop) 0 var(--c-ink);
 }
 
 .toast--warn {
-  box-shadow: inset 0 0 0 2px #e0665d, 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    inset 0 0 0 2px #e0665d,
+    0 var(--drop) 0 var(--c-ink);
 }
 
 .toast--power {
@@ -3874,11 +4059,15 @@ kbd {
 }
 
 .toast-enter-active {
-  transition: opacity var(--t) ease, transform var(--t-slow) var(--ease-spring);
+  transition:
+    opacity var(--t) ease,
+    transform var(--t-slow) var(--ease-spring);
 }
 
 .toast-leave-active {
-  transition: opacity var(--t) ease, transform var(--t) var(--ease-in);
+  transition:
+    opacity var(--t) ease,
+    transform var(--t) var(--ease-in);
 }
 
 .toast-enter-from {
@@ -4062,7 +4251,9 @@ kbd {
   inset: 0;
   border-radius: 50%;
   background: conic-gradient(var(--c-gold) calc(var(--p, 1) * 1turn), rgb(30 26 43 / 0.55) 0);
-  box-shadow: var(--shadow), 0 0 16px color-mix(in srgb, var(--c-gold) 55%, transparent);
+  box-shadow:
+    var(--shadow),
+    0 0 16px color-mix(in srgb, var(--c-gold) 55%, transparent);
 }
 
 .call-flag-face {
@@ -4130,7 +4321,10 @@ kbd {
   padding: 3px 0 4px;
   border: 2px solid var(--c-ink);
   border-radius: 14px;
-  box-shadow: var(--highlight), inset 0 0 16px rgb(150 100 40 / 0.3), var(--hard-sm);
+  box-shadow:
+    var(--highlight),
+    inset 0 0 16px rgb(150 100 40 / 0.3),
+    var(--hard-sm);
   transform: translate(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 0px)));
   animation: radial-pop 0.22s var(--spring-soft) both;
   transition: box-shadow 0.15s;
@@ -4138,7 +4332,10 @@ kbd {
 
 .radial-opt:hover,
 .radial-opt:focus-visible {
-  box-shadow: 0 0 0 3px var(--c-gold), inset 0 0 16px rgb(150 100 40 / 0.3), var(--hard-sm);
+  box-shadow:
+    0 0 0 3px var(--c-gold),
+    inset 0 0 16px rgb(150 100 40 / 0.3),
+    var(--hard-sm);
 }
 
 .radial-opt:focus-visible {
@@ -4252,11 +4449,17 @@ kbd {
 /* ---------- Training and guide ---------- */
 .spotlight {
   position: fixed;
-  transition: top 0.1s linear, left 0.1s linear, width 0.1s linear, height 0.1s linear;
+  transition:
+    top 0.1s linear,
+    left 0.1s linear,
+    width 0.1s linear,
+    height 0.1s linear;
   z-index: 55;
   border: 3px solid #ffd166;
   border-radius: 12px;
-  box-shadow: 0 0 0 4px rgb(255 209 102 / 0.3), 0 0 22px rgb(255 209 102 / 0.75);
+  box-shadow:
+    0 0 0 4px rgb(255 209 102 / 0.3),
+    0 0 22px rgb(255 209 102 / 0.75);
   pointer-events: none;
   animation: spot-pulse 1.1s ease-in-out infinite;
 }
@@ -4264,7 +4467,9 @@ kbd {
 @keyframes spot-pulse {
   50% {
     transform: scale(1.06);
-    box-shadow: 0 0 0 8px rgb(255 209 102 / 0.15), 0 0 30px rgb(255 209 102 / 0.9);
+    box-shadow:
+      0 0 0 8px rgb(255 209 102 / 0.15),
+      0 0 30px rgb(255 209 102 / 0.9);
   }
 }
 
@@ -4278,7 +4483,10 @@ kbd {
   gap: 12px;
   padding: 12px 14px;
   border-color: var(--gilt-edge);
-  box-shadow: inset 0 0 0 2px var(--c-gold), inset 0 0 38px rgb(150 100 40 / 0.36), var(--hard);
+  box-shadow:
+    inset 0 0 0 2px var(--c-gold),
+    inset 0 0 38px rgb(150 100 40 / 0.36),
+    var(--hard);
 }
 
 .new-player-body {
@@ -4319,7 +4527,10 @@ kbd {
 
 .lesson-card.is-next {
   border-color: var(--gilt-edge);
-  box-shadow: 0 0 0 3px var(--c-gold), inset 0 0 38px rgb(150 100 40 / 0.36), 0 7px 0 var(--c-ink);
+  box-shadow:
+    0 0 0 3px var(--c-gold),
+    inset 0 0 38px rgb(150 100 40 / 0.36),
+    0 7px 0 var(--c-ink);
 }
 
 .lesson-head {
@@ -4436,10 +4647,18 @@ kbd {
   font-size: 0.9rem;
 }
 
-.damage--physical { border-left-color: #8a919c; }
-.damage--fire { border-left-color: #ff7b1c; }
-.damage--magic { border-left-color: #9b7bff; }
-.damage--true { border-left-color: var(--accent); }
+.damage--physical {
+  border-left-color: #8a919c;
+}
+.damage--fire {
+  border-left-color: #ff7b1c;
+}
+.damage--magic {
+  border-left-color: #9b7bff;
+}
+.damage--true {
+  border-left-color: var(--accent);
+}
 
 .codex-grid {
   display: grid;
@@ -4724,8 +4943,10 @@ kbd {
   }
 }
 
-/* Narrow phones: the castle logo alone is the home button, so the header actions always fit. */
-@media (max-width: 479px) {
+/* Narrow screens: the castle logo alone is the home button, so the header actions always fit
+   (from 480 to about 520 px the name, the crowns, the language and three buttons did not:
+   the page scrolled sideways, found by e2e/responsive.spec.js). */
+@media (max-width: 559px) {
   .brand-name {
     display: none;
   }
@@ -4907,7 +5128,9 @@ kbd {
 /* Shop ⇄ tower panel */
 .swap-enter-active,
 .swap-leave-active {
-  transition: opacity var(--t-fast) ease, transform var(--t) var(--ease-out);
+  transition:
+    opacity var(--t-fast) ease,
+    transform var(--t) var(--ease-out);
 }
 
 .swap-enter-from {
@@ -4936,7 +5159,9 @@ kbd {
 }
 
 .pips span {
-  transition: background-color var(--t) ease, transform var(--t-slow) var(--ease-spring);
+  transition:
+    background-color var(--t) ease,
+    transform var(--t-slow) var(--ease-spring);
 }
 
 .pips span.on {
@@ -4971,11 +5196,15 @@ kbd {
 
 @keyframes gleam {
   from {
-    background-position: 0 0, 0 0;
+    background-position:
+      0 0,
+      0 0;
   }
 
   to {
-    background-position: 10em 0, 0 0;
+    background-position:
+      10em 0,
+      0 0;
   }
 }
 
@@ -5116,7 +5345,9 @@ kbd {
   margin: 0;
   border: 0;
   border-radius: 0;
-  background: linear-gradient(var(--c-ink), var(--c-ink)) top / 100% 52px no-repeat, var(--stage-ground, var(--c-ink));
+  background:
+    linear-gradient(var(--c-ink), var(--c-ink)) top / 100% 52px no-repeat,
+    var(--stage-ground, var(--c-ink));
   box-shadow: none;
 }
 
@@ -5152,11 +5383,14 @@ kbd {
 /* The powers: a strip of icons under the map, nothing else. */
 .layout-phone .power-bar {
   grid-area: powers;
-  padding: 8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  padding: 8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
   border: 0;
   border-top: 2px solid var(--c-gold);
   border-radius: 0;
-  background: var(--tex-iron) 0 0 / 280px repeat, linear-gradient(180deg, var(--iron-hi), var(--iron-lo));
+  background:
+    var(--tex-iron) 0 0 / 280px repeat,
+    linear-gradient(180deg, var(--iron-hi), var(--iron-lo));
   box-shadow: none;
 }
 
@@ -5238,12 +5472,16 @@ kbd {
 
 .sheet-bottom-enter-active,
 .sheet-top-enter-active {
-  transition: transform var(--t) var(--ease-out), opacity var(--t) var(--ease-out);
+  transition:
+    transform var(--t) var(--ease-out),
+    opacity var(--t) var(--ease-out);
 }
 
 .sheet-bottom-leave-active,
 .sheet-top-leave-active {
-  transition: transform var(--t-fast) var(--ease-in), opacity var(--t-fast) var(--ease-in);
+  transition:
+    transform var(--t-fast) var(--ease-in),
+    opacity var(--t-fast) var(--ease-in);
 }
 
 .sheet-bottom-enter-from,
@@ -5267,7 +5505,10 @@ kbd {
     border: 3px solid var(--c-ink);
     border-radius: var(--radius-lg);
     background: var(--c-ink);
-    box-shadow: 0 0 0 2px var(--rim-gold), 0 5px 0 2px var(--c-ink), var(--shadow-lg);
+    box-shadow:
+      0 0 0 2px var(--rim-gold),
+      0 5px 0 2px var(--c-ink),
+      var(--shadow-lg);
   }
 
   .stage-overlays > * {
@@ -5416,9 +5657,15 @@ kbd {
   padding: 6px 2px;
   border: 2px solid var(--c-ink);
   border-radius: 14px;
-  box-shadow: var(--highlight), inset 0 0 18px rgb(150 100 40 / 0.3), 0 var(--drop) 0 var(--c-ink);
+  box-shadow:
+    var(--highlight),
+    inset 0 0 18px rgb(150 100 40 / 0.3),
+    0 var(--drop) 0 var(--c-ink);
   scroll-snap-align: start;
-  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out), opacity var(--t) ease;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    box-shadow var(--t-press) var(--ease-out),
+    opacity var(--t) ease;
 }
 
 .build-tray.is-swipe .build-card {
@@ -5434,7 +5681,10 @@ kbd {
 .build-card.is-picked {
   --drop: 5px;
   border-color: var(--gilt-edge);
-  box-shadow: 0 0 0 3px var(--c-gold), inset 0 0 18px rgb(150 100 40 / 0.3), 0 calc(var(--drop) + 3px) 0 var(--c-ink);
+  box-shadow:
+    0 0 0 3px var(--c-gold),
+    inset 0 0 18px rgb(150 100 40 / 0.3),
+    0 calc(var(--drop) + 3px) 0 var(--c-ink);
   transform: translateY(-3px);
 }
 
@@ -5743,7 +5993,8 @@ kbd {
   }
 
   .cmap-bottom {
-    padding: 8px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    padding: 8px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
   }
 }
 

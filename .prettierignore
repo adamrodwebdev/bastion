@@ -1,0 +1,17 @@
+# Built and generated files
+dist/
+dist-*/
+release/
+standalone/
+test-results/
+playwright-report/
+package-lock.json
+# Prose is written by hand: Prettier would re-align its tables
+*.md
+# The page's head is rewritten by the portal builds (vite.config.js) one tag per line: a tag
+# Prettier splits over several lines escapes them (the Playgama package then keeps our social tags)
+index.html
+# Claude Code's own folder (other sessions' worktrees)
+.claude/
+# The worktree's link to the main checkout's packages
+node_modules/

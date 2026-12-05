@@ -2,8 +2,20 @@
   <fieldset class="segmented" :class="{ 'segmented--compact': compact }">
     <legend :class="{ 'sr-only': compact }">{{ $t('difficulty.label') }}</legend>
     <div class="segmented-track">
-      <label v-for="d in difficulties" :key="d" class="segmented-option" :class="{ 'is-active': $store.difficulty === d }" :title="$t('difficulty.' + d + 'Desc')">
-        <input type="radio" :name="name" :value="d" :checked="$store.difficulty === d" @change="$actions.setDifficulty(d)" />
+      <label
+        v-for="d in difficulties"
+        :key="d"
+        class="segmented-option"
+        :class="{ 'is-active': $store.difficulty === d }"
+        :title="$t('difficulty.' + d + 'Desc')"
+      >
+        <input
+          type="radio"
+          :name="name"
+          :value="d"
+          :checked="$store.difficulty === d"
+          @change="$actions.setDifficulty(d)"
+        />
         <span>{{ $t('difficulty.' + d) }}</span>
       </label>
     </div>

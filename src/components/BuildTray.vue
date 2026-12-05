@@ -1,5 +1,9 @@
 <template>
-  <section class="build-tray" :class="['build-tray--' + placement, { 'is-swipe': items.length > 4 }]" :aria-label="$t('hud.buildMenu')">
+  <section
+    class="build-tray"
+    :class="['build-tray--' + placement, { 'is-swipe': items.length > 4 }]"
+    :aria-label="$t('hud.buildMenu')"
+  >
     <div class="build-tray-row">
       <button
         v-for="item in items"
@@ -26,7 +30,9 @@
         </template>
         <template v-else>{{ $t('shop.pickHint') }}</template>
       </p>
-      <button type="button" class="btn-close btn-close--sm" :aria-label="$t('tower.deselect')" @click="$emit('close')"><AppIcon name="close" /></button>
+      <button type="button" class="btn-close btn-close--sm" :aria-label="$t('tower.deselect')" @click="$emit('close')">
+        <AppIcon name="close" />
+      </button>
     </div>
   </section>
 </template>

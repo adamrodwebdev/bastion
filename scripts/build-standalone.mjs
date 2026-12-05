@@ -75,7 +75,10 @@ function build() {
   }
   let html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   html = html
-    .replace('<script type="module" src="/src/main.js"></script>', '<script type="module" src="./src/main.js"></script>')
+    .replace(
+      '<script type="module" src="/src/main.js"></script>',
+      '<script type="module" src="./src/main.js"></script>',
+    )
     .replace('</head>', '    <link rel="stylesheet" href="./src/styles/main.css" />\n  </head>')
     .replace(/(href|src)="\/(?!\/)/g, '$1="./');
   writeFileSync(join(OUT, 'index.html'), html);

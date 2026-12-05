@@ -86,7 +86,7 @@ describe('SaveManager: saves the game cannot read are kept (regressions)', () =>
     const bridge = {
       storage: {
         get: () => Promise.reject(new Error('network')),
-        set: (keys, values) => {
+        set: (keys) => {
           sets.push(keys);
           return Promise.resolve();
         },
@@ -138,8 +138,20 @@ describe('SaveManager: settings read field by field, every format the game wrote
   });
 
   test('version 2.0 (volumes, story, tutorials, names)', () => {
-    const s = settingsOf({ locale: 'id', theme: 'system', difficulty: 'normal', music: 0.35, sfx: 0.5, story: false, tutorials: false, names: ['Ana', 'Luc'] });
-    assert.deepEqual([s.locale, s.music, s.sfx, s.story, s.tutorials, s.names], ['id', 0.35, 0.5, false, false, ['Ana', 'Luc']]);
+    const s = settingsOf({
+      locale: 'id',
+      theme: 'system',
+      difficulty: 'normal',
+      music: 0.35,
+      sfx: 0.5,
+      story: false,
+      tutorials: false,
+      names: ['Ana', 'Luc'],
+    });
+    assert.deepEqual(
+      [s.locale, s.music, s.sfx, s.story, s.tutorials, s.names],
+      ['id', 0.35, 0.5, false, false, ['Ana', 'Luc']],
+    );
   });
 
   test('the current settings, every field', () => {
@@ -194,7 +206,12 @@ describe('SaveManager: settings read field by field, every format the game wrote
 
   test('a change from the interface is read at the door too', () => {
     const { saves } = savesOver({});
-    saves.updateSettings({ music: '0.2', sfx: Number.NaN, names: ['\u202EAna', { toString: () => 'x' }], theme: 'dark' });
+    saves.updateSettings({
+      music: '0.2',
+      sfx: Number.NaN,
+      names: ['\u202EAna', { toString: () => 'x' }],
+      theme: 'dark',
+    });
     const s = saves.settings;
     assert.deepEqual([s.music, s.sfx, s.names, s.theme], [0.6, 0.8, ['Ana', ''], 'dark']);
   });
@@ -213,7 +230,10 @@ describe('SaveManager: progress read field by field', () => {
   });
 
   test('version 1 beyond its six levels counts nothing', () => {
-    assert.equal(savesOver({ [PROGRESS]: JSON.stringify({ version: 1, completed: 9 }) }).saves.campaign('solo').completed, 0);
+    assert.equal(
+      savesOver({ [PROGRESS]: JSON.stringify({ version: 1, completed: 9 }) }).saves.campaign('solo').completed,
+      0,
+    );
   });
 
   test('version 2 before the lessons existed (no training list)', () => {
@@ -226,24 +246,80 @@ describe('SaveManager: progress read field by field', () => {
   for (const [what, edit, check] of [
     ['crowns written as text', (p) => (p.crownsEarned = '640'), (s) => s.progress.crownsEarned === 0],
     ['crowns beyond any campaign', (p) => (p.crownsEarned = 1e308), (s) => s.progress.crownsEarned === 0],
-    ['more crowns spent than earned', (p) => (p.crownsSpent = 9999), (s) => s.progress.crownsSpent === 0 && s.progress.crowns === 640],
-    ['a rank beyond the upgrade', (p) => (p.ranks.ramparts = 99), (s) => !('ramparts' in s.ranks) && s.ranks.steel === 1],
-    ['a rank named __proto__', (p) => (p.ranks = JSON.parse('{"__proto__": 3, "steel": 1}')), (s) => Object.keys(s.ranks).join() === 'steel'],
+    [
+      'more crowns spent than earned',
+      (p) => (p.crownsSpent = 9999),
+      (s) => s.progress.crownsSpent === 0 && s.progress.crowns === 640,
+    ],
+    [
+      'a rank beyond the upgrade',
+      (p) => (p.ranks.ramparts = 99),
+      (s) => !('ramparts' in s.ranks) && s.ranks.steel === 1,
+    ],
+    [
+      'a rank named __proto__',
+      (p) => (p.ranks = JSON.parse('{"__proto__": 3, "steel": 1}')),
+      (s) => Object.keys(s.ranks).join() === 'steel',
+    ],
     ['an unknown power in the loadout', (p) => (p.loadout = ['nuke']), (s) => s.progress.loadout.length === 0],
-    ['a loadout longer than any', (p) => (p.loadout = Array(17).fill('freeze')), (s) => s.progress.loadout.length === 0],
+    [
+      'a loadout longer than any',
+      (p) => (p.loadout = Array(17).fill('freeze')),
+      (s) => s.progress.loadout.length === 0,
+    ],
     ['an episode that is a number', (p) => (p.episodes = [12]), (s) => s.progress.episodes.length === 0],
-    ['more episodes than the story has, many times over', (p) => (p.episodes = Array(51).fill('ch2')), (s) => s.progress.episodes.length === 0],
-    ['an episode with an invisible character', (p) => (p.episodes = ['ch\u202E2']), (s) => s.progress.episodes[0] === 'ch2'],
+    [
+      'more episodes than the story has, many times over',
+      (p) => (p.episodes = Array(51).fill('ch2')),
+      (s) => s.progress.episodes.length === 0,
+    ],
+    [
+      'an episode with an invisible character',
+      (p) => (p.episodes = ['ch\u202E2']),
+      (s) => s.progress.episodes[0] === 'ch2',
+    ],
     ['a lesson that does not exist', (p) => (p.training = ['t10']), (s) => s.training.length === 0],
-    ['a level written with zeros', (p) => (p.campaigns.solo.levels.l001 = p.campaigns.solo.levels.l1), (s) => levels(s) === 'l1,l12'],
+    [
+      'a level written with zeros',
+      (p) => (p.campaigns.solo.levels.l001 = p.campaigns.solo.levels.l1),
+      (s) => levels(s) === 'l1,l12',
+    ],
     ['level 101', (p) => (p.campaigns.solo.levels.l101 = p.campaigns.solo.levels.l1), (s) => levels(s) === 'l1,l12'],
-    ['a level beyond the campaign', (p) => (p.campaigns.solo.levels.l50 = p.campaigns.solo.levels.l1), (s) => levels(s) === 'l1,l12'],
-    ['stars written as text', (p) => (p.campaigns.solo.levels.l1.stars.normal = '3'), (s) => s.starsFor(1, 'normal') === 0 && s.achievementsFor(1) === 5],
+    [
+      'a level beyond the campaign',
+      (p) => (p.campaigns.solo.levels.l50 = p.campaigns.solo.levels.l1),
+      (s) => levels(s) === 'l1,l12',
+    ],
+    [
+      'stars written as text',
+      (p) => (p.campaigns.solo.levels.l1.stars.normal = '3'),
+      (s) => s.starsFor(1, 'normal') === 0 && s.achievementsFor(1) === 5,
+    ],
     ['four stars', (p) => (p.campaigns.solo.levels.l1.stars.normal = 4), (s) => s.starsFor(1, 'normal') === 0],
-    ['a level record named __proto__', (p) => (p.campaigns.solo.levels = JSON.parse('{"__proto__": {"ach": 7}, "l1": {"ach": 1}}')), (s) => s.achievementsFor(1) === 1 && levels(s) === 'l1'],
-    ['more level records than levels', (p) => Object.assign(p.campaigns.solo.levels, Object.fromEntries(Array.from({ length: 100 }, (_, i) => [`x${i}`, {}]))), (s) => levels(s) === '' && s.campaign('solo').completed === 12],
-    ['campaigns that are a list', (p) => (p.campaigns = []), (s) => s.campaign('solo').completed === 0 && s.progress.crowns === 140],
-    ['duel wins beyond any count', (p) => (p.duel.wins = [1e9, 1]), (s) => s.progress.duel.wins.join() === '0,0' && s.progress.duel.played === 3],
+    [
+      'a level record named __proto__',
+      (p) => (p.campaigns.solo.levels = JSON.parse('{"__proto__": {"ach": 7}, "l1": {"ach": 1}}')),
+      (s) => s.achievementsFor(1) === 1 && levels(s) === 'l1',
+    ],
+    [
+      'more level records than levels',
+      (p) =>
+        Object.assign(
+          p.campaigns.solo.levels,
+          Object.fromEntries(Array.from({ length: 100 }, (_, i) => [`x${i}`, {}])),
+        ),
+      (s) => levels(s) === '' && s.campaign('solo').completed === 12,
+    ],
+    [
+      'campaigns that are a list',
+      (p) => (p.campaigns = []),
+      (s) => s.campaign('solo').completed === 0 && s.progress.crowns === 140,
+    ],
+    [
+      'duel wins beyond any count',
+      (p) => (p.duel.wins = [1e9, 1]),
+      (s) => s.progress.duel.wins.join() === '0,0' && s.progress.duel.played === 3,
+    ],
   ]) {
     test(`${what}: that field falls back, the rest survives`, () => assert.ok(check(progressOf(edit))));
   }
@@ -266,7 +342,14 @@ describe('SaveManager: what cannot be read is kept, and only progress replaces i
       saves.markSeen('tutorials', 'basics');
       assert.equal(backend.items.get(PROGRESS), before);
       assert.equal(backend.writes, 0);
-      saves.completeLevel({ level: { id: 'l1', number: 1 }, difficulty: 'normal', won: true, stars: 3, score: 100, mask: 0 });
+      saves.completeLevel({
+        level: { id: 'l1', number: 1 },
+        difficulty: 'normal',
+        won: true,
+        stars: 3,
+        score: 100,
+        mask: 0,
+      });
       const written = JSON.parse(backend.items.get(PROGRESS));
       assert.equal(written.campaigns.solo.completed, 1);
       // What the game noted while the save was kept comes along.
@@ -331,7 +414,9 @@ describe('SaveManager: what cannot be read is kept, and only progress replaces i
 });
 
 describe('BridgeStorage: what Playgama gives is read at the door', () => {
-  const bridgeGiving = (values) => ({ storage: { get: () => Promise.resolve(values), set: () => Promise.resolve(), delete: () => Promise.resolve() } });
+  const bridgeGiving = (values) => ({
+    storage: { get: () => Promise.resolve(values), set: () => Promise.resolve(), delete: () => Promise.resolve() },
+  });
 
   test('text is a save and nothing is no save', async () => {
     const cloud = new BridgeStorage(bridgeGiving([V2_PROGRESS, null, undefined]));

@@ -1,6 +1,19 @@
 <template>
-  <span class="star-row" :class="{ 'star-row--lg': large }" role="img" :aria-label="$t('common.stars', { count: value })">
-    <svg v-for="s in 3" :key="s" class="star" :class="s <= value ? 'star-on' : 'star-off'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <span
+    class="star-row"
+    :class="{ 'star-row--lg': large }"
+    role="img"
+    :aria-label="$t('common.stars', { count: value })"
+  >
+    <svg
+      v-for="s in 3"
+      :key="s"
+      class="star"
+      :class="s <= value ? 'star-on' : 'star-off'"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path :fill="s <= value ? `url(#${gradient})` : undefined" :d="STAR" />
     </svg>
     <svg class="star-defs" aria-hidden="true" focusable="false">

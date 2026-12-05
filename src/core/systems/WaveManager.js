@@ -69,7 +69,13 @@ export class WaveManager {
     const w = this.waveIndex;
     for (const g of this.wave(w)) {
       for (let i = 0; i < g.count; i++) {
-        this.queue.push({ time: this.clock + g.delay + i * g.interval, type: g.type, path: g.path, air: g.air, wave: w });
+        this.queue.push({
+          time: this.clock + g.delay + i * g.interval,
+          type: g.type,
+          path: g.path,
+          air: g.air,
+          wave: w,
+        });
       }
     }
     this.queue.sort((a, b) => a.time - b.time);

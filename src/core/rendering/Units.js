@@ -17,8 +17,23 @@ export const UNIT_LOOKS = {
   grunt: { tunic: '#b03a2e', pants: '#4a3a2c', helmet: 'kettle', weapon: 'spear' },
   runner: { tunic: '#d9822b', pants: '#5a4632', helmet: 'hood', hood: '#8a5220', weapon: 'dagger', lean: 0.18 },
   wolf: { body: 'wolf', fur: '#7d838e' },
-  shield: { tunic: '#8a5a2a', pants: '#4a3a2c', helmet: 'kettle', weapon: 'spear', shield: 'tower', shieldColor: '#b07d3a' },
-  knight: { tunic: '#4b3b7a', armor: '#5d6270', helmet: 'great', weapon: 'sword', shield: 'kite', shieldColor: '#3a2f5f', bulk: 1.15 },
+  shield: {
+    tunic: '#8a5a2a',
+    pants: '#4a3a2c',
+    helmet: 'kettle',
+    weapon: 'spear',
+    shield: 'tower',
+    shieldColor: '#b07d3a',
+  },
+  knight: {
+    tunic: '#4b3b7a',
+    armor: '#5d6270',
+    helmet: 'great',
+    weapon: 'sword',
+    shield: 'kite',
+    shieldColor: '#3a2f5f',
+    bulk: 1.15,
+  },
   priest: { robe: '#2f8a5e', helmet: 'hood', hood: '#1f6a44', weapon: 'censer' },
   warlock: { robe: '#6a2a80', helmet: 'wizard', hood: '#4a1a5c', weapon: 'staff', orb: '#d27bff' },
   crow: { body: 'crow', fur: '#2e323c' },
@@ -30,11 +45,43 @@ export const UNIT_LOOKS = {
   necromancer: { robe: '#2b1b38', helmet: 'hood', hood: '#1a1024', weapon: 'skullstaff', orb: '#7dff9a' },
   skeleton: { skeleton: true, weapon: 'sword' },
   siege: { body: 'siege' },
-  champion: { armor: '#a0a5ae', tunic: '#a32020', helmet: 'great', plume: '#d23c2c', weapon: 'greatsword', cape: '#7e1a1a', bulk: 1.3 },
-  mordrac: { armor: '#2a2733', tunic: '#3e1014', helmet: 'crown', weapon: 'greatsword', cape: '#5c0d14', bulk: 1.35, eyes: '#ff4040' },
+  champion: {
+    armor: '#a0a5ae',
+    tunic: '#a32020',
+    helmet: 'great',
+    plume: '#d23c2c',
+    weapon: 'greatsword',
+    cape: '#7e1a1a',
+    bulk: 1.3,
+  },
+  mordrac: {
+    armor: '#2a2733',
+    tunic: '#3e1014',
+    helmet: 'crown',
+    weapon: 'greatsword',
+    cape: '#5c0d14',
+    bulk: 1.35,
+    eyes: '#ff4040',
+  },
   // Allies.
-  footman: { tunic: '#2f4b7c', trim: '#e9c35f', helmet: 'kettle', weapon: 'sword', shield: 'round', shieldColor: '#2f4b7c' },
-  knightAlly: { armor: '#c8ccd4', tunic: '#2f4b7c', helmet: 'great', plume: '#4a9ee0', weapon: 'sword', shield: 'kite', shieldColor: '#e9c35f', bulk: 1.1 },
+  footman: {
+    tunic: '#2f4b7c',
+    trim: '#e9c35f',
+    helmet: 'kettle',
+    weapon: 'sword',
+    shield: 'round',
+    shieldColor: '#2f4b7c',
+  },
+  knightAlly: {
+    armor: '#c8ccd4',
+    tunic: '#2f4b7c',
+    helmet: 'great',
+    plume: '#4a9ee0',
+    weapon: 'sword',
+    shield: 'kite',
+    shieldColor: '#e9c35f',
+    bulk: 1.1,
+  },
   militia: { tunic: '#8a6a3e', pants: '#4a3a2a', helmet: 'cap', weapon: 'pitchfork' },
 };
 
@@ -59,13 +106,20 @@ export function drawUnit(ctx, type, r, a) {
   const look = UNIT_LOOKS[type] || UNIT_LOOKS.grunt;
   const C = a.flash ? () => '#ffffff' : (c) => c;
   switch (look.body) {
-    case 'wolf': return wolf(ctx, look, r, a, C);
-    case 'crow': return bird(ctx, look, r, a, C, false);
-    case 'wyvern': return bird(ctx, look, r, a, C, true);
-    case 'golem': return golem(ctx, look, r, a, C);
-    case 'ram': return ram(ctx, r, a, C);
-    case 'siege': return siege(ctx, r, a, C);
-    default: return humanoid(ctx, look, r * 2.35, a, C);
+    case 'wolf':
+      return wolf(ctx, look, r, a, C);
+    case 'crow':
+      return bird(ctx, look, r, a, C, false);
+    case 'wyvern':
+      return bird(ctx, look, r, a, C, true);
+    case 'golem':
+      return golem(ctx, look, r, a, C);
+    case 'ram':
+      return ram(ctx, r, a, C);
+    case 'siege':
+      return siege(ctx, r, a, C);
+    default:
+      return humanoid(ctx, look, r * 2.35, a, C);
   }
 }
 
@@ -84,7 +138,6 @@ function humanoid(ctx, L, size, a, C) {
   const bob = a.moving ? Math.abs(Math.cos(a.phase)) * 0.03 : 0;
   if (L.lean) ctx.rotate(L.lean * (a.moving ? 1 : 0.3));
   ctx.translate(0, -bob);
-  const lw = 0.05;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   const skin = L.skeleton ? '#e6e0cc' : SKIN;
@@ -259,7 +312,7 @@ function humanoid(ctx, L, size, a, C) {
   ctx.moveTo(0.08 * bulk, shoulder);
   ctx.lineTo(hx, hyy);
   ctx.stroke();
-  weapon(ctx, L, hx, hyy, swingAng, C, a, bulk);
+  weapon(ctx, L, hx, hyy, swingAng, C, a);
   ctx.fillStyle = C(L.skeleton ? skin : armor ? shade(armor, -0.1) : SKIN);
   ctx.beginPath();
   ctx.arc(hx, hyy, 0.035 * bulk, 0, TAU);
@@ -402,7 +455,7 @@ function helmet(ctx, L, hy, hr, C, a) {
   }
 }
 
-function weapon(ctx, L, hx, hy, ang, C, a, bulk) {
+function weapon(ctx, L, hx, hy, ang, C, a) {
   ctx.save();
   ctx.translate(hx, hy);
   ctx.lineCap = 'round';
@@ -822,12 +875,46 @@ function golem(ctx, L, r, a, C) {
     ctx.stroke();
   };
   // Legs.
-  chunk([[-0.2 + step * 0.06, 0], [-0.04 + step * 0.06, 0], [-0.06, -0.3], [-0.2, -0.3]], -0.25);
-  chunk([[0.04 - step * 0.06, 0], [0.2 - step * 0.06, 0], [0.2, -0.3], [0.06, -0.3]], -0.15);
+  chunk(
+    [
+      [-0.2 + step * 0.06, 0],
+      [-0.04 + step * 0.06, 0],
+      [-0.06, -0.3],
+      [-0.2, -0.3],
+    ],
+    -0.25,
+  );
+  chunk(
+    [
+      [0.04 - step * 0.06, 0],
+      [0.2 - step * 0.06, 0],
+      [0.2, -0.3],
+      [0.06, -0.3],
+    ],
+    -0.15,
+  );
   // Back arm.
-  chunk([[-0.32, -0.72], [-0.2, -0.75], [-0.24 - step * 0.05, -0.32], [-0.38 - step * 0.05, -0.36]], -0.3);
+  chunk(
+    [
+      [-0.32, -0.72],
+      [-0.2, -0.75],
+      [-0.24 - step * 0.05, -0.32],
+      [-0.38 - step * 0.05, -0.36],
+    ],
+    -0.3,
+  );
   // Torso.
-  chunk([[-0.26, -0.28], [0.26, -0.3], [0.32, -0.66], [0.1, -0.82], [-0.22, -0.78], [-0.3, -0.55]], 0.05);
+  chunk(
+    [
+      [-0.26, -0.28],
+      [0.26, -0.3],
+      [0.32, -0.66],
+      [0.1, -0.82],
+      [-0.22, -0.78],
+      [-0.3, -0.55],
+    ],
+    0.05,
+  );
   ctx.fillStyle = C('rgba(255,255,255,0.45)');
   ctx.beginPath();
   ctx.moveTo(-0.18, -0.72);
@@ -836,14 +923,30 @@ function golem(ctx, L, r, a, C) {
   ctx.closePath();
   ctx.fill();
   // Head.
-  chunk([[-0.1, -0.8], [0.12, -0.82], [0.14, -0.98], [-0.06, -1.0]], 0.15);
+  chunk(
+    [
+      [-0.1, -0.8],
+      [0.12, -0.82],
+      [0.14, -0.98],
+      [-0.06, -1.0],
+    ],
+    0.15,
+  );
   if (!a.flash) {
     ctx.fillStyle = '#7ff3ff';
     ctx.fillRect(0.02, -0.93, 0.04, 0.025);
     ctx.fillRect(0.08, -0.93, 0.03, 0.025);
   }
   // Front arm (boulder fist).
-  chunk([[0.24, -0.7], [0.36, -0.66], [0.38 + step * 0.05, -0.3], [0.22 + step * 0.05, -0.32]], 0);
+  chunk(
+    [
+      [0.24, -0.7],
+      [0.36, -0.66],
+      [0.38 + step * 0.05, -0.3],
+      [0.22 + step * 0.05, -0.32],
+    ],
+    0,
+  );
   ctx.restore();
 }
 

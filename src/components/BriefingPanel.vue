@@ -5,13 +5,23 @@
       <div class="modal-card briefing" :class="'theme-' + level.theme">
         <header class="modal-head">
           <div>
-            <p class="eyebrow">{{ $t('campaign.chapter', { n: level.chapter }) }} · {{ $t('chapters.c' + level.chapter + '.name') }}</p>
+            <p class="eyebrow">
+              {{ $t('campaign.chapter', { n: level.chapter }) }} · {{ $t('chapters.c' + level.chapter + '.name') }}
+            </p>
             <h2 id="brief-title" class="modal-title">
               {{ $t('briefing.level', { n: level.number }) }}
-              <span v-if="level.boss" class="badge badge-danger"><AppIcon name="skull" /> {{ $t('briefing.boss') }}</span>
+              <span v-if="level.boss" class="badge badge-danger"
+                ><AppIcon name="skull" /> {{ $t('briefing.boss') }}</span
+              >
             </h2>
           </div>
-          <button ref="close" type="button" class="btn-close" :aria-label="$t('app.close')" @click="$actions.closeBriefing()">
+          <button
+            ref="close"
+            type="button"
+            class="btn-close"
+            :aria-label="$t('app.close')"
+            @click="$actions.closeBriefing()"
+          >
             <AppIcon name="close" />
           </button>
         </header>
@@ -31,8 +41,12 @@
               <SpriteIcon v-if="n.kind === 'enemy'" kind="enemy" :type="n.id" :px="40" />
               <SpriteIcon v-else :type="n.id" :px="40" />
               <span>
-                <strong>{{ n.kind === 'enemy' ? $t('enemies.' + n.id + '.name') : $t('towers.' + n.id + '.name') }}</strong>
-                <span class="news-desc">{{ n.kind === 'enemy' ? $t('enemies.' + n.id + '.desc') : $t('towers.' + n.id + '.desc') }}</span>
+                <strong>{{
+                  n.kind === 'enemy' ? $t('enemies.' + n.id + '.name') : $t('towers.' + n.id + '.name')
+                }}</strong>
+                <span class="news-desc">{{
+                  n.kind === 'enemy' ? $t('enemies.' + n.id + '.desc') : $t('towers.' + n.id + '.desc')
+                }}</span>
               </span>
             </li>
           </ul>
@@ -128,7 +142,6 @@ export default {
       return LevelCatalog.byNumber(this.number);
     },
     storyOn() {
-      // eslint-disable-next-line no-unused-expressions
       this.$store.progressTick;
       return services.saves.settings.story;
     },
@@ -158,7 +171,6 @@ export default {
       return services.saves.powerSlots;
     },
     bestStars() {
-      // eslint-disable-next-line no-unused-expressions
       this.$store.progressTick;
       return services.saves.starsFor(this.number, this.$store.difficulty, this.$store.track);
     },

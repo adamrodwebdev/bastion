@@ -69,7 +69,15 @@ export class FrostTower extends Tower {
     { damage: 9, range: 2.6, fireRate: 1.1, splash: 0.95, slow: 0.45, slowDuration: 1.7 },
     { damage: 13, range: 2.9, fireRate: 1.25, splash: 1.1, slow: 0.35, slowDuration: 2 },
   ];
-  static elite = { damage: 18, range: 3.1, fireRate: 1.3, splash: 1.2, slow: 0.3, slowDuration: 2.2, freezeChance: 0.2 };
+  static elite = {
+    damage: 18,
+    range: 3.1,
+    fireRate: 1.3,
+    splash: 1.2,
+    slow: 0.3,
+    slowDuration: 2.2,
+    freezeChance: 0.2,
+  };
 
   buildPayload(game) {
     const p = super.buildPayload(game);
@@ -109,7 +117,9 @@ export class BallistaTower extends Tower {
     const dy = Math.sin(this.angle);
     const ex = this.x + dx * this.range;
     const ey = this.y + dy * this.range;
-    game.addEffect(new Effect('beam', { x: this.x, y: this.y, x2: ex, y2: ey, ttl: 0.2, color: this.constructor.color }));
+    game.addEffect(
+      new Effect('beam', { x: this.x, y: this.y, x2: ex, y2: ey, ttl: 0.2, color: this.constructor.color }),
+    );
     for (const e of game.enemies) {
       if (!this.canHit(e)) continue;
       const t = (e.x - this.x) * dx + (e.y - this.y) * dy;
@@ -189,7 +199,16 @@ export class StormTower extends Tower {
     let factor = 1;
     for (let i = 0; i < this.stats.chains && current; i++) {
       hit.add(current);
-      game.addEffect(new Effect('bolt', { x: from.x, y: from.y, x2: current.x, y2: current.y, ttl: 0.18, color: this.constructor.color }));
+      game.addEffect(
+        new Effect('bolt', {
+          x: from.x,
+          y: from.y,
+          x2: current.x,
+          y2: current.y,
+          ttl: 0.18,
+          color: this.constructor.color,
+        }),
+      );
       const p = this.buildPayload(game);
       p.damage *= factor;
       if (this.stats.stun) p.stun = this.stats.stun;
@@ -272,7 +291,15 @@ export class BarracksTower extends Tower {
     ];
     while (this.soldiers.length < st.soldiers) {
       const [ox, oy] = offsets[this.soldiers.length];
-      const s = new Soldier({ x: this.rally.x + ox, y: this.rally.y + oy, hp, dps: st.dps, armor: st.armor, source: this, owner: this.owner });
+      const s = new Soldier({
+        x: this.rally.x + ox,
+        y: this.rally.y + oy,
+        hp,
+        dps: st.dps,
+        armor: st.armor,
+        source: this,
+        owner: this.owner,
+      });
       this.soldiers.push(s);
       game.addSoldier(s);
     }
@@ -286,7 +313,7 @@ export class BarracksTower extends Tower {
     }
   }
 
-  update(dt, game) {
+  update(dt, _game) {
     for (const s of this.soldiers) {
       if (s.alive) continue;
       s.respawnTimer += dt;
@@ -355,4 +382,3 @@ export class TreasuryTower extends Tower {
     game.addEffect(new Effect('text', { x: this.x, y: this.y - 0.3, text: `+${amount}`, color: '#ffd166', ttl: 0.9 }));
   }
 }
-

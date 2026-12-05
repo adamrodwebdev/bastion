@@ -52,7 +52,7 @@ export function buildPortalCsp(target, inlineScriptHashes = []) {
     "font-src 'self' data: https:",
     "connect-src 'self' https: wss:",
     "media-src 'self' data: blob: https:",
-    "frame-src https:",
+    'frame-src https:',
     "manifest-src 'self'",
     "worker-src 'self' blob:",
     "object-src 'none'",

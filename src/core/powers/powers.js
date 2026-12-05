@@ -23,7 +23,15 @@ export class ArrowRainPower extends Power {
 
   onActivate(game, target) {
     this._tick = 0;
-    game.addEffect(new Effect('zone', { x: target.x, y: target.y, radius: ArrowRainPower.radius, color: '#cfd8e3', ttl: this.duration }));
+    game.addEffect(
+      new Effect('zone', {
+        x: target.x,
+        y: target.y,
+        radius: ArrowRainPower.radius,
+        color: '#cfd8e3',
+        ttl: this.duration,
+      }),
+    );
   }
 
   onTick(dt, game) {
@@ -63,9 +71,21 @@ export class ReinforcementsPower extends Power {
   onActivate(game, target) {
     const cp = game.map.closestRoadPoint(target.x, target.y);
     const scale = game.powerScale;
-    [[0, 0], [-0.3, 0.2], [0.3, 0.2]].forEach(([ox, oy]) => {
+    [
+      [0, 0],
+      [-0.3, 0.2],
+      [0.3, 0.2],
+    ].forEach(([ox, oy]) => {
       game.addSoldier(
-        new Soldier({ x: cp.x + ox, y: cp.y + oy, hp: 70 * scale * game.modifier('soldierHp'), dps: 10 * Math.sqrt(scale), lifetime: 14, owner: game.powerOwner, kind: 'militia' }),
+        new Soldier({
+          x: cp.x + ox,
+          y: cp.y + oy,
+          hp: 70 * scale * game.modifier('soldierHp'),
+          dps: 10 * Math.sqrt(scale),
+          lifetime: 14,
+          owner: game.powerOwner,
+          kind: 'militia',
+        }),
       );
     });
     game.addEffect(new Effect('ring', { x: cp.x, y: cp.y, radius: 0.9, color: '#cde', ttl: 0.4 }));
@@ -146,7 +166,16 @@ export class GreekFirePower extends Power {
   static radius = 1.3;
 
   onActivate(game, target) {
-    game.addFireZone({ x: target.x, y: target.y, radius: GreekFirePower.radius, dps: 28 * game.powerScale, duration: 6, source: null, owner: game.powerOwner, cause: 'power:greekFire' });
+    game.addFireZone({
+      x: target.x,
+      y: target.y,
+      radius: GreekFirePower.radius,
+      dps: 28 * game.powerScale,
+      duration: 6,
+      source: null,
+      owner: game.powerOwner,
+      cause: 'power:greekFire',
+    });
   }
 }
 
@@ -170,7 +199,10 @@ export class WrathPower extends Power {
   static cooldown = 55;
 
   onActivate(game) {
-    const targets = game.enemies.filter((e) => e.alive).sort((a, b) => b.hp - a.hp).slice(0, 6);
+    const targets = game.enemies
+      .filter((e) => e.alive)
+      .sort((a, b) => b.hp - a.hp)
+      .slice(0, 6);
     for (const e of targets) {
       game.addEffect(new Effect('bolt', { x: e.x + 0.3, y: -0.5, x2: e.x, y2: e.y, ttl: 0.3, color: '#b9a4ff' }));
       game.damageEnemy(e, 120 * game.powerScale, DAMAGE.MAGIC, { cause: 'power:wrath' });

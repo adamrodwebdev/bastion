@@ -132,7 +132,12 @@ export class Enemy extends Entity {
    */
   takeDamage(amount, type = DAMAGE.PHYSICAL, { pierce = false } = {}) {
     if (!this.alive || this.invulnerable || amount <= 0) return 0;
-    const dealt = mitigate(amount, type, { armor: this.armor, resist: Math.min(0.9, this.resist + this.auraResist) }, { pierce });
+    const dealt = mitigate(
+      amount,
+      type,
+      { armor: this.armor, resist: Math.min(0.9, this.resist + this.auraResist) },
+      { pierce },
+    );
     this.hp -= dealt;
     this.hitFlash = 0.08;
     if (this.hp <= 0) {

@@ -241,13 +241,20 @@ export function paintTerrain(R, map) {
   }
 
   // 5. Obstacles (trees and rocks), back to front.
-  const obstacles = [...map.rockCells].map((k) => k.split(',').map(Number)).sort((a, b) => R.toScreen(a[0] + 0.5, a[1] + 0.5).y - R.toScreen(b[0] + 0.5, b[1] + 0.5).y);
+  const obstacles = [...map.rockCells]
+    .map((k) => k.split(',').map(Number))
+    .sort((a, b) => R.toScreen(a[0] + 0.5, a[1] + 0.5).y - R.toScreen(b[0] + 0.5, b[1] + 0.5).y);
   const woody = theme === 'forest' || theme === 'swamp';
   for (const [c, r] of obstacles) {
     const s = c * 31 + r * 17 + seed;
     const pick = rng(s)();
     sprite(c + 0.5, r + 0.72);
-    if (woody || (theme !== 'winter' && theme !== 'ashlands' && pick < 0.35) || (theme === 'winter' && pick < 0.5) || (theme === 'ashlands' && pick < 0.3)) {
+    if (
+      woody ||
+      (theme !== 'winter' && theme !== 'ashlands' && pick < 0.35) ||
+      (theme === 'winter' && pick < 0.5) ||
+      (theme === 'ashlands' && pick < 0.3)
+    ) {
       tree(ctx, pal, s);
       // A second, smaller tree for density.
       if (woody) {

@@ -77,7 +77,17 @@ export class Game extends EventEmitter {
    * @param {(index:number)=>Array<object>} [o.extraWave] waves after the level's list (endless)
    * @param {string|number} [o.seed]
    */
-  constructor({ level, difficulty, loadout = [], mods = {}, players = 1, hpMult = 1, endless = false, extraWave = null, seed }) {
+  constructor({
+    level,
+    difficulty,
+    loadout = [],
+    mods = {},
+    players = 1,
+    hpMult = 1,
+    endless = false,
+    extraWave = null,
+    seed,
+  }) {
     super();
     this.level = level;
     this.difficulty = difficulty;
@@ -305,7 +315,11 @@ export class Game extends EventEmitter {
     if (!T || this.isOver || !this.isTowerAllowed(type) || !this.map.isBuildable(col, row)) return null;
     const price = this.priceOf(type);
     if (!this._spend(owner, price)) return null;
-    const tower = TowerFactory.create(type, col, row, { owner, eliteUnlocked: this.eliteSet.has(type), priceFactor: this.mods.towerCost });
+    const tower = TowerFactory.create(type, col, row, {
+      owner,
+      eliteUnlocked: this.eliteSet.has(type),
+      priceFactor: this.mods.towerCost,
+    });
     this.towers.push(tower);
     this.map.place(tower);
     tower.onPlaced(this);
@@ -413,7 +427,10 @@ export class Game extends EventEmitter {
     const flying = air ?? C.stats.flying;
     const i = Math.max(0, Math.min(this.map.paths.length - 1, pathIndex));
     const path = flying ? this.map.airPaths[i] : this.map.paths[i];
-    const e = EnemyFactory.create(type, path, scaling || this.scalingFor(Math.max(0, this.waves.waveIndex)), { pathIndex: i, distance });
+    const e = EnemyFactory.create(type, path, scaling || this.scalingFor(Math.max(0, this.waves.waveIndex)), {
+      pathIndex: i,
+      distance,
+    });
     e.summoned = summoned;
     this.enemies.push(e);
     return e;
@@ -437,7 +454,12 @@ export class Game extends EventEmitter {
    * @param {string} dtype one of DAMAGE
    * @param {{pierce?:boolean, source?:object|null, owner?:number|null, cause?:string}} [o]
    */
-  damageEnemy(enemy, amount, dtype = DAMAGE.PHYSICAL, { pierce = false, source = null, owner = null, cause = 'other' } = {}) {
+  damageEnemy(
+    enemy,
+    amount,
+    dtype = DAMAGE.PHYSICAL,
+    { pierce = false, source = null, owner = null, cause = 'other' } = {},
+  ) {
     if (!enemy.alive) return 0;
     const dealt = enemy.takeDamage(amount, dtype, { pierce });
     if (source && 'damageDealt' in source) source.damageDealt += dealt;
@@ -456,7 +478,20 @@ export class Game extends EventEmitter {
    * @param {import('./entities/enemies/Enemy.js').Enemy|null} target
    */
   resolveHit(payload, x, y, target) {
-    const { damage, dtype = DAMAGE.PHYSICAL, splash = 0, slow, stun, burn, fireZone, pierce = false, crit = false, source = null, owner = null, cause = 'other' } = payload;
+    const {
+      damage,
+      dtype = DAMAGE.PHYSICAL,
+      splash = 0,
+      slow,
+      stun,
+      burn,
+      fireZone,
+      pierce = false,
+      crit = false,
+      source = null,
+      owner = null,
+      cause = 'other',
+    } = payload;
     const opts = { pierce, source, owner, cause };
     const hitsAir = !source || source.constructor.targets !== 'ground';
     const apply = (e) => {
@@ -467,7 +502,9 @@ export class Game extends EventEmitter {
     };
     if (splash > 0) {
       const r2 = splash * splash;
-      this.addEffect(new Effect('ring', { x, y, radius: splash, color: source ? source.constructor.color : '#fff', ttl: 0.3 }));
+      this.addEffect(
+        new Effect('ring', { x, y, radius: splash, color: source ? source.constructor.color : '#fff', ttl: 0.3 }),
+      );
       for (const e of this.enemies) {
         if (!e.alive || (e.flying && !hitsAir)) continue;
         if ((e.x - x) ** 2 + (e.y - y) ** 2 <= r2) apply(e);
@@ -504,8 +541,12 @@ export class Game extends EventEmitter {
     s.maxBurst = Math.max(s.maxBurst, this._recentKills.length);
     enemy.killCause = cause;
     enemy.onDeath(this);
-    this.addEffect(new Effect('spark', { x: enemy.x, y: enemy.y, radius: enemy.radius * 2.2, color: enemy.color, ttl: 0.35 }));
-    this.addEffect(new Effect('text', { x: enemy.x, y: enemy.y - 0.2, text: `+${reward}`, color: '#ffd166', ttl: 0.7 }));
+    this.addEffect(
+      new Effect('spark', { x: enemy.x, y: enemy.y, radius: enemy.radius * 2.2, color: enemy.color, ttl: 0.35 }),
+    );
+    this.addEffect(
+      new Effect('text', { x: enemy.x, y: enemy.y - 0.2, text: `+${reward}`, color: '#ffd166', ttl: 0.7 }),
+    );
     this.emit('kill', enemy);
   }
 
@@ -585,7 +626,13 @@ export class Game extends EventEmitter {
     Game._compact(this.zones);
     if (this.soldiers.some((s) => s.expired)) this.soldiers = this.soldiers.filter((s) => !s.expired);
 
-    if (this.state === 'running' && !this.waves.hasMoreWaves && !this.waves.spawning && this.enemies.length === 0 && !this.isOver) {
+    if (
+      this.state === 'running' &&
+      !this.waves.hasMoreWaves &&
+      !this.waves.spawning &&
+      this.enemies.length === 0 &&
+      !this.isOver
+    ) {
       this._finish(true);
     }
   }
@@ -624,7 +671,8 @@ export class Game extends EventEmitter {
       const r2 = z.radius * z.radius;
       for (const e of this.enemies) {
         if (!e.alive || e.flying) continue;
-        if ((e.x - z.x) ** 2 + (e.y - z.y) ** 2 <= r2) this.damageEnemy(e, z.dps * dt, DAMAGE.FIRE, { source: z.source, owner: z.owner, cause: z.cause });
+        if ((e.x - z.x) ** 2 + (e.y - z.y) ** 2 <= r2)
+          this.damageEnemy(e, z.dps * dt, DAMAGE.FIRE, { source: z.source, owner: z.owner, cause: z.cause });
       }
     }
   }

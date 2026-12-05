@@ -24,13 +24,25 @@
     "test": "node scripts/simulate.mjs",
     "test:unit": "node --test --test-concurrency=2 tests/*.test.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "build:standalone": "node scripts/build-standalone.mjs"
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "vue": "^3.5.13"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.64.0",
     "@vitejs/plugin-vue": "^5.2.1",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-vue": "10.11.1",
+    "globals": "17.15.0",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
     "vite": "^6.4.6"
   },
   "browserslist": [

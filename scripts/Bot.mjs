@@ -104,7 +104,9 @@ export class Bot {
       const gold = g.player(this.owner).gold;
       // Upgrade once the map is reasonably covered.
       if (mine.length >= 5) {
-        const t = mine.filter((x) => x.canUpgrade && x.type !== 'treasury').sort((a, b) => a.level - b.level || b.kills - a.kills)[0];
+        const t = mine
+          .filter((x) => x.canUpgrade && x.type !== 'treasury')
+          .sort((a, b) => a.level - b.level || b.kills - a.kills)[0];
         if (t && gold >= t.upgradePrice && g.random() < this.upgradeShare) {
           g.upgradeTower(t, this.owner);
           continue;

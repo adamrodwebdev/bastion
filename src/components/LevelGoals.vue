@@ -31,7 +31,6 @@ export default {
   },
   computed: {
     challenges() {
-      // eslint-disable-next-line no-unused-expressions
       this.$store.progressTick;
       return levelChallenges(this.level, services.saves.achievementsFor(this.level.number, this.track));
     },

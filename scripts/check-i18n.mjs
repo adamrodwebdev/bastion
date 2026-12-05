@@ -26,7 +26,8 @@ const LOCALES = { en, fr, id };
 const problems = [];
 
 const get = (dict, key) => key.split('.').reduce((n, p) => (n && typeof n === 'object' ? n[p] : undefined), dict);
-const flat = (o, prefix = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flat(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
+const flat = (o, prefix = '') =>
+  Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flat(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
 
 // 1. Same keys in every language.
 const ref = new Set(flat(en));
@@ -37,7 +38,10 @@ for (const [code, dict] of Object.entries(LOCALES)) {
 }
 
 // 2. Static keys used in components.
-const files = [join(ROOT, 'src/App.vue'), ...readdirSync(join(ROOT, 'src/components')).map((f) => join(ROOT, 'src/components', f))];
+const files = [
+  join(ROOT, 'src/App.vue'),
+  ...readdirSync(join(ROOT, 'src/components')).map((f) => join(ROOT, 'src/components', f)),
+];
 const used = new Set();
 for (const f of files) {
   const src = readFileSync(f, 'utf8');
@@ -46,11 +50,14 @@ for (const f of files) {
 
 // 3. Dynamic keys.
 for (const t of EnemyFactory.types()) used.add(`enemies.${t}.name`).add(`enemies.${t}.desc`);
-for (const t of TowerFactory.types()) ['name', 'desc', 'elite', 'eliteDesc'].forEach((k) => used.add(`towers.${t}.${k}`));
+for (const t of TowerFactory.types())
+  ['name', 'desc', 'elite', 'eliteDesc'].forEach((k) => used.add(`towers.${t}.${k}`));
 for (const p of PowerManager.catalogue()) used.add(`powers.${p.id}.name`).add(`powers.${p.id}.desc`);
-for (const id of Object.keys(ACHIEVEMENTS)) used.add(`achievements.list.${id}.name`).add(`achievements.list.${id}.desc`);
+for (const id of Object.keys(ACHIEVEMENTS))
+  used.add(`achievements.list.${id}.name`).add(`achievements.list.${id}.desc`);
 for (const f of ['style', 'feat', 'theme']) used.add(`achievements.families.${f}`);
-for (const u of UPGRADES) if (u.group !== 'mastery') used.add(`workshop.list.${u.id}.name`).add(`workshop.list.${u.id}.desc`);
+for (const u of UPGRADES)
+  if (u.group !== 'mastery') used.add(`workshop.list.${u.id}.name`).add(`workshop.list.${u.id}.desc`);
 for (const g of ['defence', 'arsenal', 'command', 'mastery']) used.add(`workshop.groups.${g}`);
 for (const c of CHAPTERS) ['name', 'desc', 'boss'].forEach((k) => used.add(`chapters.c${c.id}.${k}`));
 for (const b of BEATS) {
@@ -63,18 +70,44 @@ for (const k of ['first', 'strongest', 'closest']) used.add(`tower.targets.${k}`
 for (const k of ['damage', 'range', 'dps', 'kills', 'soldiers', 'hp', 'buff', 'income']) used.add(`tower.stats.${k}`);
 for (const k of ['firstWin', 'stars', 'challenges', 'allChallenges', 'replay', 'training']) used.add(`end.crowns.${k}`);
 for (const d of ['easy', 'normal', 'hard']) used.add(`difficulty.${d}`).add(`difficulty.${d}Desc`);
-for (const k of ['select', 'build', 'second', 'wave', 'upgrade', 'early', 'targeting', 'newTower', 'newPower']) used.add(`tutorial.${k}`);
-for (const k of ['build', 'move', 'select', 'upgrade', 'wave', 'powers', 'pause', 'p2']) used.add(`settings.keyList.${k}.keys`).add(`settings.keyList.${k}.what`);
+for (const k of ['select', 'build', 'second', 'wave', 'upgrade', 'early', 'targeting', 'newTower', 'newPower'])
+  used.add(`tutorial.${k}`);
+for (const k of ['build', 'move', 'select', 'upgrade', 'wave', 'powers', 'pause', 'p2'])
+  used.add(`settings.keyList.${k}.keys`).add(`settings.keyList.${k}.what`);
 for (const l of LESSONS) {
   ['title', 'desc', 'learned'].forEach((k) => used.add(`training.lessons.${l.id}.${k}`));
   for (const s of l.steps) used.add(`training.steps.${l.id}.${s.key}`);
 }
 for (const k of ['basics', 'towers', 'enemies', 'powers', 'two']) used.add(`learn.tabs.${k}`);
-for (const k of ['goal', 'build', 'gold', 'waves', 'upgrade', 'powers', 'stars', 'workshop']) used.add(`learn.rules.${k}.title`).add(`learn.rules.${k}.text`);
-const damage = new Set(['physical', 'fire', 'magic', 'true', ...TowerFactory.catalogue().map((t) => t.dtype).filter(Boolean)]);
+for (const k of ['goal', 'build', 'gold', 'waves', 'upgrade', 'powers', 'stars', 'workshop'])
+  used.add(`learn.rules.${k}.title`).add(`learn.rules.${k}.text`);
+const damage = new Set([
+  'physical',
+  'fire',
+  'magic',
+  'true',
+  ...TowerFactory.catalogue()
+    .map((t) => t.dtype)
+    .filter(Boolean),
+]);
 for (const d of damage) used.add(`learn.damage.${d}.name`).add(`learn.damage.${d}.text`);
-for (const k of ['boss', 'flying', 'stealth', 'armored', 'resistant', 'unslowable', 'unblockable', 'fast']) used.add(`learn.traits.${k}`);
-for (const k of ['air', 'stealth', 'armor', 'golem', 'healer', 'warlock', 'ram', 'siege', 'necro', 'fast', 'berserker', 'boss']) used.add(`learn.tips.${k}`);
+for (const k of ['boss', 'flying', 'stealth', 'armored', 'resistant', 'unslowable', 'unblockable', 'fast'])
+  used.add(`learn.traits.${k}`);
+for (const k of [
+  'air',
+  'stealth',
+  'armor',
+  'golem',
+  'healer',
+  'warlock',
+  'ram',
+  'siege',
+  'necro',
+  'fast',
+  'berserker',
+  'boss',
+])
+  used.add(`learn.tips.${k}`);
 
 for (const key of used) {
   for (const [code, dict] of Object.entries(LOCALES)) {

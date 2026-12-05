@@ -100,9 +100,17 @@ export class DuelMatch extends EventEmitter {
     const picked = rng.shuffle([...pool]).slice(0, kinds);
     picked.forEach((type, g) => {
       const s = EnemyFactory.get(type).stats;
-      groups.push({ type, count: Math.max(1, Math.round(budget / picked.length / s.threat)), interval: Math.max(0.35, 0.3 + s.threat * 0.15), delay: g * 2, path: 0, air: s.flying });
+      groups.push({
+        type,
+        count: Math.max(1, Math.round(budget / picked.length / s.threat)),
+        interval: Math.max(0.35, 0.3 + s.threat * 0.15),
+        delay: g * 2,
+        path: 0,
+        air: s.flying,
+      });
     });
-    if (index > 0 && index % 10 === 9) groups.push({ type: 'champion', count: 1, interval: 1, delay: 5, path: 0, air: false });
+    if (index > 0 && index % 10 === 9)
+      groups.push({ type: 'champion', count: 1, interval: 1, delay: 5, path: 0, air: false });
     return groups;
   }
 

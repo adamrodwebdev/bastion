@@ -56,15 +56,43 @@ export default {
     nextChapter: 'Chapitre suivant',
   },
   chapters: {
-    c1: { name: 'La Frontière', desc: 'Les prairies du nord. Les premiers éclaireurs de Mordrac franchissent la frontière.', boss: 'Gorm, chef de meute' },
-    c2: { name: 'Les Marais', desc: 'Brume, roseaux et eau noire. On ne bâtit pas sur l’eau.', boss: 'Morgue, la sorcière des marais' },
-    c3: { name: 'Le Désert', desc: 'Les mercenaires du sable et leurs sapeurs invisibles.', boss: 'Kharos, seigneur des sables' },
-    c4: { name: 'La Montagne', desc: 'Des cols étroits, et des vouivres dans le ciel.', boss: 'Vharga, dompteuse de vouivres' },
-    c5: { name: 'L’Hiver', desc: 'La neige, les loups et les golems de glace.', boss: 'Brumhild, la géante des glaces' },
-    c6: { name: 'La Forêt noire', desc: 'Des arbres sans lumière et des morts qui se relèvent.', boss: 'Malgrave, le nécromancien' },
+    c1: {
+      name: 'La Frontière',
+      desc: 'Les prairies du nord. Les premiers éclaireurs de Mordrac franchissent la frontière.',
+      boss: 'Gorm, chef de meute',
+    },
+    c2: {
+      name: 'Les Marais',
+      desc: 'Brume, roseaux et eau noire. On ne bâtit pas sur l’eau.',
+      boss: 'Morgue, la sorcière des marais',
+    },
+    c3: {
+      name: 'Le Désert',
+      desc: 'Les mercenaires du sable et leurs sapeurs invisibles.',
+      boss: 'Kharos, seigneur des sables',
+    },
+    c4: {
+      name: 'La Montagne',
+      desc: 'Des cols étroits, et des vouivres dans le ciel.',
+      boss: 'Vharga, dompteuse de vouivres',
+    },
+    c5: {
+      name: 'L’Hiver',
+      desc: 'La neige, les loups et les golems de glace.',
+      boss: 'Brumhild, la géante des glaces',
+    },
+    c6: {
+      name: 'La Forêt noire',
+      desc: 'Des arbres sans lumière et des morts qui se relèvent.',
+      boss: 'Malgrave, le nécromancien',
+    },
     c7: { name: 'L’Orage', desc: 'Sorciers, béliers et pluie sans fin.', boss: 'Orvald, briseur de portes' },
     c8: { name: 'Les Terres brûlées', desc: 'Cendres, forges et tours de siège.', boss: 'Ignar, maître des forges' },
-    c9: { name: 'Les Remparts', desc: 'Les derniers murs avant la capitale. Trois routes, aucune retraite.', boss: 'Sire Corvin, champion de Mordrac' },
+    c9: {
+      name: 'Les Remparts',
+      desc: 'Les derniers murs avant la capitale. Trois routes, aucune retraite.',
+      boss: 'Sire Corvin, champion de Mordrac',
+    },
     c10: { name: 'La Capitale', desc: 'La dernière bataille. Mordrac vient en personne.', boss: 'Le duc Mordrac' },
   },
   briefing: {
@@ -98,7 +126,10 @@ export default {
     grunt: { name: 'Fantassin', desc: 'Le gros de la horde.' },
     runner: { name: 'Éclaireur', desc: 'Rapide mais fragile.' },
     wolf: { name: 'Loup de guerre', desc: 'Très rapide, arrive en meute.' },
-    shield: { name: 'Porte-bouclier', desc: 'Flèches et boulets glissent sur son bouclier. La magie et le feu passent.' },
+    shield: {
+      name: 'Porte-bouclier',
+      desc: 'Flèches et boulets glissent sur son bouclier. La magie et le feu passent.',
+    },
     knight: { name: 'Chevalier noir', desc: 'Cuirassé et lent. Coûte deux vies.' },
     priest: { name: 'Prêtre de guerre', desc: 'Soigne les ennemis autour de lui.' },
     warlock: { name: 'Sorcier', desc: 'Protège ses alliés contre la magie et le feu.' },
@@ -115,16 +146,66 @@ export default {
     mordrac: { name: 'Le duc Mordrac', desc: 'Se protège par moments et appelle ses chevaliers.' },
   },
   towers: {
-    archer: { name: 'Archers', desc: 'Tirs rapides. Atteint les volants.', elite: 'Tir double', eliteDesc: 'tire sur deux ennemis à la fois.' },
-    barracks: { name: 'Caserne', desc: 'Des soldats bloquent la route et se battent.', elite: 'Chevaliers', eliteDesc: 'des chevaliers en armure remplacent les soldats.' },
-    cannon: { name: 'Bombarde', desc: 'Explosion de zone au sol.', elite: 'Mortier', eliteDesc: 'chaque explosion assomme un instant.' },
-    frost: { name: 'Tour de givre', desc: 'Magie qui ralentit. Atteint les volants.', elite: 'Blizzard', eliteDesc: 'peut geler net les ennemis.' },
-    ballista: { name: 'Baliste', desc: 'Très longue portée, perce les armures. Atteint les volants.', elite: 'Perce-ligne', eliteDesc: 'le carreau traverse toute une file d’ennemis.' },
-    watch: { name: 'Tour de guet', desc: 'Révèle les invisibles et allonge la portée des tours voisines.', elite: 'Phare', eliteDesc: 'plus grand rayon, et les tours voisines font des coups critiques.' },
-    treasury: { name: 'Trésorerie', desc: 'Rapporte de l’or à chaque vague.', elite: 'Banque', eliteDesc: 'rapporte beaucoup plus d’or.' },
-    catapult: { name: 'Catapulte', desc: 'Portée énorme, grosse zone, mais lente et pas de près.', elite: 'Pierres de feu', eliteDesc: 'les pierres enflamment ce qu’elles touchent.' },
-    fire: { name: 'Brasero', desc: 'Courte portée, enflamme les ennemis.', elite: 'Naphte', eliteDesc: 'laisse le sol en feu.' },
-    storm: { name: 'Tour d’orage', desc: 'L’éclair saute d’ennemi en ennemi. Atteint les volants.', elite: 'Tempête', eliteDesc: 'plus de rebonds, et l’éclair assomme.' },
+    archer: {
+      name: 'Archers',
+      desc: 'Tirs rapides. Atteint les volants.',
+      elite: 'Tir double',
+      eliteDesc: 'tire sur deux ennemis à la fois.',
+    },
+    barracks: {
+      name: 'Caserne',
+      desc: 'Des soldats bloquent la route et se battent.',
+      elite: 'Chevaliers',
+      eliteDesc: 'des chevaliers en armure remplacent les soldats.',
+    },
+    cannon: {
+      name: 'Bombarde',
+      desc: 'Explosion de zone au sol.',
+      elite: 'Mortier',
+      eliteDesc: 'chaque explosion assomme un instant.',
+    },
+    frost: {
+      name: 'Tour de givre',
+      desc: 'Magie qui ralentit. Atteint les volants.',
+      elite: 'Blizzard',
+      eliteDesc: 'peut geler net les ennemis.',
+    },
+    ballista: {
+      name: 'Baliste',
+      desc: 'Très longue portée, perce les armures. Atteint les volants.',
+      elite: 'Perce-ligne',
+      eliteDesc: 'le carreau traverse toute une file d’ennemis.',
+    },
+    watch: {
+      name: 'Tour de guet',
+      desc: 'Révèle les invisibles et allonge la portée des tours voisines.',
+      elite: 'Phare',
+      eliteDesc: 'plus grand rayon, et les tours voisines font des coups critiques.',
+    },
+    treasury: {
+      name: 'Trésorerie',
+      desc: 'Rapporte de l’or à chaque vague.',
+      elite: 'Banque',
+      eliteDesc: 'rapporte beaucoup plus d’or.',
+    },
+    catapult: {
+      name: 'Catapulte',
+      desc: 'Portée énorme, grosse zone, mais lente et pas de près.',
+      elite: 'Pierres de feu',
+      eliteDesc: 'les pierres enflamment ce qu’elles touchent.',
+    },
+    fire: {
+      name: 'Brasero',
+      desc: 'Courte portée, enflamme les ennemis.',
+      elite: 'Naphte',
+      eliteDesc: 'laisse le sol en feu.',
+    },
+    storm: {
+      name: 'Tour d’orage',
+      desc: 'L’éclair saute d’ennemi en ennemi. Atteint les volants.',
+      elite: 'Tempête',
+      eliteDesc: 'plus de rebonds, et l’éclair assomme.',
+    },
   },
   tower: {
     level: 'Niveau {n}',
@@ -140,7 +221,16 @@ export default {
     confirmSell: 'Confirmer',
     targetCycle: 'Cible : {target}. Appuyez pour changer',
     targets: { first: 'Première', strongest: 'Plus forte', closest: 'Plus proche' },
-    stats: { damage: 'Dégâts', range: 'Portée', dps: 'DPS', kills: 'Éliminés', soldiers: 'Soldats', hp: 'Vie', buff: 'Bonus', income: 'Or/vague' },
+    stats: {
+      damage: 'Dégâts',
+      range: 'Portée',
+      dps: 'DPS',
+      kills: 'Éliminés',
+      soldiers: 'Soldats',
+      hp: 'Vie',
+      buff: 'Bonus',
+      income: 'Or/vague',
+    },
   },
   shop: {
     title: 'Tours',
@@ -163,7 +253,10 @@ export default {
     onlyDuringWave: 'Utilisables une fois la première vague lancée.',
     aimTouch: 'touchez l’endroit visé',
     cancelAim: 'Annuler',
-    arrowRain: { name: 'Pluie de flèches', desc: 'Des volées de flèches sur l’endroit choisi. Touche aussi les volants.' },
+    arrowRain: {
+      name: 'Pluie de flèches',
+      desc: 'Des volées de flèches sur l’endroit choisi. Touche aussi les volants.',
+    },
     freeze: { name: 'Gel', desc: 'Tous les ennemis s’arrêtent quelques secondes (les boss ralentissent).' },
     reinforcements: { name: 'Renforts', desc: 'Trois miliciens bloquent la route à l’endroit choisi.' },
     goldRush: { name: 'Ruée vers l’or', desc: 'L’or des ennemis éliminés est doublé.' },
@@ -244,7 +337,8 @@ export default {
     wave: 'Prêt ? Lance la première vague.',
     waveTouch: 'Prêt ? Touche le drapeau pour appeler la première vague.',
     upgrade: 'Choisis une de tes tours, puis « Améliorer » : une tour de niveau 2 vaut presque deux tours.',
-    early: 'Tu peux appeler la vague suivante avant la fin du compte à rebours : chaque seconde gagnée rapporte de l’or.',
+    early:
+      'Tu peux appeler la vague suivante avant la fin du compte à rebours : chaque seconde gagnée rapporte de l’or.',
     targeting: 'Sélectionne une tour : tu peux choisir sa cible. « Plus forte » est idéale contre les chevaliers.',
     newTower: 'Nouvelle tour : {tower}. {desc}',
     newPower: 'Nouveau pouvoir : {power}. {desc} Essaie-le maintenant !',
@@ -252,7 +346,8 @@ export default {
   workshop: {
     title: 'Atelier',
     crowns: 'Couronnes',
-    intro: 'Rapporte-moi des couronnes, apprenti, et je perfectionnerai tes défenses. Les meilleures pièces demandent aussi des étoiles.',
+    intro:
+      'Rapporte-moi des couronnes, apprenti, et je perfectionnerai tes défenses. Les meilleures pièces demandent aussi des étoiles.',
     groups: { defence: 'Défense', arsenal: 'Arsenal', command: 'Commandement', mastery: 'Maîtrises des tours' },
     mastery: 'Maîtrise : {tower}',
     rank: 'Rang {n} sur {max}',
@@ -276,7 +371,8 @@ export default {
   },
   achievements: {
     title: 'Succès',
-    intro: 'Trois défis par niveau, 300 en tout. Chaque défi relevé rapporte 100 couronnes, et 50 de plus pour les trois d’un même niveau.',
+    intro:
+      'Trois défis par niveau, 300 en tout. Chaque défi relevé rapporte 100 couronnes, et 50 de plus pour les trois d’un même niveau.',
     families: { style: 'Style', feat: 'Exploit', theme: 'Thème' },
     list: {
       noPower: { name: 'Sans artifice', desc: 'Gagner sans utiliser de pouvoir.' },
@@ -504,14 +600,16 @@ export default {
     },
     steps: {
       t1: {
-        welcome: 'Bienvenue, apprenti ! Les soldats de Mordrac suivent la route jusqu’au château. Chaque ennemi qui passe te coûte une vie. Arrêtons-les !',
+        welcome:
+          'Bienvenue, apprenti ! Les soldats de Mordrac suivent la route jusqu’au château. Chaque ennemi qui passe te coûte une vie. Arrêtons-les !',
         tile: 'Sélectionne la case d’herbe qui brille, au bord de la route.',
         shop: 'Bien ! Choisis maintenant les Archers dans la boutique : la tour se construit sur ta case.',
         shopTouch: 'Bien ! Choisis maintenant les Archers : un appui montre leur portée, un second les construit.',
         second: 'Une seule tour ne suffira pas. Construis-en une deuxième sur la case qui brille.',
         wave: 'Tes défenses sont prêtes. Lance la première vague avec ce bouton.',
         waveTouch: 'Tes défenses sont prêtes. Touche le drapeau pour appeler la première vague.',
-        watch: 'Regarde : tes archers tirent tout seuls sur les ennemis à portée. Chaque ennemi vaincu te rapporte de l’or.',
+        watch:
+          'Regarde : tes archers tirent tout seuls sur les ennemis à portée. Chaque ennemi vaincu te rapporte de l’or.',
         select: 'Vague repoussée ! Sélectionne maintenant ta première tour.',
         upgrade: 'Améliore-la : elle frappera plus fort et plus loin. Ça coûte de l’or, mais ça vaut le coup.',
         more: 'Parfait. Lance la vague suivante quand tu es prêt.',
@@ -521,9 +619,11 @@ export default {
         intro: 'Une tour seule laisse filer les ennemis rapides. Aujourd’hui : la caserne et ses soldats.',
         barracks: 'Sélectionne la case qui brille, puis la Caserne dans la boutique.',
         barracksTouch: 'Touche la case qui brille, puis deux fois la Caserne.',
-        soldiers: 'Ses soldats se postent sur la route et retiennent les ennemis pendant que tes tours les abattent. S’ils tombent, ils reviennent après quelques secondes.',
+        soldiers:
+          'Ses soldats se postent sur la route et retiennent les ennemis pendant que tes tours les abattent. S’ils tombent, ils reviennent après quelques secondes.',
         archers: 'Ajoute des Archers derrière tes soldats, sur la case qui brille.',
-        range: 'Sélectionne ces archers : le cercle montre leur portée. Une bonne place couvre le plus de route possible.',
+        range:
+          'Sélectionne ces archers : le cercle montre leur portée. Une bonne place couvre le plus de route possible.',
         targeting: 'Tu peux choisir qui ils visent : le premier, le plus fort ou le plus proche. Essaie « Plus fort ».',
         wave: 'C’est parti : lance la vague !',
         sell: 'Astuce : une tour mal placée peut être vendue. Tu récupères une partie de son prix.',
@@ -534,7 +634,8 @@ export default {
         build: 'Construis deux tours près de la case qui brille : Archers ou Bombarde, à toi de voir.',
         wave: 'Lance la première vague.',
         speed: 'Trop lent ? Ce bouton accélère le jeu (×2, puis ×3).',
-        early: 'Tu peux appeler la vague suivante avant la fin du compte à rebours : plus tu es en avance, plus le bonus d’or est gros.',
+        early:
+          'Tu peux appeler la vague suivante avant la fin du compte à rebours : plus tu es en avance, plus le bonus d’or est gros.',
         power: 'Beaucoup d’ennemis ? Utilise la Pluie de flèches : appuie sur son bouton…',
         aim: '… puis vise la route là où les ennemis sont regroupés.',
         cooldown: 'Après usage, un pouvoir se recharge : le cercle autour de son bouton montre le temps restant.',
@@ -545,12 +646,16 @@ export default {
       t4: {
         intro: 'Chaque ennemi a son point faible. Un bon défenseur regarde toujours ce qui arrive.',
         info: 'Ici, tu vois la prochaine vague. Avant chaque niveau, le briefing présente aussi les nouveaux ennemis.',
-        flyers: 'Des corbeaux ! Les volants ignorent la route, et seules certaines tours les touchent, comme les Archers et la Baliste. Construis-en une.',
+        flyers:
+          'Des corbeaux ! Les volants ignorent la route, et seules certaines tours les touchent, comme les Archers et la Baliste. Construis-en une.',
         wave: 'Lance la vague.',
-        sappers: 'Des sapeurs invisibles approchent. Sans Tour de guet, tes tours ne les voient pas : construis-en une près de la route.',
+        sappers:
+          'Des sapeurs invisibles approchent. Sans Tour de guet, tes tours ne les voient pas : construis-en une près de la route.',
         next2: 'Bien vu ! Lance la vague suivante.',
-        armor: 'Les chevaliers noirs sont blindés : flèches et boulets leur font peu de mal. La Tour de givre frappe par la magie et les ralentit. Construis-en une.',
-        types: 'Retiens : la magie et le feu percent les armures, les flèches et les boulets battent ceux qui résistent à la magie. Varie tes tours !',
+        armor:
+          'Les chevaliers noirs sont blindés : flèches et boulets leur font peu de mal. La Tour de givre frappe par la magie et les ralentit. Construis-en une.',
+        types:
+          'Retiens : la magie et le feu percent les armures, les flèches et les boulets battent ceux qui résistent à la magie. Varie tes tours !',
         finish: 'Dernières vagues : tout le monde à la fois. Montre-moi ce que tu as appris !',
       },
     },
@@ -628,7 +733,8 @@ export default {
     groundOnly: 'Au sol seulement',
     fromLevel: 'Dès le niveau {n}',
     afterLevel: 'Après le niveau {n}',
-    powersLead: 'Les pouvoirs se débloquent en finissant certains niveaux. Avant chaque partie, tu choisis ceux que tu emportes.',
+    powersLead:
+      'Les pouvoirs se débloquent en finissant certains niveaux. Avant chaque partie, tu choisis ceux que tu emportes.',
     cooldown: 'Recharge {s} s',
     targeted: 'À viser',
     traits: {
@@ -674,7 +780,8 @@ export default {
     haptics: 'Vibrations',
     hapticsDesc: 'Une courte vibration quand vous construisez, améliorez ou perdez une vie (téléphones compatibles).',
     motion: 'Animations',
-    motionDesc: 'Bannières entre les écrans, panneaux et effets de combat animés. Désactivées : de courts fondus seulement.',
+    motionDesc:
+      'Bannières entre les écrans, panneaux et effets de combat animés. Désactivées : de courts fondus seulement.',
     motionSystem: 'Votre appareil demande moins d’animations : de courts fondus seulement.',
     players: 'Noms des joueurs',
     keys: 'Clavier',
@@ -699,13 +806,15 @@ export default {
     title: 'Deux joueurs',
     intro: 'Sur le même appareil : à la souris et au clavier sur ordinateur, au doigt sur tablette.',
     coop: 'Coopération',
-    coopDesc: 'Défendez la même carte. Chacun a son or et ses tours ; les vies sont communes, les ennemis plus résistants.',
+    coopDesc:
+      'Défendez la même carte. Chacun a son or et ses tours ; les vies sont communes, les ennemis plus résistants.',
     coopP1: 'Joueur 1 : souris ou doigt.',
     coopP2: 'Joueur 2 : clavier (flèches, 1 à 0, U, Retour arrière), ou doigt après avoir choisi son nom.',
     coopProgress: 'Campagne à deux : {n} niveaux gagnés',
     coopPlay: 'Campagne à deux',
     duel: 'Duel',
-    duelDesc: 'Chacun sa carte, les mêmes vagues. Envoyez des troupes chez l’adversaire : elles augmentent aussi vos revenus. Le dernier debout gagne.',
+    duelDesc:
+      'Chacun sa carte, les mêmes vagues. Envoyez des troupes chez l’adversaire : elles augmentent aussi vos revenus. Le dernier debout gagne.',
     arena: 'Champ de bataille',
     duelRecord: '{played} duels · Joueur 1 : {a} · Joueur 2 : {b}',
     duelPlay: 'Lancer le duel',
@@ -716,9 +825,11 @@ export default {
     prepare: 'Préparez vos défenses : {s} s',
     wave: 'Vague {n}',
     howTo: 'Règles et commandes',
-    rules: 'Les deux plateaux reçoivent les mêmes vagues. Chaque troupe envoyée chez l’adversaire augmente votre revenu, versé au début de chaque vague. Le joueur qui n’a plus de vies perd.',
+    rules:
+      'Les deux plateaux reçoivent les mêmes vagues. Chaque troupe envoyée chez l’adversaire augmente votre revenu, versé au début de chaque vague. Le joueur qui n’a plus de vies perd.',
     keysP1: 'Joueur 1 : W A S D pour bouger, 1 à 5 pour construire, R améliorer, F vendre, Z X C pour envoyer.',
-    keysP2: 'Joueur 2 : flèches pour bouger, 6 à 0 pour construire, L améliorer, K vendre, B N M pour envoyer (ou pavé numérique).',
+    keysP2:
+      'Joueur 2 : flèches pour bouger, 6 à 0 pour construire, L améliorer, K vendre, B N M pour envoyer (ou pavé numérique).',
     winner: '{name} l’emporte !',
     summary: 'Le duel a duré {waves} vagues.',
     again: 'Revanche',

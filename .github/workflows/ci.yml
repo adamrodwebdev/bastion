@@ -1,8 +1,9 @@
-# Checks every pull request and every push to main: the builds (site and portals,
-# with the Playgama package and its checks), the translations, the unit tests (what
-# comes from outside is read at the door: saves, address, portals, keys, fields), and
-# the campaign bot (all 100 levels must stay winnable in Normal and Easy). Same steps
-# as the checklist in CONTRIBUTING.md.
+# Checks every pull request and every push: lint and format, the builds (site and
+# portals, with the Playgama package and its checks), the translations, the unit tests
+# (what comes from outside is read at the door: saves, address, portals, keys, fields),
+# the campaign bot (all 100 levels must stay winnable in Normal and Easy), and the
+# end-to-end journeys on Chromium and WebKit (phone and computer). Same steps as the
+# checklist in CONTRIBUTING.md.
 name: CI
 
 on:
@@ -42,6 +43,12 @@ jobs:
       - name: Installation
         run: npm ci
 
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Mise en forme (Prettier)
+        run: npm run format:check
+
       - name: Build du site
         run: npm run build
 
@@ -65,3 +72,38 @@ jobs:
 
       - name: Campagne en Facile (robot)
         run: node scripts/simulate.mjs --diff=easy
+
+  e2e:
+    name: Parcours (Chromium et WebKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Playwright's own image: its browsers and their system libraries, the same version as
+    # @playwright/test in package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installation
+        run: npm ci
+
+      - name: Build du site
+        run: npm run build
+
+      - name: Parcours de bout en bout
+        run: npx playwright test
+        env:
+          HOME: /root
+
+      - name: Rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

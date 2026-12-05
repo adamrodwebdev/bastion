@@ -27,7 +27,13 @@ function stage() {
   const level = LevelCatalog.byNumber(LEVEL);
   level.towers = TowerFactory.types();
   const all = TowerFactory.types();
-  const game = new Game({ level, difficulty: Difficulty.get('normal'), loadout: [], mods: { elite: all }, seed: 'cover' });
+  const game = new Game({
+    level,
+    difficulty: Difficulty.get('normal'),
+    loadout: [],
+    mods: { elite: all },
+    seed: 'cover',
+  });
   game.players[0].gold = 1e9;
   const path = game.map.paths[0];
 
@@ -40,7 +46,8 @@ function stage() {
     for (const side of i % 2 ? [1, -1] : [-1, 1]) {
       const col = Math.floor(p.x + normal.x * side * 1.05);
       const row = Math.floor(p.y + normal.y * side * 1.05);
-      if (!game.map.isBuildable(col, row) || placed.some((t) => Math.abs(t.col - col) + Math.abs(t.row - row) < 2)) continue;
+      if (!game.map.isBuildable(col, row) || placed.some((t) => Math.abs(t.col - col) + Math.abs(t.row - row) < 2))
+        continue;
       const tower = game.buildTower(TOWERS[i], col, row);
       if (!tower) continue;
       while (tower.canUpgrade) game.upgradeTower(tower);
@@ -164,7 +171,13 @@ export function paint(width, height) {
 }
 
 /** Video formats, best first: MP4 (H.264) where the browser records it, else WebM. */
-const FORMATS = ['video/mp4;codecs=avc1.640033', 'video/mp4;codecs=avc1.4d0033', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+const FORMATS = [
+  'video/mp4;codecs=avc1.640033',
+  'video/mp4;codecs=avc1.4d0033',
+  'video/mp4',
+  'video/webm;codecs=vp9',
+  'video/webm',
+];
 
 /**
  * Films a silent preview video in real time (no fast-forward): the cover as its
@@ -199,7 +212,8 @@ export async function film(width, height, seconds = 18) {
   const HOLD = 0.8;
   const FADE = 1.4;
   const ease = (k) => k * k * (3 - 2 * k);
-  const column = () => ARMY.forEach((type, i) => game.spawnEnemy(type, { distance: Math.max(0.5, front - 7 - i * 0.55) }));
+  const column = () =>
+    ARMY.forEach((type, i) => game.spawnEnemy(type, { distance: Math.max(0.5, front - 7 - i * 0.55) }));
   const start = performance.now();
   let last = start;
   let spare = 0;

@@ -53,7 +53,11 @@ describe('readNumber: a value that must already be a number', () => {
       { name: 'minus Infinity', value: Number.NEGATIVE_INFINITY },
     ],
     (row) => `refuses ${row.name}`,
-    ({ value }) => assert.equal(problem(() => readNumber(value, LEVEL, 'level')), 'not-a-number'),
+    ({ value }) =>
+      assert.equal(
+        problem(() => readNumber(value, LEVEL, 'level')),
+        'not-a-number',
+      ),
   );
 
   each(
@@ -65,7 +69,11 @@ describe('readNumber: a value that must already be a number', () => {
       { value: -1, expected: 'out-of-range' },
     ],
     (row) => `refuses ${row.value} as a level (${row.expected})`,
-    ({ value, expected }) => assert.equal(problem(() => readNumber(value, LEVEL, 'level')), expected),
+    ({ value, expected }) =>
+      assert.equal(
+        problem(() => readNumber(value, LEVEL, 'level')),
+        expected,
+      ),
   );
 
   each(
@@ -110,7 +118,11 @@ describe('parseNumber: text that must spell a number', () => {
       { name: 'sixteen digits', text: '1234567890123456' },
     ],
     (row) => `refuses ${row.name}`,
-    ({ text }) => assert.equal(problem(() => parseNumber(text, LEVEL, 'level')), 'not-a-number'),
+    ({ text }) =>
+      assert.equal(
+        problem(() => parseNumber(text, LEVEL, 'level')),
+        'not-a-number',
+      ),
   );
 
   each(
@@ -120,7 +132,11 @@ describe('parseNumber: text that must spell a number', () => {
       { name: 'an array', value: ['12'] },
     ],
     (row) => `refuses ${row.name} as text`,
-    ({ value }) => assert.equal(problem(() => parseNumber(value, LEVEL, 'level')), 'not-text'),
+    ({ value }) =>
+      assert.equal(
+        problem(() => parseNumber(value, LEVEL, 'level')),
+        'not-text',
+      ),
   );
 
   each(
@@ -138,7 +154,10 @@ describe('parseNumber: text that must spell a number', () => {
   });
 
   test('still checks the range once the text is a number', () => {
-    assert.equal(problem(() => parseNumber('61', LEVEL, 'level')), 'out-of-range');
+    assert.equal(
+      problem(() => parseNumber('61', LEVEL, 'level')),
+      'out-of-range',
+    );
   });
 });
 
@@ -153,7 +172,11 @@ describe('readText: a value that must be text', () => {
       { name: 'an object that turns into text', value: { toString: () => 'Ana' } },
     ],
     (row) => `refuses ${row.name}`,
-    ({ value }) => assert.equal(problem(() => readText(value, NAME, 'name')), 'not-text'),
+    ({ value }) =>
+      assert.equal(
+        problem(() => readText(value, NAME, 'name')),
+        'not-text',
+      ),
   );
 
   each(
@@ -175,7 +198,10 @@ describe('readText: a value that must be text', () => {
   );
 
   test('keeps emoji joined by zero-width joiners', () => {
-    assert.equal(readText('\u{1F468}\u200D\u{1F469}\u200D\u{1F467} team', NAME, 'name'), '\u{1F468}\u200D\u{1F469}\u200D\u{1F467} team');
+    assert.equal(
+      readText('\u{1F468}\u200D\u{1F469}\u200D\u{1F467} team', NAME, 'name'),
+      '\u{1F468}\u200D\u{1F469}\u200D\u{1F467} team',
+    );
   });
 
   test('keeps markup as written: it is escaped where it is shown', () => {
@@ -194,7 +220,11 @@ describe('readText: a value that must be text', () => {
       { name: 'only invisible characters', text: '\u200B\u202E\uFEFF' },
     ],
     (row) => `refuses a required text that is ${row.name}`,
-    ({ text }) => assert.equal(problem(() => readText(text, NAME, 'name')), 'empty'),
+    ({ text }) =>
+      assert.equal(
+        problem(() => readText(text, NAME, 'name')),
+        'empty',
+      ),
   );
 
   test('accepts an empty text when the field is optional', () => {
@@ -203,18 +233,27 @@ describe('readText: a value that must be text', () => {
 
   test('counts characters, not UTF-16 units', () => {
     assert.equal(readText('\u{1F600}'.repeat(12), NAME, 'name'), '\u{1F600}'.repeat(12));
-    assert.equal(problem(() => readText('\u{1F600}'.repeat(13), NAME, 'name')), 'too-long');
+    assert.equal(
+      problem(() => readText('\u{1F600}'.repeat(13), NAME, 'name')),
+      'too-long',
+    );
   });
 
   test('measures the length once cleaned', () => {
     assert.equal(readText(`  ${'a'.repeat(12)}  `, NAME, 'name'), 'a'.repeat(12));
-    assert.equal(problem(() => readText('a'.repeat(13), NAME, 'name')), 'too-long');
+    assert.equal(
+      problem(() => readText('a'.repeat(13), NAME, 'name')),
+      'too-long',
+    );
   });
 
   test('checks an allow-list against the whole cleaned text', () => {
     const slug = { maxLength: 20, pattern: /^[a-z0-9-]+$/ };
     assert.equal(readText(' game-on ', slug, 'slug'), 'game-on');
-    assert.equal(problem(() => readText('game on!', slug, 'slug')), 'bad-format');
+    assert.equal(
+      problem(() => readText('game on!', slug, 'slug')),
+      'bad-format',
+    );
   });
 
   each(
@@ -253,7 +292,11 @@ describe('readChoice and readBoolean', () => {
       { name: 'null', value: null },
     ],
     (row) => `refuses ${row.name}`,
-    ({ value }) => assert.equal(problem(() => readChoice(value, THEMES, 'theme')), 'not-a-choice'),
+    ({ value }) =>
+      assert.equal(
+        problem(() => readChoice(value, THEMES, 'theme')),
+        'not-a-choice',
+      ),
   );
 
   each(
@@ -263,7 +306,11 @@ describe('readChoice and readBoolean', () => {
       { name: 'null', value: null },
     ],
     (row) => `refuses ${row.name} as a boolean`,
-    ({ value }) => assert.equal(problem(() => readBoolean(value, 'muted')), 'not-a-boolean'),
+    ({ value }) =>
+      assert.equal(
+        problem(() => readBoolean(value, 'muted')),
+        'not-a-boolean',
+      ),
   );
 
   test('accepts a real boolean', () => {
@@ -280,12 +327,19 @@ describe('InputRecord: an object from outside, read field by field', () => {
       { name: 'a number', value: 3 },
     ],
     (row) => `refuses ${row.name} as a record`,
-    ({ value }) => assert.equal(problem(() => InputRecord.from(value, 'save')), 'not-a-record'),
+    ({ value }) =>
+      assert.equal(
+        problem(() => InputRecord.from(value, 'save')),
+        'not-a-record',
+      ),
   );
 
   test('refuses a stored text longer than its limit before parsing it', () => {
     const huge = JSON.stringify({ name: 'a'.repeat(SAVE_SIZE) });
-    assert.equal(problem(() => InputRecord.parse(huge, SAVE_SIZE, 'save')), 'too-long');
+    assert.equal(
+      problem(() => InputRecord.parse(huge, SAVE_SIZE, 'save')),
+      'too-long',
+    );
   });
 
   test('reads a stored text exactly as long as its limit', () => {
@@ -295,11 +349,17 @@ describe('InputRecord: an object from outside, read field by field', () => {
   });
 
   test('refuses a stored value that is not text', () => {
-    assert.equal(problem(() => InputRecord.parse(null, SAVE_SIZE, 'save')), 'not-text');
+    assert.equal(
+      problem(() => InputRecord.parse(null, SAVE_SIZE, 'save')),
+      'not-text',
+    );
   });
 
   test('refuses text that is not JSON', () => {
-    assert.equal(problem(() => InputRecord.parse('{level: 3', SAVE_SIZE, 'save')), 'bad-format');
+    assert.equal(
+      problem(() => InputRecord.parse('{level: 3', SAVE_SIZE, 'save')),
+      'bad-format',
+    );
   });
 
   test('reads typed fields from JSON', () => {
@@ -317,8 +377,14 @@ describe('InputRecord: an object from outside, read field by field', () => {
   test('sees only its own fields, never inherited ones', () => {
     const save = InputRecord.from({}, 'save');
     assert.equal(save.has('toString'), false);
-    assert.equal(problem(() => save.text('toString', NAME)), 'not-text');
-    assert.equal(problem(() => save.record('constructor')), 'not-a-record');
+    assert.equal(
+      problem(() => save.text('toString', NAME)),
+      'not-text',
+    );
+    assert.equal(
+      problem(() => save.record('constructor')),
+      'not-a-record',
+    );
   });
 
   test('tells a field that is null from a missing one', () => {
@@ -331,7 +397,10 @@ describe('InputRecord: an object from outside, read field by field', () => {
   test('lists its own field names up to a maximum, for maps keyed by data', () => {
     const days = InputRecord.parse('{"2026-11-08": 120, "2026-11-09": 95}', SAVE_SIZE, 'records');
     assert.deepEqual(days.keys(10), ['2026-11-08', '2026-11-09']);
-    assert.equal(problem(() => days.keys(1)), 'too-many');
+    assert.equal(
+      problem(() => days.keys(1)),
+      'too-many',
+    );
   });
 
   test('reads a list item by item, with the index in the path', () => {
@@ -343,8 +412,14 @@ describe('InputRecord: an object from outside, read field by field', () => {
   test('refuses a list longer than allowed, or a field that is not a list', () => {
     const save = InputRecord.parse('{"stars": [1, 2, 3], "name": "Ana"}', SAVE_SIZE, 'save');
     const two = { maxItems: 2, item: (value, field) => readNumber(value, LEVEL, field) };
-    assert.equal(problem(() => save.list('stars', two)), 'too-many');
-    assert.equal(problem(() => save.list('name', two)), 'not-a-list');
+    assert.equal(
+      problem(() => save.list('stars', two)),
+      'too-many',
+    );
+    assert.equal(
+      problem(() => save.list('name', two)),
+      'not-a-list',
+    );
   });
 });
 

@@ -225,7 +225,15 @@ export class Renderer {
       return;
     }
     if (this.corpses.length > 40) this.corpses.shift();
-    this.corpses.push({ type: e.type, r: e.radius, x: e.x, y: e.y, face: this._faces.get(e) || 1, t: 0, ttl: e.boss ? 3.5 : 1.8 });
+    this.corpses.push({
+      type: e.type,
+      r: e.radius,
+      x: e.x,
+      y: e.y,
+      face: this._faces.get(e) || 1,
+      t: 0,
+      ttl: e.boss ? 3.5 : 1.8,
+    });
   }
 
   // ------------------------------------------------------------- frame
@@ -255,7 +263,8 @@ export class Renderer {
     this._clock += dt;
     this.fx.update(dt);
     for (const c of this.corpses) c.t += dt;
-    if (this.corpses.length && this.corpses[0].t > this.corpses[0].ttl) this.corpses = this.corpses.filter((c) => c.t < c.ttl);
+    if (this.corpses.length && this.corpses[0].t > this.corpses[0].ttl)
+      this.corpses = this.corpses.filter((c) => c.t < c.ttl);
     const t = this._clock;
 
     let ox = 0;
@@ -272,10 +281,11 @@ export class Renderer {
 
     // --- ground layer (world space)
     ctx.setTransform(...this._worldTransform(ox, oy));
-    if (!this.reducedMotion) for (const key of game.map.waterCells) {
-      const [c, r] = key.split(',').map(Number);
-      waterShimmer(ctx, c, r, t, this.landscape.waterLight);
-    }
+    if (!this.reducedMotion)
+      for (const key of game.map.waterCells) {
+        const [c, r] = key.split(',').map(Number);
+        waterShimmer(ctx, c, r, t, this.landscape.waterLight);
+      }
     if (this.showAirLanes) this._airLanes(game.map);
     this.fx.drawDecals(ctx);
     this._drawZones(game.zones, t);
@@ -311,9 +321,14 @@ export class Renderer {
     const list = [];
     const depth = (x, y) => this.toScreen(x, y).y;
     for (const g of this._gates) list.push({ d: depth(g.x, g.y) + 0.3 * this.scale, draw: () => this._drawGate(g, t) });
-    for (const tw of game.towers) list.push({ d: depth(tw.x, tw.y) + 0.34 * this.scale, draw: () => this._drawTower(tw, tw === ui.selectedTower, ui.coop, t) });
+    for (const tw of game.towers)
+      list.push({
+        d: depth(tw.x, tw.y) + 0.34 * this.scale,
+        draw: () => this._drawTower(tw, tw === ui.selectedTower, ui.coop, t),
+      });
     for (const s of game.soldiers) if (s.alive) list.push({ d: depth(s.x, s.y), draw: () => this._drawSoldier(s, t) });
-    for (const e of game.enemies) if (!e.flying && e.alive) list.push({ d: depth(e.x, e.y), draw: () => this._drawEnemy(e, game, t) });
+    for (const e of game.enemies)
+      if (!e.flying && e.alive) list.push({ d: depth(e.x, e.y), draw: () => this._drawEnemy(e, game, t) });
     for (const c of this.corpses) list.push({ d: depth(c.x, c.y) - 0.2 * this.scale, draw: () => this._drawCorpse(c) });
     list.sort((a, b) => a.d - b.d);
     for (const item of list) item.draw();
@@ -326,12 +341,16 @@ export class Renderer {
     ctx.setTransform(...this._worldTransform(ox, oy));
     this._drawEffects(game.effects);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    this.fx.draw(ctx, (x, y) => {
-      const p = this.toScreen(x, y);
-      p.x += ox;
-      p.y += oy;
-      return p;
-    }, this.scale);
+    this.fx.draw(
+      ctx,
+      (x, y) => {
+        const p = this.toScreen(x, y);
+        p.x += ox;
+        p.y += oy;
+        return p;
+      },
+      this.scale,
+    );
 
     // --- night and weather
     if (this.night) this._drawNight(game, t);
@@ -348,10 +367,17 @@ export class Renderer {
     for (const e of game.enemies) {
       if (e.alive && e.hp < e.maxHp && (!e.stealth || e.revealed)) {
         const lift = e.flying ? 0.35 : 0;
-        this._hpBar(e.x, e.y, unitHeight(e.type, e.radius) + lift + 0.08, Math.max(0.5, e.radius * 2.2) * (e.boss ? 1.8 : 1), e.hpRatio);
+        this._hpBar(
+          e.x,
+          e.y,
+          unitHeight(e.type, e.radius) + lift + 0.08,
+          Math.max(0.5, e.radius * 2.2) * (e.boss ? 1.8 : 1),
+          e.hpRatio,
+        );
       }
     }
-    for (const s of game.soldiers) if (s.alive && s.hp < s.maxHp) this._hpBar(s.x, s.y, 0.62, 0.34, s.hpRatio, '#6bd06b');
+    for (const s of game.soldiers)
+      if (s.alive && s.hp < s.maxHp) this._hpBar(s.x, s.y, 0.62, 0.34, s.hpRatio, '#6bd06b');
     this._drawTexts(game.effects);
   }
 
@@ -444,7 +470,11 @@ export class Renderer {
   _drawCells(game, ui) {
     const ctx = this.ctx;
     const hc = ui.hoverCell;
-    if (hc && game.map.inBounds(hc.col, hc.row) && (!ui.selectedCell || hc.col !== ui.selectedCell.col || hc.row !== ui.selectedCell.row)) {
+    if (
+      hc &&
+      game.map.inBounds(hc.col, hc.row) &&
+      (!ui.selectedCell || hc.col !== ui.selectedCell.col || hc.row !== ui.selectedCell.row)
+    ) {
       ctx.fillStyle = 'rgba(255,250,230,0.18)';
       ctx.fillRect(hc.col + 0.04, hc.row + 0.04, 0.92, 0.92);
     }
@@ -539,9 +569,9 @@ export class Renderer {
         ctx.fill();
         if (!this.reducedMotion) {
           for (let i = 0; i < 14; i++) {
-            const k = ((t * 2.2 + i * 0.137) % 1);
+            const k = (t * 2.2 + i * 0.137) % 1;
             const a = i * 2.39996;
-            const d = fx.radius * Math.sqrt(((i * 0.618) % 1));
+            const d = fx.radius * Math.sqrt((i * 0.618) % 1);
             const x = fx.x + Math.cos(a) * d;
             const y = fx.y + Math.sin(a) * d;
             this._sprite(x, y);
@@ -601,7 +631,8 @@ export class Renderer {
     // Muzzle smoke and embers.
     if (tw.recoil > 0.95) {
       const top = topOf(tw.type, tw.level);
-      if (tw.type === 'cannon') this.fx.smoke(tw.x + Math.cos(tw.angle) * 0.3, tw.y + Math.sin(tw.angle) * 0.3, 2, -top, false);
+      if (tw.type === 'cannon')
+        this.fx.smoke(tw.x + Math.cos(tw.angle) * 0.3, tw.y + Math.sin(tw.angle) * 0.3, 2, -top, false);
     }
     if (tw.type === 'fire' && Math.random() < 0.12) this.fx.embers(tw.x, tw.y, 1, -topOf('fire', tw.level) + 0.1);
     // Rally flag of the barracks.
@@ -712,7 +743,14 @@ export class Renderer {
     ctx.translate(0, k * 0.05);
     ctx.save();
     ctx.scale(c.face, 1);
-    drawUnit(ctx, c.type, c.r, { phase: 0, moving: false, attack: 0, flash: false, t: 0, dead: Math.min(1, c.t * 1.6) });
+    drawUnit(ctx, c.type, c.r, {
+      phase: 0,
+      moving: false,
+      attack: 0,
+      flash: false,
+      t: 0,
+      dead: Math.min(1, c.t * 1.6),
+    });
     ctx.restore();
     ctx.globalAlpha = 1;
   }
@@ -728,7 +766,8 @@ export class Renderer {
     const d = Math.hypot(s.x - w.x, s.y - w.y);
     w.moving = d > 0.002;
     w.phase += d * 14;
-    const angle = d > 0.002 ? Math.atan2(s.y - w.y, s.x - w.x) : s.engaged ? Math.atan2(s.engaged.y - s.y, s.engaged.x - s.x) : 0;
+    const angle =
+      d > 0.002 ? Math.atan2(s.y - w.y, s.x - w.x) : s.engaged ? Math.atan2(s.engaged.y - s.y, s.engaged.x - s.x) : 0;
     w.x = s.x;
     w.y = s.y;
     const face = d > 0.002 || s.engaged ? this._face(s, angle) : this._faces.get(s) || 1;
@@ -987,7 +1026,13 @@ export class Renderer {
     for (const part of this.fx.parts) {
       if (part.k === 'ember' || part.k === 'blast') {
         const q = this.toScreen(part.x, part.y);
-        glow(q.x, q.y - part.z * s, part.k === 'blast' ? part.size * 2 : 0.15, '255,150,60', 0.4 * (part.life / part.max));
+        glow(
+          q.x,
+          q.y - part.z * s,
+          part.k === 'blast' ? part.size * 2 : 0.15,
+          '255,150,60',
+          0.4 * (part.life / part.max),
+        );
       }
     }
     ctx.globalCompositeOperation = 'source-over';

@@ -1,7 +1,13 @@
 <template>
-  <section class="panel tower-panel" :class="{ 'tower-panel--compact': compact }" :aria-label="$t('towers.' + info.type + '.name')">
+  <section
+    class="panel tower-panel"
+    :class="{ 'tower-panel--compact': compact }"
+    :aria-label="$t('towers.' + info.type + '.name')"
+  >
     <div class="tower-panel-head">
-      <span :key="info.id + '-' + info.level" class="tower-sprite"><SpriteIcon :type="info.type" :level="Math.min(info.level, 3)" :elite="info.elite" :px="48" /></span>
+      <span :key="info.id + '-' + info.level" class="tower-sprite"
+        ><SpriteIcon :type="info.type" :level="Math.min(info.level, 3)" :elite="info.elite" :px="48"
+      /></span>
       <div>
         <h2 class="panel-title">{{ $t('towers.' + info.type + '.name') }}</h2>
         <p class="tower-level">
@@ -12,20 +18,40 @@
           </span>
         </p>
       </div>
-      <button type="button" class="btn-close btn-close--sm" :aria-label="$t('tower.deselect')" @click="$emit('close')"><AppIcon name="close" /></button>
+      <button type="button" class="btn-close btn-close--sm" :aria-label="$t('tower.deselect')" @click="$emit('close')">
+        <AppIcon name="close" />
+      </button>
     </div>
 
     <dl class="stats">
-      <div v-for="s in info.stats" :key="s.key"><dt>{{ $t('tower.stats.' + s.key) }}</dt><dd>{{ s.value }}</dd></div>
+      <div v-for="s in info.stats" :key="s.key">
+        <dt>{{ $t('tower.stats.' + s.key) }}</dt>
+        <dd>{{ s.value }}</dd>
+      </div>
     </dl>
 
     <p v-if="!info.mine" class="notice">{{ $t('tower.notYours') }}</p>
 
-    <fieldset v-if="!compact && info.canTarget && info.mine" class="segmented segmented--compact segmented--small" data-tutorial="targeting">
+    <fieldset
+      v-if="!compact && info.canTarget && info.mine"
+      class="segmented segmented--compact segmented--small"
+      data-tutorial="targeting"
+    >
       <legend>{{ $t('tower.targeting') }}</legend>
       <div class="segmented-track">
-        <label v-for="id in targetings" :key="id" class="segmented-option" :class="{ 'is-active': info.targeting === id }">
-          <input type="radio" :name="'targeting-' + info.id" :value="id" :checked="info.targeting === id" @change="$emit('targeting', id)" />
+        <label
+          v-for="id in targetings"
+          :key="id"
+          class="segmented-option"
+          :class="{ 'is-active': info.targeting === id }"
+        >
+          <input
+            type="radio"
+            :name="'targeting-' + info.id"
+            :value="id"
+            :checked="info.targeting === id"
+            @change="$emit('targeting', id)"
+          />
           <span>{{ $t('tower.targets.' + id) }}</span>
         </label>
       </div>

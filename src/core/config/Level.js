@@ -66,7 +66,8 @@ export class Level {
 
   /** Waves are generated on first use (the level list is built at start-up). */
   get waves() {
-    if (!this._waves) this._waves = WaveGenerator.generate({ number: this.number, roads: this.roads, favour: this.favour });
+    if (!this._waves)
+      this._waves = WaveGenerator.generate({ number: this.number, roads: this.roads, favour: this.favour });
     return this._waves;
   }
 
@@ -119,7 +120,13 @@ export class Level {
       // A pond: a seed cell and a few neighbours.
       const [sc, sr] = far.pop();
       const cluster = [[sc, sr]];
-      for (const [dc, dr] of rng.shuffle([[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1]])) {
+      for (const [dc, dr] of rng.shuffle([
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+        [0, -1],
+        [1, 1],
+      ])) {
         if (cluster.length >= Math.min(budget, 4)) break;
         const c = sc + dc;
         const r = sr + dr;

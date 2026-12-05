@@ -3,7 +3,7 @@
  */
 
 /** Rewards that a video ad can unlock. */
-export const REWARDS = Object.freeze(['revive', 'double-crowns'])
+export const REWARDS = Object.freeze(['revive', 'double-crowns']);
 
 /**
  * Reward ticket (anti-cheat).
@@ -14,21 +14,21 @@ export const REWARDS = Object.freeze(['revive', 'double-crowns'])
  * is rejected, and each ticket can only be used once, for the intended
  * reward.
  */
-const live = new WeakMap()
+const live = new WeakMap();
 
 export class RewardTicket {
   /** @param {string} purpose */
   constructor(purpose) {
-    if (!REWARDS.includes(purpose)) throw new Error(`Unknown reward: ${purpose}`)
-    this.purpose = purpose
-    Object.freeze(this)
+    if (!REWARDS.includes(purpose)) throw new Error(`Unknown reward: ${purpose}`);
+    this.purpose = purpose;
+    Object.freeze(this);
   }
 
   /** Reserved for ad services. */
   static issue(purpose) {
-    const ticket = new RewardTicket(purpose)
-    live.set(ticket, purpose)
-    return ticket
+    const ticket = new RewardTicket(purpose);
+    live.set(ticket, purpose);
+    return ticket;
   }
 
   /**
@@ -37,8 +37,8 @@ export class RewardTicket {
    * @param {string} purpose
    */
   static redeem(ticket, purpose) {
-    if (!(ticket instanceof RewardTicket) || live.get(ticket) !== purpose) return false
-    live.delete(ticket)
-    return true
+    if (!(ticket instanceof RewardTicket) || live.get(ticket) !== purpose) return false;
+    live.delete(ticket);
+    return true;
   }
 }

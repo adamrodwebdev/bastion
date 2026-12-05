@@ -17,7 +17,11 @@ import { MemoryBackend } from './helpers.mjs';
 function fakeBridge({ language = 'en', progress = true } = {}) {
   const listeners = new Map();
   const on = (event, fn) => listeners.set(event, [...(listeners.get(event) ?? []), fn]);
-  const off = (event, fn) => listeners.set(event, (listeners.get(event) ?? []).filter((f) => f !== fn));
+  const off = (event, fn) =>
+    listeners.set(
+      event,
+      (listeners.get(event) ?? []).filter((f) => f !== fn),
+    );
   const fire = (event, value) => (listeners.get(event) ?? []).forEach((fn) => fn(value));
   const bridge = {
     shown: 0,

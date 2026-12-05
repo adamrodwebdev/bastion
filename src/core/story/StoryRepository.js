@@ -43,16 +43,106 @@ export const BEATS = Object.freeze([
  * and old king Aubert joins in on the ramparts and in the capital.
  */
 export const LINE_SPEAKERS = Object.freeze([
-  G, Y, G, G, Y, G, G, Y, G, M, // 1-10   the border
-  G, Y, G, Y, G, G, Y, G, Y, M, // 11-20  the marshes
-  G, Y, G, Y, G, Y, G, Y, G, M, // 21-30  the desert
-  G, Y, G, Y, G, Y, G, Y, G, M, // 31-40  the mountains
-  G, Y, G, Y, G, Y, G, Y, G, M, // 41-50  winter
-  G, Y, G, Y, G, Y, G, Y, G, M, // 51-60  the black forest
-  G, Y, G, Y, G, Y, G, Y, G, M, // 61-70  the storm
-  G, Y, G, Y, G, Y, G, Y, G, M, // 71-80  the ashlands
-  Y, G, Y, G, Y, A, G, Y, A, M, // 81-90  the ramparts
-  Y, G, A, Y, G, A, Y, G, A, M, // 91-100 the capital
+  G,
+  Y,
+  G,
+  G,
+  Y,
+  G,
+  G,
+  Y,
+  G,
+  M, // 1-10   the border
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  G,
+  Y,
+  G,
+  Y,
+  M, // 11-20  the marshes
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  M, // 21-30  the desert
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  M, // 31-40  the mountains
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  M, // 41-50  winter
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  M, // 51-60  the black forest
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  M, // 61-70  the storm
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  G,
+  M, // 71-80  the ashlands
+  Y,
+  G,
+  Y,
+  G,
+  Y,
+  A,
+  G,
+  Y,
+  A,
+  M, // 81-90  the ramparts
+  Y,
+  G,
+  A,
+  Y,
+  G,
+  A,
+  Y,
+  G,
+  A,
+  M, // 91-100 the capital
 ]);
 
 // Consistency check at load time (a typo fails immediately).

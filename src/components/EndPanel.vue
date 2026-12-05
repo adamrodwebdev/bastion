@@ -2,11 +2,17 @@
   <div class="board-overlay end-overlay" role="dialog" aria-modal="true" aria-labelledby="end-title">
     <div class="end-card card">
       <template v-if="result.training">
-        <h2 id="end-title" class="end-title" :class="result.won ? 'is-won' : 'is-lost'">{{ result.won ? $t('training.won') : $t('end.lost') }}</h2>
-        <p class="end-text">{{ result.won ? $t('training.lessons.' + result.training + '.learned') : $t('training.lost') }}</p>
+        <h2 id="end-title" class="end-title" :class="result.won ? 'is-won' : 'is-lost'">
+          {{ result.won ? $t('training.won') : $t('end.lost') }}
+        </h2>
+        <p class="end-text">
+          {{ result.won ? $t('training.lessons.' + result.training + '.learned') : $t('training.lost') }}
+        </p>
       </template>
       <template v-else>
-        <h2 id="end-title" class="end-title" :class="result.won ? 'is-won' : 'is-lost'">{{ result.won ? $t('end.won') : $t('end.lost') }}</h2>
+        <h2 id="end-title" class="end-title" :class="result.won ? 'is-won' : 'is-lost'">
+          {{ result.won ? $t('end.won') : $t('end.lost') }}
+        </h2>
         <p class="end-text">{{ result.won ? $t('end.wonText') : $t('end.lostText') }}</p>
         <StarRow v-if="result.won" :value="result.stars" large />
         <p class="end-score">{{ $t('end.score', { score: result.score }) }}</p>
@@ -30,7 +36,9 @@
         </button>
       </div>
 
-      <p v-for="id in result.newPowers" :key="id" class="notice notice--success">{{ $t('end.unlocked', { power: $t('powers.' + id + '.name') }) }}</p>
+      <p v-for="id in result.newPowers" :key="id" class="notice notice--success">
+        {{ $t('end.unlocked', { power: $t('powers.' + id + '.name') }) }}
+      </p>
       <p v-if="result.won && result.last" class="notice">{{ $t('end.campaignDone') }}</p>
 
       <button v-if="result.canRevive" type="button" class="btn btn-secondary" @click="$emit('revive')">
@@ -38,9 +46,27 @@
       </button>
 
       <div class="end-actions">
-        <button v-if="result.won && !result.last" ref="primary" type="button" class="btn btn-primary" @click="$emit('next')">{{ nextLabel }}</button>
-        <button ref="retry" type="button" class="btn" :class="result.won && !result.last ? 'btn-secondary' : 'btn-primary'" @click="$emit('retry')">{{ $t('end.retry') }}</button>
-        <button type="button" class="btn btn-ghost" @click="$emit('levels')">{{ result.training ? $t('training.back') : $t('end.levels') }}</button>
+        <button
+          v-if="result.won && !result.last"
+          ref="primary"
+          type="button"
+          class="btn btn-primary"
+          @click="$emit('next')"
+        >
+          {{ nextLabel }}
+        </button>
+        <button
+          ref="retry"
+          type="button"
+          class="btn"
+          :class="result.won && !result.last ? 'btn-secondary' : 'btn-primary'"
+          @click="$emit('retry')"
+        >
+          {{ $t('end.retry') }}
+        </button>
+        <button type="button" class="btn btn-ghost" @click="$emit('levels')">
+          {{ result.training ? $t('training.back') : $t('end.levels') }}
+        </button>
       </div>
     </div>
   </div>

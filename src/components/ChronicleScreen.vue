@@ -8,7 +8,9 @@
           <PixelPortrait v-if="b.seen" :id="b.face" height="3.5rem" decorative />
           <AppIcon v-else name="lock" class="episode-lock" />
           <span class="episode-text">
-            <span class="eyebrow">{{ b.id === 'epilogue' ? $t('story.epilogueLabel') : $t('campaign.chapter', { n: b.chapter }) }}</span>
+            <span class="eyebrow">{{
+              b.id === 'epilogue' ? $t('story.epilogueLabel') : $t('campaign.chapter', { n: b.chapter })
+            }}</span>
             <strong>{{ b.seen ? $t('story.' + b.id + '.title') : $t('story.locked') }}</strong>
           </span>
         </button>
@@ -32,7 +34,6 @@ export default {
   components: { AppIcon, ScreenHeader, PixelPortrait },
   computed: {
     beats() {
-      // eslint-disable-next-line no-unused-expressions
       this.$store.progressTick;
       return StoryRepository.all().map((b) => ({
         id: b.id,
