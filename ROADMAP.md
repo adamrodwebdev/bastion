@@ -62,6 +62,41 @@ Le joueur ne pose plus seulement des tours le long d'une route : il commande les
 | Atelier | Des déblocages au lieu de bonus en pourcentage | Garder une puissance modeste et des enjeux |
 | Plus tard | Mode roguelike « Expédition » (il recyclera le générateur de cartes actuel) ; pas de héros | Le héros coûte trop cher en animation |
 
+## Décisions du 5 décembre 2026 (après-midi) : Bastion passe en 3D
+
+| Sujet | Décision | Pourquoi |
+|---|---|---|
+| Rendu | **3D avec three.js** (WebGL2), à la place du canvas 2D | Choix du propriétaire, plutôt qu'une 2D en WebGL : le relief, l'eau du fossé, la lumière et les réactions entre états |
+| Caméra | Fixe, de trois quarts, avec un zoom au pincement ou à la molette | Lisible, facile à toucher ; le zoom aide sur une petite fenêtre |
+| Personnages | Animés : squelettes et clips (marche, coups, réactions, mort) | Choix du propriétaire, plutôt que des figurines rigides |
+| Ligne visuelle | **La même que Catapulte Mania v7**, dont Bastion est la suite : monde réaliste (géométrie réelle, textures scannées CC0, ciel et lumière physiques), Fumivore pour les titres et le HUD, Mordrac qui industrialise son royaume à la vapeur (machines de fer riveté, cuivre, fumée), la gravure gardée pour les menus et les écrans d'histoire | Un seul royaume, une seule image ; les assets se partagent |
+| Assets | Réutiliser ceux de Catapulte Mania v7 (unités réalistes déjà gréées et animées, textures, végétation, machines à vapeur) et partager ce que Bastion ajoute, par `private-assets/shared/` | « Payer une fois, réutiliser toujours » ; aucun crédit dépensé sans l'accord du propriétaire |
+| Les défauts de mise en page de la 2.x | La fenêtre carrée et le téléphone à l'horizontale partent avec le nouvel écran de combat de la v3 | Le combat est entièrement redessiné en 3D |
+
+### Ce que la 3D demande, et les garde-fous
+
+- **Une foule animée sur un téléphone modeste.** Un niveau de tower defense montre des dizaines
+  d'ennemis à la fois ; une unité réaliste de Catapulte Mania pèse jusqu'à 20 000 triangles. Il
+  faut des versions légères (LOD, de l'ordre de 1 500 à 4 000 triangles en combat) et une
+  animation de foule : clips cuits en texture (vertex animation textures) et instanciés, plutôt
+  qu'un squelette calculé par ennemi.
+- **La lumière cuite** autant que possible (la caméra est fixe), une seule ombre portée ou des
+  ombres en disque, des textures compressées (KTX2) et des modèles compressés (meshopt).
+- **Trois niveaux de qualité** qui se règlent seuls quand les images ralentissent ; cible basse :
+  un Android de 4 Go à 30 images par seconde, haute : 60.
+- **Lighthouse reste à 100** : l'écran titre reste en HTML, la 3D se charge par morceaux à
+  l'entrée en combat ; son poids est mesuré à chaque version.
+- **Les shaders préparés à l'avance**, un par image, avant que la scène ne s'affiche (leçon de
+  Mesa : un programme se compile au premier dessin).
+- **Sans WebGL2**, un écran clair le dit (WebKit et Chromium sans carte graphique gardent leurs
+  tests) ; la 3D ne se replie pas en 2D.
+- **Le moteur ne change pas de nature** : les règles restent sur leur grille et leurs routes,
+  jouées sans écran par le robot ; la 3D n'est qu'un rendu. La hauteur (remparts) devient une
+  donnée du niveau.
+- **Licences** : clips Mixamo utilisables en jeu mais jamais redistribués bruts (seuls les
+  fichiers cuits, copiés au build depuis `private-assets/`) ; textures CC0 notées dans les
+  crédits ; nos générateurs Blender restent dans `private-sources/`.
+
 ## Versions
 
 ### 2.2 « Socle » (1 à 2 semaines)
@@ -81,28 +116,37 @@ Le joueur ne pose plus seulement des tours le long d'une route : il commande les
 Normal, et que la Sandbox est mise à jour avant le 4 janvier 2027 environ, sur le feu vert du
 propriétaire.
 
-### Maquette et prototype (3 à 5 jours)
+### Bible visuelle, maquette et prototype 3D (2 à 3 semaines)
 
-- Maquette des écrans clés : combat avec herses et écluses, choix d'une branche, aperçu de vague
-  avec les changements de route, Répétition. Téléphone 320 × 568 d'abord, puis bureau, clair et
-  sombre.
-- Prototype jouable d'une carte : une herse, une écluse, deux réactions.
+- **La bible visuelle de Bastion**, prise dans celle de Catapulte Mania v7 : le bastion du
+  chapitre 1 en Blender (remparts, herse, écluse et fossé, routes, tours), les tours du joueur et
+  leurs branches, les machines de Mordrac, les ennemis, la palette par chapitre ; rendu à la
+  caméra du jeu.
+- **Budgets par niveau de qualité** mesurés : triangles, appels de dessin, mémoire, foule animée.
+- **Maquette des écrans clés** : combat avec herses et écluses, choix d'une branche, aperçu de
+  vague avec les changements de route, Répétition ; téléphone d'abord (orientation à trancher),
+  puis bureau, clair et sombre.
+- **Prototype jouable en 3D** d'une carte : une herse, une écluse, deux réactions, une vague
+  animée, le zoom ; mesuré sur un téléphone modeste.
 
-**Terminé quand** le propriétaire l'a joué sur son téléphone et a tranché.
+**Terminé quand** le propriétaire a validé la bible et la maquette, et joué le prototype sur son
+téléphone.
 
-### 3.0 « Le bastion se défend » (3 à 4 semaines)
+### 3.0 « Le bastion se défend » (5 à 7 semaines)
 
+- **Socle 3D** : rendu three.js, trois niveaux de qualité, chaîne Blender vers glTF compressé,
+  foule animée, chargement différé ; tests sans carte graphique et sous WebKit.
 - Routes en réseau avec carrefours ; herses et écluses ; les quatre états et leurs réactions.
 - Les 8 tours et leurs branches ; les nouveaux ennemis ; la Répétition.
 - Chapitres 1 à 3 faits à la main (9 niveaux), avec une fiche d'intention par niveau.
 - Le robot manœuvre les herses et gagne chaque niveau en Facile et en Normal sans la Répétition.
 - Nouveau format de sauvegarde (`Game.SAVE_VERSION`), version majeure.
 
-### 3.1 (2 à 3 semaines)
+### 3.1 (3 à 4 semaines)
 
 - Chapitres 4 à 7 ; brèches et ponts ; remparts.
 
-### 3.2 (2 à 3 semaines)
+### 3.2 (3 à 4 semaines)
 
 - Chapitres 8 à 10 et Mordrac ; une musique par chapitre ; refonte de l'Atelier.
 
