@@ -45,7 +45,7 @@ export const ACHIEVEMENTS = Object.freeze({
   humble: { family: 'style', icon: 'level', eligible: (l) => l.number >= 5, test: (r) => r.stats.maxTowerLevel <= 2 },
   specialist: { family: 'style', icon: 'type', eligible: (l) => l.towers.length >= 4, test: (r) => r.stats.towerTypes.length <= 2 },
   noBarracks: { family: 'style', icon: 'shield', eligible: (l) => unlocked(l, 'barracks') && l.number > TOWER_UNLOCK.barracks, test: (r) => !r.stats.towerTypes.includes('barracks') },
-  noSell: { family: 'style', icon: 'coin', eligible: (l) => l.number >= 2, test: (r) => r.stats.sold === 0 && r.stats.towersBuilt <= SCALE.frugal(l) + 3, params: (l) => ({ n: SCALE.frugal(l) + 3 }) },
+  noSell: { family: 'style', icon: 'coin', eligible: (l) => l.number >= 2, test: (r, l) => r.stats.sold === 0 && r.stats.towersBuilt <= SCALE.frugal(l) + 3, params: (l) => ({ n: SCALE.frugal(l) + 3 }) },
 
   // --- Feat
   flawless: { family: 'feat', icon: 'heart', eligible: () => true, test: (r) => r.stats.livesLost === 0 },
