@@ -8,32 +8,59 @@ import { test as base, expect } from '@playwright/test';
 /** The game's own sound switch, on before the first script runs (silent work, WebKit included). */
 const MUTED_SETTINGS = JSON.stringify({ muted: true });
 
+/** WebKit's text for a refused style, the same for its own `<select>` and for a real fault. */
+const STYLE_REFUSED =
+  "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.";
+
 /**
- * Messages an engine logs about itself, never about the game, by engine. Each one is proved on a
- * page without the game, and only its exact text is set aside.
+ * Watches what a page logs and returns the errors that point at the game. One noise of the engine
+ * is set aside, matched by the violation itself, never by the console's text alone:
  *
- * WebKit (Playwright 1.64, 05/12/2026): any `<select>` under a policy whose `style-src` has no
- * 'unsafe-inline' raises a `style-src-attr` violation from the browser's own drawing of the
- * control, on a bare page with one select and no script touching it (Chromium raises none). The
- * game's policy stays strict; whether Safari on an iPhone logs it too is checked on the device.
+ * WebKit (Playwright 1.64, 05/12/2026) refuses, under a `style-src` without 'unsafe-inline', a
+ * style it gives the inner parts of every `<select>` (`style-src-attr`, target `SELECT`), on a bare
+ * page too; Chromium refuses nothing. Its console line has the same text as a refusal of the game's
+ * own style attribute, `<style>` block or `innerHTML`, so only as many of those lines as WebKit
+ * reported refusals aimed at a `<select>` are left out (Ballmania's lesson of 03/11/2026). The
+ * policy stays strict; `e2e/csp-guard.spec.js` proves the guard still catches a planted fault.
+ * @param {import('@playwright/test').Page} page
+ * @param {string} browserName
+ * @returns {Promise<{ errors: () => string[] }>}
  */
-const ENGINE_NOISE = new Map([
-  [
-    'webkit',
-    new Set([
-      "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
-    ]),
-  ],
-]);
+export async function watchConsole(page, browserName) {
+  const errors = [];
+  let refusedLines = 0;
+  let selectRefusals = 0;
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() !== 'error') return;
+    if (browserName === 'webkit' && message.text() === STYLE_REFUSED) refusedLines += 1;
+    else errors.push(message.text());
+  });
+  if (browserName === 'webkit') {
+    await page.exposeFunction('__bastionSelectRefusal', () => {
+      selectRefusals += 1;
+    });
+    await page.addInitScript(() => {
+      document.addEventListener(
+        'securitypolicyviolation',
+        (event) => {
+          const target = /** @type {Element | null} */ (event.target);
+          if (event.effectiveDirective === 'style-src-attr' && target?.tagName === 'SELECT') {
+            /** @type {any} */ (window).__bastionSelectRefusal();
+          }
+        },
+        true,
+      );
+    });
+  }
+  return {
+    errors: () => [...errors, ...Array(Math.max(0, refusedLines - selectRefusals)).fill(STYLE_REFUSED)],
+  };
+}
 
 export const test = base.extend({
   page: async ({ page, browserName }, use) => {
-    const errors = [];
-    const noise = ENGINE_NOISE.get(browserName) ?? new Set();
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (message) => {
-      if (message.type() === 'error' && !noise.has(message.text())) errors.push(message.text());
-    });
+    const watch = await watchConsole(page, browserName);
     await page.addInitScript((settings) => {
       try {
         localStorage.setItem('bastion-td:settings', settings);
@@ -42,7 +69,7 @@ export const test = base.extend({
       }
     }, MUTED_SETTINGS);
     await use(page);
-    expect(errors, 'errors logged by the page').toEqual([]);
+    expect(watch.errors(), 'errors logged by the page').toEqual([]);
   },
 });
 
