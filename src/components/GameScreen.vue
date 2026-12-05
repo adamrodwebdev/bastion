@@ -1642,6 +1642,7 @@ export default {
       if (!RewardTicket.redeem(ticket, 'revive')) return;
       if (this.engine.game.revive(5)) {
         this.end = null;
+        services.ads?.levelRevived();
         services.ads?.gameplayStart();
         services.audio?.music('battle', { chapter: this.level.chapter });
       }

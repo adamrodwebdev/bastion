@@ -54,6 +54,8 @@ export class AdService extends EventEmitter {
   gameplayStop() {}
   /** The level is over (won or lost). */
   levelEnded(won) {} // eslint-disable-line no-unused-vars
+  /** The player took a second chance after a defeat: the level that ended goes on. */
+  levelRevived() {}
 
   /**
    * Portal share link carrying parameters (v3.9, "Beat my shot"),
