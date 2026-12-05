@@ -7,16 +7,40 @@
         <template v-else>{{ $t('duel.wave', { n: wave }) }}</template>
       </p>
       <div class="hud-controls">
-        <button type="button" class="icon-btn" :aria-label="paused ? $t('hud.resume') : $t('hud.pause')" :disabled="!!result" @click="togglePause">
+        <button
+          type="button"
+          class="icon-btn"
+          :aria-label="paused ? $t('hud.resume') : $t('hud.pause')"
+          :disabled="!!result"
+          @click="togglePause"
+        >
           <AppIcon :name="paused ? 'play' : 'pause'" />
         </button>
-        <button type="button" class="btn-close" :aria-label="$t('hud.menu')" @click="quit"><AppIcon name="close" /></button>
+        <button type="button" class="btn-close" :aria-label="$t('hud.menu')" @click="quit">
+          <AppIcon name="close" />
+        </button>
       </div>
     </header>
 
     <div class="duel-boards">
-      <DuelBoard ref="b1" :match="match" :player="1" :name="names[0]" :tick="tick" :keys="keys[0]" @send="send(1, $event)" />
-      <DuelBoard ref="b2" :match="match" :player="2" :name="names[1]" :tick="tick" :keys="keys[1]" @send="send(2, $event)" />
+      <DuelBoard
+        ref="b1"
+        :match="match"
+        :player="1"
+        :name="names[0]"
+        :tick="tick"
+        :keys="keys[0]"
+        @send="send(1, $event)"
+      />
+      <DuelBoard
+        ref="b2"
+        :match="match"
+        :player="2"
+        :name="names[1]"
+        :tick="tick"
+        :keys="keys[1]"
+        @send="send(2, $event)"
+      />
     </div>
 
     <details class="card duel-help">
@@ -96,7 +120,9 @@ export default {
     });
     this.match.on('send', ({ player, type, count }) => {
       services.audio.sfx('horn');
-      this.$actions.toast(this.$t('duel.sent', { name: this.names[player - 1], n: count, enemy: this.$t('enemies.' + type + '.name') }));
+      this.$actions.toast(
+        this.$t('duel.sent', { name: this.names[player - 1], n: count, enemy: this.$t('enemies.' + type + '.name') }),
+      );
     });
     this.match.on('start', () => services.audio.sfx('horn'));
   },
@@ -168,10 +194,23 @@ export default {
       const code = keyPlace(e);
       const at = (place, letter) => code === place || (!code && low === letter);
       const digit = /^Digit(\d)$/.exec(code)?.[1] ?? (/^\d$/.test(k) ? k : null);
-      const moves1 = [['KeyW', 'w', [0, -1]], ['KeyA', 'a', [-1, 0]], ['KeyS', 's', [0, 1]], ['KeyD', 'd', [1, 0]]].find(([place, letter]) => at(place, letter));
+      const moves1 = [
+        ['KeyW', 'w', [0, -1]],
+        ['KeyA', 'a', [-1, 0]],
+        ['KeyS', 's', [0, 1]],
+        ['KeyD', 'd', [1, 0]],
+      ].find(([place, letter]) => at(place, letter));
       const moves2 = arrowStep(k);
-      const sends1 = [['KeyZ', 'z'], ['KeyX', 'x'], ['KeyC', 'c']].findIndex(([place, letter]) => at(place, letter));
-      const sends2 = [['KeyB', 'b'], ['KeyN', 'n'], ['KeyM', 'm']].findIndex(([place, letter]) => at(place, letter));
+      const sends1 = [
+        ['KeyZ', 'z'],
+        ['KeyX', 'x'],
+        ['KeyC', 'c'],
+      ].findIndex(([place, letter]) => at(place, letter));
+      const sends2 = [
+        ['KeyB', 'b'],
+        ['KeyN', 'n'],
+        ['KeyM', 'm'],
+      ].findIndex(([place, letter]) => at(place, letter));
       // Digits are found in their row (1 builds the first tower), never converted from text.
       const pad = /^Numpad(\d)$/.exec(code)?.[1] ?? '';
       if (moves1) b1.move(...moves1[2]);

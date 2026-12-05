@@ -22,8 +22,20 @@ const STEPS = {
     { id: 'wave', done: (c) => c.game.state === 'running' },
     { id: 'upgrade', when: (c) => c.game.waves.current >= 2, done: (c) => c.game.stats.upgrades >= 1 },
   ],
-  early: [{ id: 'early', when: (c) => c.game.countdown !== null && c.game.countdown > 3, done: (c) => c.game.stats.earlyCalls >= 1 }],
-  targeting: [{ id: 'targeting', when: (c) => c.game.towers.length >= 3, done: (c) => c.game.towers.some((t) => t.targeting.constructor.id !== 'first') || c.game.waves.current >= 3 }],
+  early: [
+    {
+      id: 'early',
+      when: (c) => c.game.countdown !== null && c.game.countdown > 3,
+      done: (c) => c.game.stats.earlyCalls >= 1,
+    },
+  ],
+  targeting: [
+    {
+      id: 'targeting',
+      when: (c) => c.game.towers.length >= 3,
+      done: (c) => c.game.towers.some((t) => t.targeting.constructor.id !== 'first') || c.game.waves.current >= 3,
+    },
+  ],
 };
 
 /** Level where each general tutorial is taught. */
@@ -43,14 +55,25 @@ export class Tutorial {
     }
     for (const type of level.newTowers) {
       const id = `tower-${type}`;
-      if (!seen(id)) this.queue.push({ id, steps: [{ key: 'newTower', params: { type }, done: (c) => c.game.stats.towerTypes.includes(type) }] });
+      if (!seen(id))
+        this.queue.push({
+          id,
+          steps: [{ key: 'newTower', params: { type }, done: (c) => c.game.stats.towerTypes.includes(type) }],
+        });
     }
     for (const power of newPowers) {
       const id = `power-${power}`;
       if (!seen(id)) {
         this.queue.push({
           id,
-          steps: [{ key: 'newPower', params: { power }, when: (c) => c.game.state === 'running' && c.game.enemies.length >= 3, done: (c) => (c.game.powers.get(power)?.uses || 0) > 0 }],
+          steps: [
+            {
+              key: 'newPower',
+              params: { power },
+              when: (c) => c.game.state === 'running' && c.game.enemies.length >= 3,
+              done: (c) => (c.game.powers.get(power)?.uses || 0) > 0,
+            },
+          ],
         });
       }
     }

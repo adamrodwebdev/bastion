@@ -15,7 +15,14 @@
       >
         <svg class="chrono" viewBox="0 0 44 44" aria-hidden="true">
           <circle class="chrono-track" cx="22" cy="22" r="19" />
-          <circle class="chrono-fill" cx="22" cy="22" r="19" :style="{ strokeDashoffset: circumference * (1 - p.progress) }" :stroke-dasharray="circumference" />
+          <circle
+            class="chrono-fill"
+            cx="22"
+            cy="22"
+            r="19"
+            :style="{ strokeDashoffset: circumference * (1 - p.progress) }"
+            :stroke-dasharray="circumference"
+          />
           <text x="22" y="23" class="chrono-icon">{{ p.icon }}</text>
         </svg>
         <span class="power-label">

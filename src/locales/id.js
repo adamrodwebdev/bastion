@@ -54,15 +54,35 @@ export default {
     nextChapter: 'Bab berikutnya',
   },
   chapters: {
-    c1: { name: 'Perbatasan', desc: 'Padang rumput utara. Pengintai pertama Mordrac melintasi perbatasan.', boss: 'Gorm, pemimpin kawanan' },
-    c2: { name: 'Rawa-rawa', desc: 'Kabut, alang-alang, dan air hitam. Kamu tidak bisa membangun di atas air.', boss: 'Morgue, penyihir rawa' },
-    c3: { name: 'Gurun', desc: 'Tentara bayaran gurun dan penggali mereka yang tak terlihat.', boss: 'Kharos, penguasa pasir' },
+    c1: {
+      name: 'Perbatasan',
+      desc: 'Padang rumput utara. Pengintai pertama Mordrac melintasi perbatasan.',
+      boss: 'Gorm, pemimpin kawanan',
+    },
+    c2: {
+      name: 'Rawa-rawa',
+      desc: 'Kabut, alang-alang, dan air hitam. Kamu tidak bisa membangun di atas air.',
+      boss: 'Morgue, penyihir rawa',
+    },
+    c3: {
+      name: 'Gurun',
+      desc: 'Tentara bayaran gurun dan penggali mereka yang tak terlihat.',
+      boss: 'Kharos, penguasa pasir',
+    },
     c4: { name: 'Pegunungan', desc: 'Celah sempit, dan wyvern di langit.', boss: 'Vharga, penjinak wyvern' },
     c5: { name: 'Musim Dingin', desc: 'Salju, serigala, dan golem es.', boss: 'Brumhild, raksasa es' },
-    c6: { name: 'Hutan Hitam', desc: 'Pepohonan tanpa cahaya dan orang mati yang bangkit kembali.', boss: 'Malgrave, sang nekromanser' },
+    c6: {
+      name: 'Hutan Hitam',
+      desc: 'Pepohonan tanpa cahaya dan orang mati yang bangkit kembali.',
+      boss: 'Malgrave, sang nekromanser',
+    },
     c7: { name: 'Badai', desc: 'Penyihir hitam, pendobrak, dan hujan tanpa henti.', boss: 'Orvald, pendobrak gerbang' },
     c8: { name: 'Tanah Abu', desc: 'Abu, tempat tempa, dan menara kepung.', boss: 'Ignar, ahli tempa' },
-    c9: { name: 'Tembok Kota', desc: 'Tembok terakhir sebelum ibu kota. Tiga jalan, tak ada jalan mundur.', boss: 'Tuan Corvin, jagoan Mordrac' },
+    c9: {
+      name: 'Tembok Kota',
+      desc: 'Tembok terakhir sebelum ibu kota. Tiga jalan, tak ada jalan mundur.',
+      boss: 'Tuan Corvin, jagoan Mordrac',
+    },
     c10: { name: 'Ibu Kota', desc: 'Pertempuran terakhir. Mordrac datang sendiri.', boss: 'Adipati Mordrac' },
   },
   briefing: {
@@ -96,7 +116,10 @@ export default {
     grunt: { name: 'Prajurit', desc: 'Sebagian besar gerombolan.' },
     runner: { name: 'Pengintai', desc: 'Cepat tapi rapuh.' },
     wolf: { name: 'Serigala perang', desc: 'Sangat cepat, datang berkawanan.' },
-    shield: { name: 'Pembawa perisai', desc: 'Panah dan peluru meriam terpental dari perisainya. Sihir dan api tidak.' },
+    shield: {
+      name: 'Pembawa perisai',
+      desc: 'Panah dan peluru meriam terpental dari perisainya. Sihir dan api tidak.',
+    },
     knight: { name: 'Ksatria hitam', desc: 'Berzirah dan lambat. Mengurangi dua nyawa.' },
     priest: { name: 'Pendeta perang', desc: 'Menyembuhkan musuh di sekitarnya.' },
     warlock: { name: 'Penyihir hitam', desc: 'Melindungi sekutunya dari sihir dan api.' },
@@ -113,16 +136,66 @@ export default {
     mordrac: { name: 'Adipati Mordrac', desc: 'Sesekali melindungi dirinya dan memanggil para ksatrianya.' },
   },
   towers: {
-    archer: { name: 'Pemanah', desc: 'Tembakan cepat. Mengenai musuh terbang.', elite: 'Tembakan ganda', eliteDesc: 'menembak dua musuh sekaligus.' },
-    barracks: { name: 'Barak', desc: 'Prajurit menghadang jalan dan bertarung.', elite: 'Ksatria', eliteDesc: 'ksatria berzirah menggantikan prajurit.' },
-    cannon: { name: 'Bombard', desc: 'Ledakan area di darat.', elite: 'Mortir', eliteDesc: 'setiap ledakan melumpuhkan sesaat.' },
-    frost: { name: 'Menara es', desc: 'Sihir yang memperlambat. Mengenai musuh terbang.', elite: 'Badai salju', eliteDesc: 'bisa membekukan musuh sepenuhnya.' },
-    ballista: { name: 'Balista', desc: 'Jangkauan sangat jauh, menembus zirah. Mengenai musuh terbang.', elite: 'Penembus barisan', eliteDesc: 'anak panahnya menembus seluruh barisan musuh.' },
-    watch: { name: 'Menara pengawas', desc: 'Memperlihatkan musuh tak terlihat dan memperluas jangkauan menara di dekatnya.', elite: 'Mercusuar', eliteDesc: 'radius lebih besar, dan menara di dekatnya memberi serangan kritis.' },
-    treasury: { name: 'Perbendaharaan', desc: 'Memberi emas setiap gelombang.', elite: 'Bank', eliteDesc: 'memberi jauh lebih banyak emas.' },
-    catapult: { name: 'Katapel', desc: 'Jangkauan sangat jauh, area luas, tapi lambat dan tak berguna dari dekat.', elite: 'Batu api', eliteDesc: 'batu membakar apa pun yang dihantamnya.' },
-    fire: { name: 'Tungku api', desc: 'Jangkauan pendek, membakar musuh.', elite: 'Nafta', eliteDesc: 'meninggalkan tanah yang terbakar.' },
-    storm: { name: 'Menara petir', desc: 'Petir melompat dari musuh ke musuh. Mengenai musuh terbang.', elite: 'Prahara', eliteDesc: 'lebih banyak lompatan, dan petirnya melumpuhkan.' },
+    archer: {
+      name: 'Pemanah',
+      desc: 'Tembakan cepat. Mengenai musuh terbang.',
+      elite: 'Tembakan ganda',
+      eliteDesc: 'menembak dua musuh sekaligus.',
+    },
+    barracks: {
+      name: 'Barak',
+      desc: 'Prajurit menghadang jalan dan bertarung.',
+      elite: 'Ksatria',
+      eliteDesc: 'ksatria berzirah menggantikan prajurit.',
+    },
+    cannon: {
+      name: 'Bombard',
+      desc: 'Ledakan area di darat.',
+      elite: 'Mortir',
+      eliteDesc: 'setiap ledakan melumpuhkan sesaat.',
+    },
+    frost: {
+      name: 'Menara es',
+      desc: 'Sihir yang memperlambat. Mengenai musuh terbang.',
+      elite: 'Badai salju',
+      eliteDesc: 'bisa membekukan musuh sepenuhnya.',
+    },
+    ballista: {
+      name: 'Balista',
+      desc: 'Jangkauan sangat jauh, menembus zirah. Mengenai musuh terbang.',
+      elite: 'Penembus barisan',
+      eliteDesc: 'anak panahnya menembus seluruh barisan musuh.',
+    },
+    watch: {
+      name: 'Menara pengawas',
+      desc: 'Memperlihatkan musuh tak terlihat dan memperluas jangkauan menara di dekatnya.',
+      elite: 'Mercusuar',
+      eliteDesc: 'radius lebih besar, dan menara di dekatnya memberi serangan kritis.',
+    },
+    treasury: {
+      name: 'Perbendaharaan',
+      desc: 'Memberi emas setiap gelombang.',
+      elite: 'Bank',
+      eliteDesc: 'memberi jauh lebih banyak emas.',
+    },
+    catapult: {
+      name: 'Katapel',
+      desc: 'Jangkauan sangat jauh, area luas, tapi lambat dan tak berguna dari dekat.',
+      elite: 'Batu api',
+      eliteDesc: 'batu membakar apa pun yang dihantamnya.',
+    },
+    fire: {
+      name: 'Tungku api',
+      desc: 'Jangkauan pendek, membakar musuh.',
+      elite: 'Nafta',
+      eliteDesc: 'meninggalkan tanah yang terbakar.',
+    },
+    storm: {
+      name: 'Menara petir',
+      desc: 'Petir melompat dari musuh ke musuh. Mengenai musuh terbang.',
+      elite: 'Prahara',
+      eliteDesc: 'lebih banyak lompatan, dan petirnya melumpuhkan.',
+    },
   },
   tower: {
     level: 'Level {n}',
@@ -138,7 +211,16 @@ export default {
     confirmSell: 'Konfirmasi',
     targetCycle: 'Sasaran: {target}. Tekan untuk mengganti',
     targets: { first: 'Terdepan', strongest: 'Terkuat', closest: 'Terdekat' },
-    stats: { damage: 'Serangan', range: 'Jangkauan', dps: 'DPS', kills: 'Korban', soldiers: 'Prajurit', hp: 'Darah', buff: 'Bonus', income: 'Emas/gelombang' },
+    stats: {
+      damage: 'Serangan',
+      range: 'Jangkauan',
+      dps: 'DPS',
+      kills: 'Korban',
+      soldiers: 'Prajurit',
+      hp: 'Darah',
+      buff: 'Bonus',
+      income: 'Emas/gelombang',
+    },
   },
   shop: {
     title: 'Menara',
@@ -242,7 +324,8 @@ export default {
     wave: 'Siap? Mulai gelombang pertama.',
     waveTouch: 'Siap? Ketuk bendera untuk memanggil gelombang pertama.',
     upgrade: 'Pilih salah satu menaramu, lalu “Tingkatkan”: menara level 2 hampir setara dua menara.',
-    early: 'Kamu bisa memanggil gelombang berikutnya sebelum hitungan mundur selesai: setiap detik yang dihemat memberi emas.',
+    early:
+      'Kamu bisa memanggil gelombang berikutnya sebelum hitungan mundur selesai: setiap detik yang dihemat memberi emas.',
     targeting: 'Pilih menara: kamu bisa menentukan sasarannya. “Terkuat” ideal melawan ksatria.',
     newTower: 'Menara baru: {tower}. {desc}',
     newPower: 'Kekuatan baru: {power}. {desc} Coba sekarang!',
@@ -274,7 +357,8 @@ export default {
   },
   achievements: {
     title: 'Pencapaian',
-    intro: 'Tiga tantangan per level, total 300. Setiap tantangan memberi 100 mahkota, plus 50 jika ketiganya selesai di satu level.',
+    intro:
+      'Tiga tantangan per level, total 300. Setiap tantangan memberi 100 mahkota, plus 50 jika ketiganya selesai di satu level.',
     families: { style: 'Gaya', feat: 'Prestasi', theme: 'Tema' },
     list: {
       noPower: { name: 'Tanpa trik', desc: 'Menang tanpa memakai kekuatan.' },
@@ -502,7 +586,8 @@ export default {
     },
     steps: {
       t1: {
-        welcome: 'Selamat datang, murid! Prajurit Mordrac mengikuti jalan menuju kastil. Setiap musuh yang lolos mengurangi satu nyawamu. Ayo hentikan mereka!',
+        welcome:
+          'Selamat datang, murid! Prajurit Mordrac mengikuti jalan menuju kastil. Setiap musuh yang lolos mengurangi satu nyawamu. Ayo hentikan mereka!',
         tile: 'Pilih petak rumput yang bersinar di tepi jalan.',
         shop: 'Bagus! Sekarang pilih Pemanah di toko: menaranya dibangun di petakmu.',
         shopTouch: 'Bagus! Sekarang pilih Pemanah: satu ketukan menunjukkan jangkauannya, ketukan kedua membangunnya.',
@@ -519,9 +604,11 @@ export default {
         intro: 'Satu menara saja membiarkan musuh cepat lolos. Hari ini: barak dan prajuritnya.',
         barracks: 'Pilih petak yang bersinar, lalu Barak di toko.',
         barracksTouch: 'Ketuk petak yang bersinar, lalu ketuk Barak dua kali.',
-        soldiers: 'Prajuritnya berjaga di jalan dan menahan musuh sementara menaramu menembak. Kalau gugur, mereka kembali setelah beberapa detik.',
+        soldiers:
+          'Prajuritnya berjaga di jalan dan menahan musuh sementara menaramu menembak. Kalau gugur, mereka kembali setelah beberapa detik.',
         archers: 'Tambahkan Pemanah di belakang prajuritmu, di petak yang bersinar.',
-        range: 'Pilih pemanah itu: lingkarannya menunjukkan jangkauan. Tempat yang bagus menutupi sebanyak mungkin jalan.',
+        range:
+          'Pilih pemanah itu: lingkarannya menunjukkan jangkauan. Tempat yang bagus menutupi sebanyak mungkin jalan.',
         targeting: 'Kamu bisa memilih sasaran mereka: yang pertama, yang terkuat, atau yang terdekat. Coba “Terkuat”.',
         wave: 'Ayo: mulai gelombangnya!',
         sell: 'Tips: menara yang salah tempat bisa dijual. Sebagian harganya kembali.',
@@ -532,7 +619,8 @@ export default {
         build: 'Bangun dua menara di dekat petak yang bersinar: Pemanah atau Meriam, terserah kamu.',
         wave: 'Mulai gelombang pertama.',
         speed: 'Terlalu lambat? Tombol ini mempercepat permainan (×2, lalu ×3).',
-        early: 'Kamu bisa memanggil gelombang berikutnya sebelum hitung mundur habis: makin awal, makin besar bonus emasnya.',
+        early:
+          'Kamu bisa memanggil gelombang berikutnya sebelum hitung mundur habis: makin awal, makin besar bonus emasnya.',
         power: 'Banyak musuh? Pakai Hujan panah: tekan tombolnya…',
         aim: '… lalu bidik jalan tempat musuh berkerumun.',
         cooldown: 'Setelah dipakai, kekuatan perlu diisi ulang: lingkaran di tombolnya menunjukkan sisa waktu.',
@@ -543,12 +631,16 @@ export default {
       t4: {
         intro: 'Setiap musuh punya titik lemah. Pembela yang baik selalu memperhatikan apa yang datang.',
         info: 'Di sini kamu melihat gelombang berikutnya. Sebelum tiap level, pengarahan juga memperkenalkan musuh baru.',
-        flyers: 'Gagak! Musuh terbang mengabaikan jalan, dan hanya menara tertentu yang bisa mengenainya, seperti Pemanah dan Balista. Bangun satu.',
+        flyers:
+          'Gagak! Musuh terbang mengabaikan jalan, dan hanya menara tertentu yang bisa mengenainya, seperti Pemanah dan Balista. Bangun satu.',
         wave: 'Mulai gelombangnya.',
-        sappers: 'Penyabot tak terlihat datang. Tanpa Menara pengawas, menaramu tidak bisa melihat mereka: bangun satu di dekat jalan.',
+        sappers:
+          'Penyabot tak terlihat datang. Tanpa Menara pengawas, menaramu tidak bisa melihat mereka: bangun satu di dekat jalan.',
         next2: 'Jeli sekali! Mulai gelombang berikutnya.',
-        armor: 'Ksatria hitam berzirah: panah dan peluru meriam nyaris tak melukai mereka. Menara es menyerang dengan sihir dan memperlambat mereka. Bangun satu.',
-        types: 'Ingat: sihir dan api menembus zirah; panah dan peluru meriam mengalahkan musuh yang tahan sihir. Variasikan menaramu!',
+        armor:
+          'Ksatria hitam berzirah: panah dan peluru meriam nyaris tak melukai mereka. Menara es menyerang dengan sihir dan memperlambat mereka. Bangun satu.',
+        types:
+          'Ingat: sihir dan api menembus zirah; panah dan peluru meriam mengalahkan musuh yang tahan sihir. Variasikan menaramu!',
         finish: 'Gelombang terakhir: semuanya sekaligus. Tunjukkan apa yang sudah kamu pelajari!',
       },
     },
@@ -626,7 +718,8 @@ export default {
     groundOnly: 'Darat saja',
     fromLevel: 'Mulai level {n}',
     afterLevel: 'Setelah level {n}',
-    powersLead: 'Kekuatan terbuka setelah kamu menamatkan level tertentu. Sebelum tiap permainan, kamu memilih mana yang dibawa.',
+    powersLead:
+      'Kekuatan terbuka setelah kamu menamatkan level tertentu. Sebelum tiap permainan, kamu memilih mana yang dibawa.',
     cooldown: 'Isi ulang {s} dtk',
     targeted: 'Dibidik',
     traits: {
@@ -697,13 +790,15 @@ export default {
     title: 'Dua pemain',
     intro: 'Di perangkat yang sama: mouse dan keyboard di komputer, jari di tablet.',
     coop: 'Kerja sama',
-    coopDesc: 'Pertahankan peta yang sama. Tiap pemain punya emas dan menara sendiri; nyawa dibagi bersama, musuh lebih tangguh.',
+    coopDesc:
+      'Pertahankan peta yang sama. Tiap pemain punya emas dan menara sendiri; nyawa dibagi bersama, musuh lebih tangguh.',
     coopP1: 'Pemain 1: mouse atau jari.',
     coopP2: 'Pemain 2: keyboard (panah, 1 sampai 0, U, Backspace), atau jari setelah memilih namanya.',
     coopProgress: 'Kampanye kerja sama: {n} level dimenangkan',
     coopPlay: 'Kampanye kerja sama',
     duel: 'Duel',
-    duelDesc: 'Satu peta untuk masing-masing, gelombang yang sama. Kirim pasukan ke lawanmu: itu juga menaikkan pendapatanmu. Yang terakhir bertahan menang.',
+    duelDesc:
+      'Satu peta untuk masing-masing, gelombang yang sama. Kirim pasukan ke lawanmu: itu juga menaikkan pendapatanmu. Yang terakhir bertahan menang.',
     arena: 'Medan perang',
     duelRecord: '{played} duel · Pemain 1: {a} · Pemain 2: {b}',
     duelPlay: 'Mulai duel',
@@ -714,9 +809,11 @@ export default {
     prepare: 'Bangun pertahananmu: {s} dtk',
     wave: 'Gelombang {n}',
     howTo: 'Aturan dan kontrol',
-    rules: 'Kedua papan mendapat gelombang yang sama. Setiap pasukan yang dikirim ke lawan menaikkan pendapatanmu, dibayar di awal setiap gelombang. Pemain yang kehabisan nyawa kalah.',
+    rules:
+      'Kedua papan mendapat gelombang yang sama. Setiap pasukan yang dikirim ke lawan menaikkan pendapatanmu, dibayar di awal setiap gelombang. Pemain yang kehabisan nyawa kalah.',
     keysP1: 'Pemain 1: W A S D untuk bergerak, 1 sampai 5 untuk membangun, R tingkatkan, F jual, Z X C untuk mengirim.',
-    keysP2: 'Pemain 2: panah untuk bergerak, 6 sampai 0 untuk membangun, L tingkatkan, K jual, B N M untuk mengirim (atau keypad angka).',
+    keysP2:
+      'Pemain 2: panah untuk bergerak, 6 sampai 0 untuk membangun, L tingkatkan, K jual, B N M untuk mengirim (atau keypad angka).',
     winner: '{name} menang!',
     summary: 'Duel berlangsung {waves} gelombang.',
     again: 'Main lagi',

@@ -31,7 +31,6 @@ export default {
   },
   computed: {
     challenges() {
-       
       this.$store.progressTick;
       return levelChallenges(this.level, services.saves.achievementsFor(this.level.number, this.track));
     },

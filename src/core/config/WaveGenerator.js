@@ -81,7 +81,8 @@ export class WaveGenerator {
     for (const [type, intro] of Object.entries(ENEMY_INTRO)) {
       if (SPECIAL.has(type) || intro > number) continue;
       let w = favour[type] ?? 0.6;
-      if (intro === number) w = Math.max(w, 3); // the newcomer is the star of its level
+      if (intro === number)
+        w = Math.max(w, 3); // the newcomer is the star of its level
       else if (number - intro < 5) w *= 1.5;
       out[type] = w;
     }
@@ -113,7 +114,10 @@ export class WaveGenerator {
       if (w < 2) for (const t of Object.keys(pool)) if (HEAVY.has(t)) delete pool[t];
       if (!Object.keys(pool).length) pool = { grunt: 1 };
 
-      const groupCount = Math.min(Object.keys(pool).length, 1 + (w >= 2 ? 1 : 0) + (w >= 5 && rng.next() < 0.5 ? 1 : 0));
+      const groupCount = Math.min(
+        Object.keys(pool).length,
+        1 + (w >= 2 ? 1 : 0) + (w >= 5 && rng.next() < 0.5 ? 1 : 0),
+      );
       const picked = [];
       if (teaching) picked.push(intro[0]);
       while (picked.length < groupCount) {
@@ -127,7 +131,8 @@ export class WaveGenerator {
         const stats = EnemyFactory.get(type).stats;
         const share = budget / picked.length;
         const n = Math.max(1, Math.min(32, Math.round(share / stats.threat)));
-        const spacing = type === 'wolf' ? 0.3 : Math.min(2.6, Math.max(0.4, 0.3 + stats.threat * 0.18)) / Math.max(0.6, stats.speed);
+        const spacing =
+          type === 'wolf' ? 0.3 : Math.min(2.6, Math.max(0.4, 0.3 + stats.threat * 0.18)) / Math.max(0.6, stats.speed);
         return {
           type,
           count: n,
@@ -140,8 +145,16 @@ export class WaveGenerator {
 
       if (isChapterFinal && w === count - 1) {
         // Boss wave: the chapter's champion (Mordrac himself in the last level).
-        groups.push({ type: number === 100 ? 'mordrac' : 'champion', count: 1, interval: 1, delay: 6, path: 0, air: false });
-        if (number === 100) groups.push({ type: 'champion', count: 2, interval: 8, delay: 14, path: Math.min(1, roads - 1), air: false });
+        groups.push({
+          type: number === 100 ? 'mordrac' : 'champion',
+          count: 1,
+          interval: 1,
+          delay: 6,
+          path: 0,
+          air: false,
+        });
+        if (number === 100)
+          groups.push({ type: 'champion', count: 2, interval: 8, delay: 14, path: Math.min(1, roads - 1), air: false });
       }
       waves.push(groups);
     }

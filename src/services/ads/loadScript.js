@@ -12,9 +12,9 @@
 export const SDK_URLS = Object.freeze({
   ...(__TARGET__ === 'crazygames' ? { crazygames: 'https://sdk.crazygames.com/crazygames-sdk-v3.js' } : {}),
   ...(__TARGET__ === 'poki' ? { poki: 'https://game-cdn.poki.com/scripts/v2/poki-sdk.js' } : {}),
-})
+});
 
-const loading = new Map()
+const loading = new Map();
 
 /**
  * @param {string} url one of the SDK_URLS values
@@ -22,25 +22,25 @@ const loading = new Map()
  * @returns {Promise<void>}
  */
 export function loadScript(url, timeoutMs = 8000) {
-  if (!Object.values(SDK_URLS).includes(url)) return Promise.reject(new Error('script not allowed'))
+  if (!Object.values(SDK_URLS).includes(url)) return Promise.reject(new Error('script not allowed'));
   if (!loading.has(url)) {
     const p = new Promise((resolve, reject) => {
-      const el = document.createElement('script')
-      el.src = url
-      el.async = true
-      const timer = setTimeout(() => reject(new Error('sdk timeout')), timeoutMs)
+      const el = document.createElement('script');
+      el.src = url;
+      el.async = true;
+      const timer = setTimeout(() => reject(new Error('sdk timeout')), timeoutMs);
       el.onload = () => {
-        clearTimeout(timer)
-        resolve()
-      }
+        clearTimeout(timer);
+        resolve();
+      };
       el.onerror = () => {
-        clearTimeout(timer)
-        reject(new Error('sdk blocked'))
-      }
-      document.head.append(el)
-    })
-    p.catch(() => loading.delete(url))
-    loading.set(url, p)
+        clearTimeout(timer);
+        reject(new Error('sdk blocked'));
+      };
+      document.head.append(el);
+    });
+    p.catch(() => loading.delete(url));
+    loading.set(url, p);
   }
-  return loading.get(url)
+  return loading.get(url);
 }

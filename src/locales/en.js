@@ -56,15 +56,35 @@ export default {
     nextChapter: 'Next chapter',
   },
   chapters: {
-    c1: { name: 'The Border', desc: 'The northern meadows. Mordrac’s first scouts cross the border.', boss: 'Gorm, pack leader' },
-    c2: { name: 'The Marshes', desc: 'Mist, reeds and black water. You cannot build on water.', boss: 'Morgue, the marsh witch' },
-    c3: { name: 'The Desert', desc: 'Sand mercenaries and their invisible sappers.', boss: 'Kharos, lord of the sands' },
+    c1: {
+      name: 'The Border',
+      desc: 'The northern meadows. Mordrac’s first scouts cross the border.',
+      boss: 'Gorm, pack leader',
+    },
+    c2: {
+      name: 'The Marshes',
+      desc: 'Mist, reeds and black water. You cannot build on water.',
+      boss: 'Morgue, the marsh witch',
+    },
+    c3: {
+      name: 'The Desert',
+      desc: 'Sand mercenaries and their invisible sappers.',
+      boss: 'Kharos, lord of the sands',
+    },
     c4: { name: 'The Mountains', desc: 'Narrow passes, and wyverns in the sky.', boss: 'Vharga, the wyvern tamer' },
     c5: { name: 'Winter', desc: 'Snow, wolves and ice golems.', boss: 'Brumhild, the ice giant' },
-    c6: { name: 'The Black Forest', desc: 'Lightless trees and the dead rising again.', boss: 'Malgrave, the necromancer' },
+    c6: {
+      name: 'The Black Forest',
+      desc: 'Lightless trees and the dead rising again.',
+      boss: 'Malgrave, the necromancer',
+    },
     c7: { name: 'The Storm', desc: 'Warlocks, battering rams and endless rain.', boss: 'Orvald, the gate breaker' },
     c8: { name: 'The Ashlands', desc: 'Ashes, forges and siege towers.', boss: 'Ignar, master of the forges' },
-    c9: { name: 'The Ramparts', desc: 'The last walls before the capital. Three roads, no retreat.', boss: 'Sir Corvin, Mordrac’s champion' },
+    c9: {
+      name: 'The Ramparts',
+      desc: 'The last walls before the capital. Three roads, no retreat.',
+      boss: 'Sir Corvin, Mordrac’s champion',
+    },
     c10: { name: 'The Capital', desc: 'The last battle. Mordrac comes in person.', boss: 'Duke Mordrac' },
   },
   briefing: {
@@ -115,16 +135,61 @@ export default {
     mordrac: { name: 'Duke Mordrac', desc: 'Shields himself from time to time and calls his knights.' },
   },
   towers: {
-    archer: { name: 'Archers', desc: 'Rapid shots. Hits flyers.', elite: 'Double shot', eliteDesc: 'shoots two enemies at once.' },
-    barracks: { name: 'Barracks', desc: 'Soldiers block the road and fight.', elite: 'Knights', eliteDesc: 'armored knights replace the soldiers.' },
-    cannon: { name: 'Bombard', desc: 'Area blast on the ground.', elite: 'Mortar', eliteDesc: 'every blast stuns for a moment.' },
-    frost: { name: 'Frost tower', desc: 'Slowing magic. Hits flyers.', elite: 'Blizzard', eliteDesc: 'may freeze enemies solid.' },
-    ballista: { name: 'Ballista', desc: 'Very long range, pierces armor. Hits flyers.', elite: 'Line breaker', eliteDesc: 'the bolt goes through a whole line of enemies.' },
-    watch: { name: 'Watchtower', desc: 'Reveals invisible enemies and extends the range of nearby towers.', elite: 'Lighthouse', eliteDesc: 'bigger radius, and nearby towers land critical hits.' },
+    archer: {
+      name: 'Archers',
+      desc: 'Rapid shots. Hits flyers.',
+      elite: 'Double shot',
+      eliteDesc: 'shoots two enemies at once.',
+    },
+    barracks: {
+      name: 'Barracks',
+      desc: 'Soldiers block the road and fight.',
+      elite: 'Knights',
+      eliteDesc: 'armored knights replace the soldiers.',
+    },
+    cannon: {
+      name: 'Bombard',
+      desc: 'Area blast on the ground.',
+      elite: 'Mortar',
+      eliteDesc: 'every blast stuns for a moment.',
+    },
+    frost: {
+      name: 'Frost tower',
+      desc: 'Slowing magic. Hits flyers.',
+      elite: 'Blizzard',
+      eliteDesc: 'may freeze enemies solid.',
+    },
+    ballista: {
+      name: 'Ballista',
+      desc: 'Very long range, pierces armor. Hits flyers.',
+      elite: 'Line breaker',
+      eliteDesc: 'the bolt goes through a whole line of enemies.',
+    },
+    watch: {
+      name: 'Watchtower',
+      desc: 'Reveals invisible enemies and extends the range of nearby towers.',
+      elite: 'Lighthouse',
+      eliteDesc: 'bigger radius, and nearby towers land critical hits.',
+    },
     treasury: { name: 'Treasury', desc: 'Pays gold every wave.', elite: 'Bank', eliteDesc: 'pays a lot more gold.' },
-    catapult: { name: 'Catapult', desc: 'Huge range, big area, but slow and useless up close.', elite: 'Fire stones', eliteDesc: 'rocks set what they hit on fire.' },
-    fire: { name: 'Brazier', desc: 'Short range, sets enemies on fire.', elite: 'Naphtha', eliteDesc: 'leaves the ground burning.' },
-    storm: { name: 'Storm tower', desc: 'Lightning jumps from enemy to enemy. Hits flyers.', elite: 'Tempest', eliteDesc: 'more jumps, and the lightning stuns.' },
+    catapult: {
+      name: 'Catapult',
+      desc: 'Huge range, big area, but slow and useless up close.',
+      elite: 'Fire stones',
+      eliteDesc: 'rocks set what they hit on fire.',
+    },
+    fire: {
+      name: 'Brazier',
+      desc: 'Short range, sets enemies on fire.',
+      elite: 'Naphtha',
+      eliteDesc: 'leaves the ground burning.',
+    },
+    storm: {
+      name: 'Storm tower',
+      desc: 'Lightning jumps from enemy to enemy. Hits flyers.',
+      elite: 'Tempest',
+      eliteDesc: 'more jumps, and the lightning stuns.',
+    },
   },
   tower: {
     level: 'Level {n}',
@@ -140,7 +205,16 @@ export default {
     confirmSell: 'Confirm',
     targetCycle: 'Target: {target}. Press to change',
     targets: { first: 'First', strongest: 'Strongest', closest: 'Closest' },
-    stats: { damage: 'Damage', range: 'Range', dps: 'DPS', kills: 'Kills', soldiers: 'Soldiers', hp: 'Health', buff: 'Bonus', income: 'Gold/wave' },
+    stats: {
+      damage: 'Damage',
+      range: 'Range',
+      dps: 'DPS',
+      kills: 'Kills',
+      soldiers: 'Soldiers',
+      hp: 'Health',
+      buff: 'Bonus',
+      income: 'Gold/wave',
+    },
   },
   shop: {
     title: 'Towers',
@@ -276,7 +350,8 @@ export default {
   },
   achievements: {
     title: 'Achievements',
-    intro: 'Three challenges per level, 300 in total. Each challenge pays 100 crowns, plus 50 for all three of a level.',
+    intro:
+      'Three challenges per level, 300 in total. Each challenge pays 100 crowns, plus 50 for all three of a level.',
     families: { style: 'Style', feat: 'Feat', theme: 'Theme' },
     list: {
       noPower: { name: 'No tricks', desc: 'Win without using a power.' },
@@ -504,7 +579,8 @@ export default {
     },
     steps: {
       t1: {
-        welcome: 'Welcome, apprentice! Mordrac’s soldiers follow the road to the castle. Every enemy that gets through costs you a life. Let’s stop them!',
+        welcome:
+          'Welcome, apprentice! Mordrac’s soldiers follow the road to the castle. Every enemy that gets through costs you a life. Let’s stop them!',
         tile: 'Select the glowing grass tile next to the road.',
         shop: 'Good! Now pick Archers in the shop: the tower is built on your tile.',
         shopTouch: 'Good! Now pick Archers: one tap shows their range, a second builds them.',
@@ -521,7 +597,8 @@ export default {
         intro: 'A lone tower lets fast enemies slip by. Today: the barracks and its soldiers.',
         barracks: 'Select the glowing tile, then the Barracks in the shop.',
         barracksTouch: 'Tap the glowing tile, then the Barracks twice.',
-        soldiers: 'Its soldiers stand on the road and hold enemies back while your towers shoot them. If they fall, they come back after a few seconds.',
+        soldiers:
+          'Its soldiers stand on the road and hold enemies back while your towers shoot them. If they fall, they come back after a few seconds.',
         archers: 'Add Archers behind your soldiers, on the glowing tile.',
         range: 'Select those archers: the circle shows their range. A good spot covers as much road as possible.',
         targeting: 'You can choose who they aim at: the first, the strongest or the closest. Try “Strongest”.',
@@ -545,12 +622,16 @@ export default {
       t4: {
         intro: 'Every enemy has a weak spot. A good defender always watches what’s coming.',
         info: 'Here you see the next wave. Before each level, the briefing also introduces new enemies.',
-        flyers: 'Crows! Flyers ignore the road, and only some towers can hit them, like Archers and the Ballista. Build one.',
+        flyers:
+          'Crows! Flyers ignore the road, and only some towers can hit them, like Archers and the Ballista. Build one.',
         wave: 'Start the wave.',
-        sappers: 'Invisible sappers are coming. Without a Watchtower your towers can’t see them: build one near the road.',
+        sappers:
+          'Invisible sappers are coming. Without a Watchtower your towers can’t see them: build one near the road.',
         next2: 'Well spotted! Start the next wave.',
-        armor: 'Black knights are armored: arrows and cannonballs barely hurt them. The Frost tower hits with magic and slows them. Build one.',
-        types: 'Remember: magic and fire pierce armor; arrows and cannonballs beat magic-resistant foes. Mix your towers!',
+        armor:
+          'Black knights are armored: arrows and cannonballs barely hurt them. The Frost tower hits with magic and slows them. Build one.',
+        types:
+          'Remember: magic and fire pierce armor; arrows and cannonballs beat magic-resistant foes. Mix your towers!',
         finish: 'Final waves: everyone at once. Show me what you’ve learned!',
       },
     },
@@ -705,7 +786,8 @@ export default {
     coopProgress: 'Co-op campaign: {n} levels won',
     coopPlay: 'Co-op campaign',
     duel: 'Versus',
-    duelDesc: 'One map each, the same waves. Send troops to your opponent: they also raise your income. Last one standing wins.',
+    duelDesc:
+      'One map each, the same waves. Send troops to your opponent: they also raise your income. Last one standing wins.',
     arena: 'Battlefield',
     duelRecord: '{played} duels · Player 1: {a} · Player 2: {b}',
     duelPlay: 'Start the duel',
@@ -716,7 +798,8 @@ export default {
     prepare: 'Build your defenses: {s}s',
     wave: 'Wave {n}',
     howTo: 'Rules and controls',
-    rules: 'Both boards get the same waves. Every troop sent to your opponent raises your income, paid at the start of each wave. The player who runs out of lives loses.',
+    rules:
+      'Both boards get the same waves. Every troop sent to your opponent raises your income, paid at the start of each wave. The player who runs out of lives loses.',
     keysP1: 'Player 1: W A S D to move, 1 to 5 to build, R upgrade, F sell, Z X C to send.',
     keysP2: 'Player 2: arrows to move, 6 to 0 to build, L upgrade, K sell, B N M to send (or numeric keypad).',
     winner: '{name} wins!',

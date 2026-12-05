@@ -2,7 +2,9 @@
   <div class="story" role="dialog" aria-modal="true" aria-labelledby="story-title" @keydown="onKey">
     <div class="story-card">
       <header class="story-head">
-        <p class="eyebrow">{{ beat.id === 'epilogue' ? $t('story.epilogueLabel') : $t('campaign.chapter', { n: beat.chapter }) }}</p>
+        <p class="eyebrow">
+          {{ beat.id === 'epilogue' ? $t('story.epilogueLabel') : $t('campaign.chapter', { n: beat.chapter }) }}
+        </p>
         <h2 id="story-title" class="story-title">{{ $t('story.' + beat.id + '.title') }}</h2>
       </header>
       <div class="story-stage" :class="{ 'is-narrator': !page.speaker }">
@@ -11,7 +13,11 @@
           :id="c"
           :key="c + i"
           class="story-portrait"
-          :class="{ 'is-speaking': c === page.speaker, 'is-left': i === 0 && page.cast.length > 1, 'is-right': i === 1 }"
+          :class="{
+            'is-speaking': c === page.speaker,
+            'is-left': i === 0 && page.cast.length > 1,
+            'is-right': i === 1,
+          }"
           :flip="flipFor(c, i)"
           height="min(30vh, 11rem)"
           decorative
@@ -23,9 +29,13 @@
       </div>
       <footer class="story-foot">
         <span class="story-count">{{ $t('story.page', { n: index + 1, total: beat.pages.length }) }}</span>
-        <button v-if="index > 0" type="button" class="btn btn-ghost" @click="index--">{{ $t('story.previous') }}</button>
+        <button v-if="index > 0" type="button" class="btn btn-ghost" @click="index--">
+          {{ $t('story.previous') }}
+        </button>
         <button type="button" class="btn btn-ghost" @click="$actions.closeStory()">{{ $t('story.skip') }}</button>
-        <button ref="next" type="button" class="btn btn-primary" @click="next">{{ last ? $t('story.close') : $t('story.next') }}</button>
+        <button ref="next" type="button" class="btn btn-primary" @click="next">
+          {{ last ? $t('story.close') : $t('story.next') }}
+        </button>
       </footer>
     </div>
   </div>

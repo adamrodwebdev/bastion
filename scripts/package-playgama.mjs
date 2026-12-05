@@ -19,7 +19,15 @@ const MB = 1024 * 1024;
 const BRIDGE = 'https://bridge.playgama.com/v2/stable/playgama-bridge.js';
 
 /** Files our own site needs, not the platform (its page has its own tags and icons). */
-const SITE_ONLY = ['og-image.png', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
+const SITE_ONLY = [
+  'og-image.png',
+  'manifest.webmanifest',
+  'robots.txt',
+  'sitemap.xml',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png',
+];
 
 execSync('npx vite build --mode playgama', { stdio: 'inherit' });
 for (const file of SITE_ONLY) rmSync(join(OUT, file), { force: true });
@@ -59,8 +67,16 @@ const checks = [
   ['index.html at the root', names.includes('index.html'), 'archive root'],
   ['Total size ≤ 300 MB', total <= 300 * MB, `${(total / MB).toFixed(2)} MB`],
   ['Latin-only file names', names.every((name) => /^[A-Za-z0-9._\-/]+$/.test(name)), `${names.length} files`],
-  ['Relative paths only', !/(src|href)="\/(?!\/)/.test(html) && !/["'(]\/assets\//.test(code), 'no absolute asset path'],
-  ['Bridge v2 first in <head>', /<head>\s*<script src="https:\/\/bridge\.playgama\.com\/v2\/stable\/playgama-bridge\.js"><\/script>/.test(html), 'CDN'],
+  [
+    'Relative paths only',
+    !/(src|href)="\/(?!\/)/.test(html) && !/["'(]\/assets\//.test(code),
+    'no absolute asset path',
+  ],
+  [
+    'Bridge v2 first in <head>',
+    /<head>\s*<script src="https:\/\/bridge\.playgama\.com\/v2\/stable\/playgama-bridge\.js"><\/script>/.test(html),
+    'CDN',
+  ],
   ['Bridge config next to index', config !== null, 'playgama-bridge-config.json'],
   // Startup order: nothing of the game shows before Bridge is initialized.
   ['Nothing drawn before Bridge', /<div id="app"><\/div>/.test(html) && !/class="seo-about"/.test(html), 'empty #app'],

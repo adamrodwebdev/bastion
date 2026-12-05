@@ -150,7 +150,12 @@ export function tree(ctx, pal, seed, kind = pal.tree) {
         const hx = bend;
         const hy = -0.75 * s;
         ctx.moveTo(hx, hy);
-        ctx.quadraticCurveTo(hx + Math.cos(a - 0.3) * 0.25, hy + Math.sin(a - 0.3) * 0.25 - 0.05, hx + Math.cos(a) * 0.42, hy + Math.sin(a) * 0.3 + 0.12);
+        ctx.quadraticCurveTo(
+          hx + Math.cos(a - 0.3) * 0.25,
+          hy + Math.sin(a - 0.3) * 0.25 - 0.05,
+          hx + Math.cos(a) * 0.42,
+          hy + Math.sin(a) * 0.3 + 0.12,
+        );
         ctx.quadraticCurveTo(hx + Math.cos(a + 0.3) * 0.2, hy + Math.sin(a + 0.3) * 0.2, hx, hy);
         ctx.fill();
       }
@@ -196,7 +201,8 @@ export function tree(ctx, pal, seed, kind = pal.tree) {
           ctx.fill();
         }
       } else {
-        for (let i = 0; i < 4; i++) blob(ctx, (r() - 0.5) * 0.4 * s, -(0.45 + r() * 0.25) * s, 0.06 * s, pal.leaf, pal.leafLight);
+        for (let i = 0; i < 4; i++)
+          blob(ctx, (r() - 0.5) * 0.4 * s, -(0.45 + r() * 0.25) * s, 0.06 * s, pal.leaf, pal.leafLight);
       }
       break;
     }
@@ -214,7 +220,12 @@ export function tree(ctx, pal, seed, kind = pal.tree) {
     default: {
       // Oak: several soft blobs.
       trunk(ctx, 0.3 * s, 0.07, pal.trunk);
-      const parts = [[-0.14, -0.42, 0.2], [0.14, -0.44, 0.2], [0, -0.6, 0.24], [0.02, -0.38, 0.18]];
+      const parts = [
+        [-0.14, -0.42, 0.2],
+        [0.14, -0.44, 0.2],
+        [0, -0.6, 0.24],
+        [0.02, -0.38, 0.18],
+      ];
       for (const [x, y, rr] of parts) blob(ctx, x * s, y * s, rr * s, pal.leaf, pal.leafLight);
       ctx.fillStyle = rgba('#ffffff', 0.12);
       ctx.beginPath();
@@ -228,7 +239,11 @@ export function tree(ctx, pal, seed, kind = pal.tree) {
 export function rock(ctx, pal, seed, theme) {
   const r = rng(seed);
   shadow(ctx, 0.02, 0.02, 0.36, 0.13, 0.25);
-  const stones = [[-0.12, 0, 0.2], [0.13, 0.02, 0.16], [0.02, -0.06, 0.24]];
+  const stones = [
+    [-0.12, 0, 0.2],
+    [0.13, 0.02, 0.16],
+    [0.02, -0.06, 0.24],
+  ];
   for (const [x, y, s0] of stones) {
     const s = s0 * (0.85 + r() * 0.3);
     const pts = [];

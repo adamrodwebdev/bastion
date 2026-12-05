@@ -12,7 +12,12 @@ import { TEXT_LIMITS } from '../src/core/limits.js';
 const input = (value) => ({ target: { value } });
 
 describe('sliderValue: a volume slider, in whole percentages', () => {
-  for (const [text, expected] of [['0', 0], ['65', 65], ['100', 100], [' 5 ', 5]]) {
+  for (const [text, expected] of [
+    ['0', 0],
+    ['65', 65],
+    ['100', 100],
+    [' 5 ', 5],
+  ]) {
     test(`reads "${text}" as ${expected}`, () => assert.equal(sliderValue(input(text), PERCENT), expected));
   }
 
@@ -63,7 +68,12 @@ describe('textValue: a player name, cleaned and within its length', () => {
 });
 
 describe('cssPixels: a length the stylesheet computed', () => {
-  for (const [text, expected] of [['0px', 0], ['12px', 12], ['13.3333px', 13.3333], [' 8px ', 8]]) {
+  for (const [text, expected] of [
+    ['0px', 0],
+    ['12px', 12],
+    ['13.3333px', 13.3333],
+    [' 8px ', 8],
+  ]) {
     test(`reads "${text}" as ${expected}`, () => assert.equal(cssPixels(text), expected));
   }
 

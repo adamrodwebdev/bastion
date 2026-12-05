@@ -1,5 +1,14 @@
 <template>
-  <img class="sprite-icon" :class="'sprite-icon--' + kind" :src="src" alt="" aria-hidden="true" :width="px" :height="px" draggable="false" />
+  <img
+    class="sprite-icon"
+    :class="'sprite-icon--' + kind"
+    :src="src"
+    alt=""
+    aria-hidden="true"
+    :width="px"
+    :height="px"
+    draggable="false"
+  />
 </template>
 
 <script>

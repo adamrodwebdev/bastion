@@ -78,7 +78,8 @@ export class TextureService {
     if (!this.#root || typeof URL.createObjectURL !== 'function') return;
     const blobs = (await this.#inWorker()) ?? (await this.#onPage());
     // All at once: the page restyles a single time.
-    for (const [name, blob] of blobs) this.#root.style.setProperty(`--tex-${name}`, `url("${URL.createObjectURL(blob)}")`);
+    for (const [name, blob] of blobs)
+      this.#root.style.setProperty(`--tex-${name}`, `url("${URL.createObjectURL(blob)}")`);
   }
 
   /** @returns {Promise<Map<string, Blob>|null>} the textures, or null where a worker cannot paint them */
@@ -131,7 +132,8 @@ export class TextureService {
     return new Promise((resolve) => {
       const run = (deadline) => {
         const until = performance.now() + 6;
-        const hasTime = () => (deadline && !deadline.didTimeout ? deadline.timeRemaining() > 2 : performance.now() < until);
+        const hasTime = () =>
+          deadline && !deadline.didTimeout ? deadline.timeRemaining() > 2 : performance.now() < until;
         do {
           if (steps.next().done) {
             resolve();

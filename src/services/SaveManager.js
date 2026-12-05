@@ -177,7 +177,14 @@ export class SaveManager extends EventEmitter {
     p.training = [...orElse(() => saved.list('training', listOf(LIST_LIMITS.training, textItem(LESSON_ID))), [])];
     const duel = orElse(() => saved.record('duel'), null);
     if (duel) {
-      const wins = orElse(() => duel.list('wins', listOf(2, (value, field) => readNumber(value, TIMES, field))), []);
+      const wins = orElse(
+        () =>
+          duel.list(
+            'wins',
+            listOf(2, (value, field) => readNumber(value, TIMES, field)),
+          ),
+        [],
+      );
       p.duel = { played: orElse(() => duel.number('played', TIMES), 0), wins: [wins[0] ?? 0, wins[1] ?? 0] };
     }
     return p;
@@ -242,13 +249,15 @@ export class SaveManager extends EventEmitter {
   /** Stars that count for the workshop: best of solo and cooperation, per level. */
   get totalStars() {
     let sum = 0;
-    for (let n = 1; n <= LEVEL_COUNT; n++) sum += Math.max(this.starsFor(n, null, 'solo'), this.starsFor(n, null, 'coop'));
+    for (let n = 1; n <= LEVEL_COUNT; n++)
+      sum += Math.max(this.starsFor(n, null, 'solo'), this.starsFor(n, null, 'coop'));
     return sum;
   }
 
   get totalAchievements() {
     let sum = 0;
-    for (let n = 1; n <= LEVEL_COUNT; n++) sum += countAchievements(this.achievementsFor(n, 'solo') | this.achievementsFor(n, 'coop'));
+    for (let n = 1; n <= LEVEL_COUNT; n++)
+      sum += countAchievements(this.achievementsFor(n, 'solo') | this.achievementsFor(n, 'coop'));
     return sum;
   }
 
@@ -280,7 +289,13 @@ export class SaveManager extends EventEmitter {
     const beforePowers = this.unlockedPowers(track);
     const rec = (c.levels[id] ||= { stars: { easy: 0, normal: 0, hard: 0 }, ach: 0, best: 0, wins: 0 });
     const firstWin = rec.wins === 0;
-    const crowns = crownsFor({ firstWin, oldStars: rec.stars[difficulty] || 0, newStars: stars, oldMask: rec.ach, newMask: mask });
+    const crowns = crownsFor({
+      firstWin,
+      oldStars: rec.stars[difficulty] || 0,
+      newStars: stars,
+      oldMask: rec.ach,
+      newMask: mask,
+    });
     const newMask = mask & ~rec.ach;
     rec.stars[difficulty] = Math.max(rec.stars[difficulty] || 0, stars);
     rec.ach |= mask;
@@ -332,7 +347,12 @@ export class SaveManager extends EventEmitter {
   }
 
   checkUpgrade(id) {
-    return UpgradeCatalog.check(id, { ranks: this.ranks, crowns: this.progress.crowns, stars: this.totalStars, completed: this.furthest });
+    return UpgradeCatalog.check(id, {
+      ranks: this.ranks,
+      crowns: this.progress.crowns,
+      stars: this.totalStars,
+      completed: this.furthest,
+    });
   }
 
   buyUpgrade(id) {

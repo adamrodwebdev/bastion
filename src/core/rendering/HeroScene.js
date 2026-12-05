@@ -14,8 +14,16 @@ import { tree, banner } from './props.js';
 const W = 8;
 const H = 3.6;
 const ARMY = [
-  ['grunt', 0.26], ['grunt', 0.26], ['shield', 0.27], ['knight', 0.33], ['grunt', 0.26],
-  ['runner', 0.21], ['ram', 0.36], ['warlock', 0.27], ['grunt', 0.26], ['berserker', 0.29],
+  ['grunt', 0.26],
+  ['grunt', 0.26],
+  ['shield', 0.27],
+  ['knight', 0.33],
+  ['grunt', 0.26],
+  ['runner', 0.21],
+  ['ram', 0.36],
+  ['warlock', 0.27],
+  ['grunt', 0.26],
+  ['berserker', 0.29],
 ];
 
 /** Road: from the left edge up to the castle gate (screen units). */
@@ -37,7 +45,7 @@ export class HeroScene {
 
   resize(cssWidth, dpr) {
     this.canvas.width = Math.round(cssWidth * dpr);
-    this.canvas.height = Math.round((cssWidth * H) / W * dpr);
+    this.canvas.height = Math.round(((cssWidth * H) / W) * dpr);
     this.s = this.canvas.width / W;
   }
 
@@ -82,7 +90,11 @@ export class HeroScene {
     for (let i = 0; i < 3; i++) {
       const x = ((i * 3.1 + t * 0.06) % (W + 2)) - 1;
       const y = 0.35 + i * 0.28;
-      for (const [dx, dy, r] of [[0, 0, 0.22], [0.25, -0.08, 0.28], [0.55, 0, 0.2]]) {
+      for (const [dx, dy, r] of [
+        [0, 0, 0.22],
+        [0.25, -0.08, 0.28],
+        [0.55, 0, 0.2],
+      ]) {
         ctx.beginPath();
         ctx.arc(x + dx, y + dy, r, 0, TAU);
         ctx.fill();
@@ -92,7 +104,17 @@ export class HeroScene {
     ctx.fillStyle = night ? '#2c3358' : '#b7c4c9';
     ctx.beginPath();
     ctx.moveTo(0, 2.0);
-    for (const [x, y] of [[0.8, 1.35], [1.6, 1.8], [2.6, 1.1], [3.6, 1.75], [4.4, 1.4], [5.2, 1.85], [6.6, 1.25], [8, 1.9]]) ctx.lineTo(x, y);
+    for (const [x, y] of [
+      [0.8, 1.35],
+      [1.6, 1.8],
+      [2.6, 1.1],
+      [3.6, 1.75],
+      [4.4, 1.4],
+      [5.2, 1.85],
+      [6.6, 1.25],
+      [8, 1.9],
+    ])
+      ctx.lineTo(x, y);
     ctx.lineTo(W, H);
     ctx.lineTo(0, H);
     ctx.fill();
@@ -133,8 +155,16 @@ export class HeroScene {
     ctx.stroke();
 
     // Trees.
-    const trees = [[0.5, 2.9, 3], [1.4, 2.62, 7], [3.2, 3.5, 11], [4.6, 3.55, 5], [7.6, 3.4, 9], [2.3, 2.4, 13]];
-    for (const [x, y, seed] of trees.slice(0, 2)) this._at(x, y, 0.75, () => tree(ctx, night ? { ...pal, leaf: '#2a4a2e', leafLight: '#3c6a40' } : pal, seed));
+    const trees = [
+      [0.5, 2.9, 3],
+      [1.4, 2.62, 7],
+      [3.2, 3.5, 11],
+      [4.6, 3.55, 5],
+      [7.6, 3.4, 9],
+      [2.3, 2.4, 13],
+    ];
+    for (const [x, y, seed] of trees.slice(0, 2))
+      this._at(x, y, 0.75, () => tree(ctx, night ? { ...pal, leaf: '#2a4a2e', leafLight: '#3c6a40' } : pal, seed));
 
     // Castle (back to front).
     const castle = [
@@ -165,16 +195,23 @@ export class HeroScene {
       });
       ctx.globalAlpha = 1;
     }
-    for (const [x, y, seed] of trees.slice(2)) this._at(x, y, 0.85, () => tree(ctx, night ? { ...pal, leaf: '#2a4a2e', leafLight: '#3c6a40' } : pal, seed));
+    for (const [x, y, seed] of trees.slice(2))
+      this._at(x, y, 0.85, () => tree(ctx, night ? { ...pal, leaf: '#2a4a2e', leafLight: '#3c6a40' } : pal, seed));
 
     // A crow crossing the sky.
     const cx = ((t * 0.25) % (W + 2)) - 1;
-    this._at(cx, 0.9 + Math.sin(t) * 0.1, 0.6, () => drawUnit(ctx, 'crow', 0.22, { phase: 0, moving: true, t, seed: 2 }));
+    this._at(cx, 0.9 + Math.sin(t) * 0.1, 0.6, () =>
+      drawUnit(ctx, 'crow', 0.22, { phase: 0, moving: true, t, seed: 2 }),
+    );
 
     if (night) {
       ctx.setTransform(s, 0, 0, s, 0, 0);
       ctx.globalCompositeOperation = 'lighter';
-      for (const [x, y, r] of [[5.2, 2.0, 0.6], [6.9, 1.2, 0.6], [7.2, 2.2, 0.5]]) {
+      for (const [x, y, r] of [
+        [5.2, 2.0, 0.6],
+        [6.9, 1.2, 0.6],
+        [7.2, 2.2, 0.5],
+      ]) {
         const lg = ctx.createRadialGradient(x, y, 0, x, y, r);
         lg.addColorStop(0, 'rgba(255,190,110,0.45)');
         lg.addColorStop(1, 'rgba(255,190,110,0)');

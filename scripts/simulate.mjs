@@ -22,7 +22,17 @@ import { Bot } from './Bot.mjs';
 /** The options of the command line, each with its reader: the arguments are outside values. */
 const LEVEL = { min: 1, max: LevelCatalog.count, integer: true };
 const OPTIONS = new Map([
-  ['diff', (value) => Difficulty.get(readChoice(value, Difficulty.all().map((d) => d.id), '--diff'))],
+  [
+    'diff',
+    (value) =>
+      Difficulty.get(
+        readChoice(
+          value,
+          Difficulty.all().map((d) => d.id),
+          '--diff',
+        ),
+      ),
+  ],
   ['from', (value) => parseNumber(value, LEVEL, '--from')],
   ['to', (value) => parseNumber(value, LEVEL, '--to')],
   ['save', (value) => readChoice(value, [true], '--save')],
@@ -141,6 +151,8 @@ if (isMain) {
     }
   }
   if (row.length) console.log(row.join(' '));
-  console.log(`${diff.id}: ${to - from + 1 - losses - errors} won, ${losses} lost, ${errors} errors (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+  console.log(
+    `${diff.id}: ${to - from + 1 - losses - errors} won, ${losses} lost, ${errors} errors (${((Date.now() - t0) / 1000).toFixed(1)} s)`,
+  );
   if (errors || (losses && diff.id !== 'hard')) process.exit(1);
 }

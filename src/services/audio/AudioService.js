@@ -232,14 +232,16 @@ export class AudioService {
         break;
       case 'bossDown':
         this._noise(out, t, { type: 'lowpass', freq: 900, sweepTo: 50, decay: 1.4, peak: 0.8 });
-        for (const [i, f] of [392, 523, 659, 784].entries()) this._tone(out, t + 0.2 + i * 0.1, { type: 'triangle', freq: f, decay: 0.5, peak: 0.18 });
+        for (const [i, f] of [392, 523, 659, 784].entries())
+          this._tone(out, t + 0.2 + i * 0.1, { type: 'triangle', freq: f, decay: 0.5, peak: 0.18 });
         break;
       case 'build':
         this._noise(out, t, { type: 'bandpass', freq: 500, q: 2, decay: 0.12, peak: 0.3 });
         this._tone(out, t + 0.06, { type: 'triangle', freq: 330, decay: 0.12, peak: 0.12 });
         break;
       case 'upgrade':
-        for (const [i, f] of [523, 659, 784].entries()) this._tone(out, t + i * 0.06, { type: 'triangle', freq: f, decay: 0.2, peak: 0.12 });
+        for (const [i, f] of [523, 659, 784].entries())
+          this._tone(out, t + i * 0.06, { type: 'triangle', freq: f, decay: 0.2, peak: 0.12 });
         break;
       case 'sell':
         for (const [i, f] of [1319, 1568].entries()) this._tone(out, t + i * 0.07, { freq: f, decay: 0.15, peak: 0.1 });
@@ -253,13 +255,16 @@ export class AudioService {
         this._tone(out, t, { type: 'sawtooth', freq: 293.7, attack: 0.08, decay: 0.7, peak: 0.08 });
         break;
       case 'heal':
-        for (const [i, f] of [659, 784, 988, 1319].entries()) this._tone(out, t + i * 0.08, { freq: f, decay: 0.3, peak: 0.1 });
+        for (const [i, f] of [659, 784, 988, 1319].entries())
+          this._tone(out, t + i * 0.08, { freq: f, decay: 0.3, peak: 0.1 });
         break;
       case 'victory':
-        for (const [i, f] of [392, 523, 659, 784, 1047].entries()) this._tone(out, t + i * 0.12, { type: 'triangle', freq: f, decay: 0.5, peak: 0.22 });
+        for (const [i, f] of [392, 523, 659, 784, 1047].entries())
+          this._tone(out, t + i * 0.12, { type: 'triangle', freq: f, decay: 0.5, peak: 0.22 });
         break;
       case 'defeat':
-        for (const [i, f] of [392, 349, 311, 262].entries()) this._tone(out, t + i * 0.18, { type: 'triangle', freq: f, decay: 0.5, peak: 0.2 });
+        for (const [i, f] of [392, 349, 311, 262].entries())
+          this._tone(out, t + i * 0.18, { type: 'triangle', freq: f, decay: 0.5, peak: 0.2 });
         break;
       case 'error':
         this._tone(out, t, { type: 'square', freq: 180, decay: 0.12, peak: 0.06 });
@@ -280,7 +285,8 @@ export class AudioService {
         break;
       default:
         if (id.startsWith('power-')) {
-          for (const [i, f] of [523, 659, 784, 1047].entries()) this._tone(out, t + i * 0.05, { freq: f, decay: 0.3, peak: 0.12 });
+          for (const [i, f] of [523, 659, 784, 1047].entries())
+            this._tone(out, t + i * 0.05, { freq: f, decay: 0.3, peak: 0.12 });
         }
     }
   }

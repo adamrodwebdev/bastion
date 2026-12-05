@@ -29,7 +29,9 @@ export class GameMap {
     for (const wp of paths) this._rasterize(wp);
     const free = (k) => !this.pathCells.has(k);
     this.rockCells = new Set(rocks.map(([c, r]) => GameMap.key(c, r)).filter(free));
-    this.waterCells = new Set(water.map(([c, r]) => GameMap.key(c, r)).filter((k) => free(k) && !this.rockCells.has(k)));
+    this.waterCells = new Set(
+      water.map(([c, r]) => GameMap.key(c, r)).filter((k) => free(k) && !this.rockCells.has(k)),
+    );
   }
 
   /** First road (kept for code that only knows single-road maps). */

@@ -10,7 +10,12 @@
       <p class="hero-tagline mat-parch">{{ $t('app.tagline') }}</p>
 
       <div class="home-menu">
-        <button v-if="saved" type="button" class="btn btn-primary btn-lg btn-hero home-continue" @click="$actions.resumeGame()">
+        <button
+          v-if="saved"
+          type="button"
+          class="btn btn-primary btn-lg btn-hero home-continue"
+          @click="$actions.resumeGame()"
+        >
           <AppIcon name="play" class="btn-hero-icon" />
           <span class="btn-hero-text">
             <span class="btn-hero-title">{{ $t('home.continue') }}</span>
@@ -19,11 +24,18 @@
           <AppIcon name="back" class="btn-hero-chevron" />
         </button>
         <!-- The very first game is one click away: level 1 at once, with Master Gontran -->
-        <button type="button" class="btn btn-lg btn-hero" :class="saved ? 'btn-secondary' : 'btn-primary'" @click="firstGame ? $actions.playFirstLevel() : $actions.openCampaign('solo')">
+        <button
+          type="button"
+          class="btn btn-lg btn-hero"
+          :class="saved ? 'btn-secondary' : 'btn-primary'"
+          @click="firstGame ? $actions.playFirstLevel() : $actions.openCampaign('solo')"
+        >
           <CrestEmblem class="btn-hero-icon" />
           <span class="btn-hero-text">
             <span class="btn-hero-title">{{ firstGame ? $t('home.play') : $t('home.campaign') }}</span>
-            <small>{{ firstGame ? $t('home.playInfo') : $t('home.campaignInfo', { n: nextLevel, stars: stars, max: maxStars }) }}</small>
+            <small>{{
+              firstGame ? $t('home.playInfo') : $t('home.campaignInfo', { n: nextLevel, stars: stars, max: maxStars })
+            }}</small>
           </span>
           <AppIcon name="back" class="btn-hero-chevron" />
         </button>
@@ -98,7 +110,6 @@ export default {
       return typeof __TARGET__ === 'string' && __TARGET__ === 'playgama';
     },
     saves() {
-       
       this.$store.progressTick;
       return services.saves;
     },

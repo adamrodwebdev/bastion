@@ -13,7 +13,12 @@
     <section aria-labelledby="learn-lessons">
       <h2 id="learn-lessons" class="section-title">{{ $t('learn.lessons') }}</h2>
       <ol class="lesson-grid" role="list">
-        <li v-for="(l, i) in lessons" :key="l.id" class="lesson-card card" :class="{ 'is-done': l.done, 'is-next': l.next }">
+        <li
+          v-for="(l, i) in lessons"
+          :key="l.id"
+          class="lesson-card card"
+          :class="{ 'is-done': l.done, 'is-next': l.next }"
+        >
           <div class="lesson-head">
             <span class="lesson-num" aria-hidden="true">{{ i + 1 }}</span>
             <AppIcon :name="l.icon" class="lesson-icon" />
@@ -23,9 +28,16 @@
           <p class="lesson-meta">
             <span v-if="l.done" class="badge badge-success"><AppIcon name="check" /> {{ $t('learn.done') }}</span>
             <span v-else class="badge badge-gold"><AppIcon name="crown" /> +{{ reward }}</span>
-            <span class="lesson-time"><AppIcon name="clock" /> {{ $t('learn.minutes', { n: 2 + Math.floor(i / 2) }) }}</span>
+            <span class="lesson-time"
+              ><AppIcon name="clock" /> {{ $t('learn.minutes', { n: 2 + Math.floor(i / 2) }) }}</span
+            >
           </p>
-          <button type="button" class="btn" :class="l.next ? 'btn-primary' : 'btn-secondary'" @click="$actions.startTraining(l.id)">
+          <button
+            type="button"
+            class="btn"
+            :class="l.next ? 'btn-primary' : 'btn-secondary'"
+            @click="$actions.startTraining(l.id)"
+          >
             <AppIcon name="play" /> {{ l.done ? $t('learn.replay') : $t('learn.start') }}
           </button>
         </li>
@@ -55,7 +67,13 @@
       </div>
 
       <!-- Basics -->
-      <div v-if="current === 'basics'" id="panel-basics" role="tabpanel" aria-labelledby="tab-basics" class="guide-panel">
+      <div
+        v-if="current === 'basics'"
+        id="panel-basics"
+        role="tabpanel"
+        aria-labelledby="tab-basics"
+        class="guide-panel"
+      >
         <ol class="rule-list" role="list">
           <li v-for="(r, i) in rules" :key="r.key" class="rule card">
             <span class="rule-icon"><AppIcon :name="r.icon" /></span>
@@ -75,7 +93,13 @@
       </div>
 
       <!-- Towers -->
-      <div v-else-if="current === 'towers'" id="panel-towers" role="tabpanel" aria-labelledby="tab-towers" class="guide-panel">
+      <div
+        v-else-if="current === 'towers'"
+        id="panel-towers"
+        role="tabpanel"
+        aria-labelledby="tab-towers"
+        class="guide-panel"
+      >
         <ul class="codex-grid" role="list">
           <li v-for="t in towers" :key="t.type" class="codex-card card" :class="{ 'is-locked': t.locked }">
             <SpriteIcon :type="t.type" :level="3" :px="56" />
@@ -84,10 +108,18 @@
               <p class="codex-desc">{{ $t('towers.' + t.type + '.desc') }}</p>
               <p class="codex-tags">
                 <span class="chip chip-sm"><AppIcon name="coin" /> {{ t.cost }}</span>
-                <span v-if="t.dtype && t.targets !== 'none'" class="chip chip-sm">{{ $t('learn.damage.' + t.dtype + '.name') }}</span>
-                <span v-if="t.targets === 'both'" class="chip chip-sm"><AppIcon name="wing" /> {{ $t('learn.hitsAir') }}</span>
-                <span v-else-if="t.targets === 'ground'" class="chip chip-sm chip-muted">{{ $t('learn.groundOnly') }}</span>
-                <span class="chip chip-sm chip-muted"><AppIcon v-if="t.locked" name="lock" /> {{ $t('learn.fromLevel', { n: t.unlock }) }}</span>
+                <span v-if="t.dtype && t.targets !== 'none'" class="chip chip-sm">{{
+                  $t('learn.damage.' + t.dtype + '.name')
+                }}</span>
+                <span v-if="t.targets === 'both'" class="chip chip-sm"
+                  ><AppIcon name="wing" /> {{ $t('learn.hitsAir') }}</span
+                >
+                <span v-else-if="t.targets === 'ground'" class="chip chip-sm chip-muted">{{
+                  $t('learn.groundOnly')
+                }}</span>
+                <span class="chip chip-sm chip-muted"
+                  ><AppIcon v-if="t.locked" name="lock" /> {{ $t('learn.fromLevel', { n: t.unlock }) }}</span
+                >
               </p>
             </div>
           </li>
@@ -95,7 +127,13 @@
       </div>
 
       <!-- Enemies -->
-      <div v-else-if="current === 'enemies'" id="panel-enemies" role="tabpanel" aria-labelledby="tab-enemies" class="guide-panel">
+      <div
+        v-else-if="current === 'enemies'"
+        id="panel-enemies"
+        role="tabpanel"
+        aria-labelledby="tab-enemies"
+        class="guide-panel"
+      >
         <ul class="codex-grid" role="list">
           <li v-for="e in enemies" :key="e.type" class="codex-card card" :class="{ 'is-locked': e.locked }">
             <SpriteIcon kind="enemy" :type="e.type" :px="56" />
@@ -103,7 +141,9 @@
               <h3 class="codex-name">{{ $t('enemies.' + e.type + '.name') }}</h3>
               <p class="codex-desc">{{ $t('enemies.' + e.type + '.desc') }}</p>
               <p class="codex-tags">
-                <span v-for="tr in e.traits" :key="tr" class="chip chip-sm" :class="'trait--' + tr">{{ $t('learn.traits.' + tr) }}</span>
+                <span v-for="tr in e.traits" :key="tr" class="chip chip-sm" :class="'trait--' + tr">{{
+                  $t('learn.traits.' + tr)
+                }}</span>
                 <span class="chip chip-sm chip-muted">{{ $t('learn.fromLevel', { n: e.intro }) }}</span>
               </p>
               <p v-if="e.tip" class="codex-tip"><AppIcon name="target" /> {{ $t('learn.tips.' + e.tip) }}</p>
@@ -113,7 +153,13 @@
       </div>
 
       <!-- Powers -->
-      <div v-else-if="current === 'powers'" id="panel-powers" role="tabpanel" aria-labelledby="tab-powers" class="guide-panel">
+      <div
+        v-else-if="current === 'powers'"
+        id="panel-powers"
+        role="tabpanel"
+        aria-labelledby="tab-powers"
+        class="guide-panel"
+      >
         <p class="guide-lead">{{ $t('learn.powersLead') }}</p>
         <ul class="codex-grid" role="list">
           <li v-for="p in powers" :key="p.id" class="codex-card card" :class="{ 'is-locked': p.locked }">
@@ -150,7 +196,9 @@
         <h3 class="guide-sub keyboard-only">{{ $t('settings.keys') }}</h3>
         <dl class="key-list keyboard-only">
           <template v-for="k in keyList" :key="k">
-            <dt><kbd class="kbd-inline">{{ $t('settings.keyList.' + k + '.keys') }}</kbd></dt>
+            <dt>
+              <kbd class="kbd-inline">{{ $t('settings.keyList.' + k + '.keys') }}</kbd>
+            </dt>
             <dd>{{ $t('settings.keyList.' + k + '.what') }}</dd>
           </template>
         </dl>
@@ -174,9 +222,22 @@ import { LESSONS, TRAINING_REWARD } from '../core/tutorial/Training.js';
 
 /** Enemy → the trick that beats it (key under learn.tips). */
 const TIPS = {
-  crow: 'air', wyvern: 'air', sapper: 'stealth', shield: 'armor', knight: 'armor', golem: 'golem',
-  priest: 'healer', warlock: 'warlock', ram: 'ram', siege: 'siege', necromancer: 'necro', runner: 'fast', wolf: 'fast',
-  berserker: 'berserker', champion: 'boss', mordrac: 'boss',
+  crow: 'air',
+  wyvern: 'air',
+  sapper: 'stealth',
+  shield: 'armor',
+  knight: 'armor',
+  golem: 'golem',
+  priest: 'healer',
+  warlock: 'warlock',
+  ram: 'ram',
+  siege: 'siege',
+  necromancer: 'necro',
+  runner: 'fast',
+  wolf: 'fast',
+  berserker: 'berserker',
+  champion: 'boss',
+  mordrac: 'boss',
 };
 
 export default {
@@ -203,7 +264,6 @@ export default {
   },
   computed: {
     saves() {
-       
       this.$store.progressTick;
       return services.saves;
     },
@@ -219,7 +279,11 @@ export default {
       return this.lessons.filter((l) => l.done).length;
     },
     towers() {
-      return TowerFactory.catalogue().map((t) => ({ ...t, unlock: TOWER_UNLOCK[t.type], locked: TOWER_UNLOCK[t.type] > this.reached }));
+      return TowerFactory.catalogue().map((t) => ({
+        ...t,
+        unlock: TOWER_UNLOCK[t.type],
+        locked: TOWER_UNLOCK[t.type] > this.reached,
+      }));
     },
     enemies() {
       return Object.entries(ENEMY_INTRO)

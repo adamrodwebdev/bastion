@@ -57,7 +57,18 @@ export class Particles {
     for (let i = 0; i < amount; i++) {
       const sp = rand(0.6, 2.2);
       const a = Math.atan2(dirY, dirX) + rand(-0.9, 0.9);
-      this._add({ k: 'blood', x, y, z, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, vz: rand(0.5, 2.2), max: 1.2, size: rand(0.02, 0.045), color: Math.random() < 0.5 ? '#a3121a' : '#7a0c12' });
+      this._add({
+        k: 'blood',
+        x,
+        y,
+        z,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        vz: rand(0.5, 2.2),
+        max: 1.2,
+        size: rand(0.02, 0.045),
+        color: Math.random() < 0.5 ? '#a3121a' : '#7a0c12',
+      });
     }
   }
 
@@ -79,21 +90,56 @@ export class Particles {
     for (let i = 0; i < count; i++) {
       const a = rand(0, TAU);
       const sp = rand(0.5, 2.4) * power;
-      this._add({ k: 'chunk', x, y, z, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.7, vz: rand(1.2, 3.2) * power, max: rand(1.4, 2.4), size: rand(0.03, 0.075), color: colors[i % colors.length], rot: rand(0, TAU), vr: rand(-12, 12) });
+      this._add({
+        k: 'chunk',
+        x,
+        y,
+        z,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp * 0.7,
+        vz: rand(1.2, 3.2) * power,
+        max: rand(1.4, 2.4),
+        size: rand(0.03, 0.075),
+        color: colors[i % colors.length],
+        rot: rand(0, TAU),
+        vr: rand(-12, 12),
+      });
     }
   }
 
   smoke(x, y, count = 4, z = 0.2, dark = false) {
     if (!this.enabled) return;
     for (let i = 0; i < count; i++) {
-      this._add({ k: 'smoke', x: x + rand(-0.1, 0.1), y: y + rand(-0.1, 0.1), z, vx: rand(-0.2, 0.2), vy: rand(-0.15, 0.15), vz: rand(0.3, 0.8), max: rand(0.8, 1.6), size: rand(0.12, 0.22), color: dark ? '#3a3632' : '#d8d2c8' });
+      this._add({
+        k: 'smoke',
+        x: x + rand(-0.1, 0.1),
+        y: y + rand(-0.1, 0.1),
+        z,
+        vx: rand(-0.2, 0.2),
+        vy: rand(-0.15, 0.15),
+        vz: rand(0.3, 0.8),
+        max: rand(0.8, 1.6),
+        size: rand(0.12, 0.22),
+        color: dark ? '#3a3632' : '#d8d2c8',
+      });
     }
   }
 
   embers(x, y, count = 3, z = 0.5) {
     if (!this.enabled) return;
     for (let i = 0; i < count; i++) {
-      this._add({ k: 'ember', x: x + rand(-0.12, 0.12), y, z, vx: rand(-0.3, 0.3), vy: rand(-0.1, 0.1), vz: rand(0.6, 1.4), max: rand(0.6, 1.3), size: rand(0.015, 0.03), color: Math.random() < 0.5 ? '#ffb347' : '#ff6a1a' });
+      this._add({
+        k: 'ember',
+        x: x + rand(-0.12, 0.12),
+        y,
+        z,
+        vx: rand(-0.3, 0.3),
+        vy: rand(-0.1, 0.1),
+        vz: rand(0.6, 1.4),
+        max: rand(0.6, 1.3),
+        size: rand(0.015, 0.03),
+        color: Math.random() < 0.5 ? '#ffb347' : '#ff6a1a',
+      });
     }
   }
 
@@ -101,13 +147,35 @@ export class Particles {
     for (let i = 0; i < (this.enabled ? count : 2); i++) {
       const a = rand(0, TAU);
       const sp = rand(1.5, 3.5);
-      this._add({ k: 'spark', x, y, z, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, vz: rand(0, 2), max: rand(0.18, 0.35), size: 0.02, color });
+      this._add({
+        k: 'spark',
+        x,
+        y,
+        z,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        vz: rand(0, 2),
+        max: rand(0.18, 0.35),
+        size: 0.02,
+        color,
+      });
     }
   }
 
   dust(x, y, count = 4, z = 0.05) {
     for (let i = 0; i < (this.enabled ? count : 1); i++) {
-      this._add({ k: 'smoke', x: x + rand(-0.15, 0.15), y: y + rand(-0.08, 0.08), z, vx: rand(-0.4, 0.4), vy: rand(-0.2, 0.2), vz: rand(0.05, 0.3), max: rand(0.4, 0.8), size: rand(0.08, 0.14), color: '#cbb994' });
+      this._add({
+        k: 'smoke',
+        x: x + rand(-0.15, 0.15),
+        y: y + rand(-0.08, 0.08),
+        z,
+        vx: rand(-0.4, 0.4),
+        vy: rand(-0.2, 0.2),
+        vz: rand(0.05, 0.3),
+        max: rand(0.4, 0.8),
+        size: rand(0.08, 0.14),
+        color: '#cbb994',
+      });
     }
   }
 
@@ -115,7 +183,20 @@ export class Particles {
     for (let i = 0; i < (this.enabled ? count : 2); i++) {
       const a = rand(0, TAU);
       const sp = rand(0.6, 1.8);
-      this._add({ k: 'shard', x, y, z, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, vz: rand(0.6, 1.8), max: rand(0.4, 0.7), size: rand(0.025, 0.045), color: '#bff0ff', rot: rand(0, TAU), vr: rand(-10, 10) });
+      this._add({
+        k: 'shard',
+        x,
+        y,
+        z,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        vz: rand(0.6, 1.8),
+        max: rand(0.4, 0.7),
+        size: rand(0.025, 0.045),
+        color: '#bff0ff',
+        rot: rand(0, TAU),
+        vr: rand(-10, 10),
+      });
     }
   }
 
@@ -123,7 +204,18 @@ export class Particles {
   puff(x, y, color = '#ffffff', z = 0.25) {
     for (let i = 0; i < (this.enabled ? 7 : 3); i++) {
       const a = (i / 7) * TAU;
-      this._add({ k: 'puff', x, y, z, vx: Math.cos(a) * 0.9, vy: Math.sin(a) * 0.6, vz: rand(0.2, 0.6), max: 0.5, size: 0.09, color });
+      this._add({
+        k: 'puff',
+        x,
+        y,
+        z,
+        vx: Math.cos(a) * 0.9,
+        vy: Math.sin(a) * 0.6,
+        vz: rand(0.2, 0.6),
+        max: 0.5,
+        size: 0.09,
+        color,
+      });
     }
   }
 
@@ -157,7 +249,11 @@ export class Particles {
   }
 
   _weatherCount() {
-    return { snow: 70, rain: 90, ash: 55, leaves: 14, pollen: 26, fireflies: 18, dust: 34, mist: 7, birds: 0, petals: 20 }[this.weatherKind] || 0;
+    return (
+      { snow: 70, rain: 90, ash: 55, leaves: 14, pollen: 26, fireflies: 18, dust: 34, mist: 7, birds: 0, petals: 20 }[
+        this.weatherKind
+      ] || 0
+    );
   }
 
   _spawnWeather(initial) {
@@ -226,17 +322,43 @@ export class Particles {
     for (const w of this.weather) {
       w.ph += dt;
       switch (k) {
-        case 'snow': w.y += dt * (0.05 + w.s * 0.04); w.x += Math.sin(w.ph * 1.3) * dt * 0.02; break;
-        case 'rain': w.y += dt * 1.4; w.x -= dt * 0.25; break;
-        case 'ash':
-          if (w.ember) { w.y -= dt * (0.05 + w.s * 0.05); w.x += Math.sin(w.ph * 2) * dt * 0.02; }
-          else { w.y += dt * 0.04; w.x += dt * 0.02; }
+        case 'snow':
+          w.y += dt * (0.05 + w.s * 0.04);
+          w.x += Math.sin(w.ph * 1.3) * dt * 0.02;
           break;
-        case 'leaves': case 'petals': w.y += dt * (0.05 + w.s * 0.03); w.x += Math.sin(w.ph) * dt * 0.05; break;
-        case 'pollen': w.x += Math.sin(w.ph * 0.7) * dt * 0.01; w.y += Math.cos(w.ph * 0.5) * dt * 0.01 - dt * 0.005; break;
-        case 'fireflies': w.x += Math.sin(w.ph * 0.9 + w.s * 9) * dt * 0.025; w.y += Math.cos(w.ph * 1.1) * dt * 0.02; break;
-        case 'dust': w.x += dt * (0.12 + w.s * 0.1); w.y += Math.sin(w.ph * 3) * dt * 0.01; break;
-        case 'mist': w.x += dt * 0.012; break;
+        case 'rain':
+          w.y += dt * 1.4;
+          w.x -= dt * 0.25;
+          break;
+        case 'ash':
+          if (w.ember) {
+            w.y -= dt * (0.05 + w.s * 0.05);
+            w.x += Math.sin(w.ph * 2) * dt * 0.02;
+          } else {
+            w.y += dt * 0.04;
+            w.x += dt * 0.02;
+          }
+          break;
+        case 'leaves':
+        case 'petals':
+          w.y += dt * (0.05 + w.s * 0.03);
+          w.x += Math.sin(w.ph) * dt * 0.05;
+          break;
+        case 'pollen':
+          w.x += Math.sin(w.ph * 0.7) * dt * 0.01;
+          w.y += Math.cos(w.ph * 0.5) * dt * 0.01 - dt * 0.005;
+          break;
+        case 'fireflies':
+          w.x += Math.sin(w.ph * 0.9 + w.s * 9) * dt * 0.025;
+          w.y += Math.cos(w.ph * 1.1) * dt * 0.02;
+          break;
+        case 'dust':
+          w.x += dt * (0.12 + w.s * 0.1);
+          w.y += Math.sin(w.ph * 3) * dt * 0.01;
+          break;
+        case 'mist':
+          w.x += dt * 0.012;
+          break;
         default:
       }
       if (w.y > 1.08 || w.x < -0.1 || w.x > 1.1 || w.y < -0.1) w.dead = true;
@@ -360,7 +482,9 @@ export class Particles {
           ctx.stroke();
           break;
         case 'ash':
-          ctx.fillStyle = p.ember ? `rgba(255,${120 + Math.round(p.s * 80)},40,${0.6 + 0.4 * Math.sin(p.ph * 6)})` : 'rgba(90,85,80,0.6)';
+          ctx.fillStyle = p.ember
+            ? `rgba(255,${120 + Math.round(p.s * 80)},40,${0.6 + 0.4 * Math.sin(p.ph * 6)})`
+            : 'rgba(90,85,80,0.6)';
           ctx.beginPath();
           ctx.arc(x, y, (p.ember ? 0.018 : 0.025) * scale, 0, TAU);
           ctx.fill();
@@ -371,7 +495,16 @@ export class Particles {
           ctx.translate(x, y);
           ctx.rotate(p.ph * 2 + p.s * 6);
           ctx.scale(1, Math.abs(Math.cos(p.ph * 3)));
-          ctx.fillStyle = k === 'petals' ? (p.s < 0.5 ? '#f6c6d6' : '#fff5f8') : p.s < 0.33 ? '#d98a2b' : p.s < 0.66 ? '#b8562a' : '#8aa83a';
+          ctx.fillStyle =
+            k === 'petals'
+              ? p.s < 0.5
+                ? '#f6c6d6'
+                : '#fff5f8'
+              : p.s < 0.33
+                ? '#d98a2b'
+                : p.s < 0.66
+                  ? '#b8562a'
+                  : '#8aa83a';
           ctx.beginPath();
           ctx.ellipse(0, 0, scale * 0.05, scale * 0.025, 0, 0, TAU);
           ctx.fill();

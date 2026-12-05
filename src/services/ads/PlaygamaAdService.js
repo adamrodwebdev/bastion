@@ -2,30 +2,30 @@
  * @file Playgama Bridge SDK v2 adapter: ads, saves, language, sound and pause of the portal.
  */
 
-import { AdService } from './AdService.js'
-import { AdPolicy } from './AdPolicy.js'
-import { readLanguageTag } from '../I18nService.js'
+import { AdService } from './AdService.js';
+import { AdPolicy } from './AdPolicy.js';
+import { readLanguageTag } from '../I18nService.js';
 
 /**
  * Keys of the game's saves (as StorageService namespaces them): loaded together
  * in one call at start, as Playgama asks.
  */
-export const SAVE_KEYS = Object.freeze(['bastion-td:progress', 'bastion-td:settings', 'bastion-td:currentGame'])
+export const SAVE_KEYS = Object.freeze(['bastion-td:progress', 'bastion-td:settings', 'bastion-td:currentGame']);
 
 /** An ad that has not even started loading by then was skipped (too soon, none): go on. */
-const AD_START_TIMEOUT = 4_000
+const AD_START_TIMEOUT = 4_000;
 /**
  * An ad still loading by then will not open. On Playgama's own pages, an ad whose
  * request fails (ad blocker) leaves Bridge "loading" for good, with no failure ever
  * told, and every later request is ignored.
  */
-const AD_OPEN_TIMEOUT = 12_000
+const AD_OPEN_TIMEOUT = 12_000;
 /** Longest an open ad may last before the game goes on regardless, in milliseconds. */
-const AD_TIMEOUT = 120_000
+const AD_TIMEOUT = 120_000;
 /** Bridge ad states during which it ignores any other ad request. */
-const AD_BUSY = ['loading', 'opened', 'rewarded']
+const AD_BUSY = ['loading', 'opened', 'rewarded'];
 /** Bridge placements of the rewarded videos, by reward (see RewardTicket). */
-const REWARDED_PLACEMENTS = { revive: 'revive', 'double-crowns': 'double_crowns' }
+const REWARDED_PLACEMENTS = { revive: 'revive', 'double-crowns': 'double_crowns' };
 
 /** Event names of Bridge v2, with the documented values as a fallback. */
 const eventsOf = (bridge) => ({
@@ -33,16 +33,16 @@ const eventsOf = (bridge) => ({
   audio: bridge.EVENT_NAME?.AUDIO_STATE_CHANGED ?? 'audio_state_changed',
   interstitial: bridge.EVENT_NAME?.INTERSTITIAL_STATE_CHANGED ?? 'interstitial_state_changed',
   rewarded: bridge.EVENT_NAME?.REWARDED_STATE_CHANGED ?? 'rewarded_state_changed',
-})
+});
 
 /** Runs a Bridge call that may throw or return a rejected promise, ignoring both. */
 const quietly = (call) => {
   try {
-    Promise.resolve(call()).catch(() => {})
+    Promise.resolve(call()).catch(() => {});
   } catch {
     /* a lost write or signal is never worth stopping the game for */
   }
-}
+};
 
 /**
  * localStorage-like backend over `bridge.storage` (for StorageService): every key
@@ -57,10 +57,10 @@ const quietly = (call) => {
 export class BridgeStorage {
   /** @param {object} bridge Playgama Bridge, initialized */
   constructor(bridge) {
-    this.bridge = bridge
-    this.cache = new Map()
+    this.bridge = bridge;
+    this.cache = new Map();
     /** Keys whose saved value could not be loaded. */
-    this.unreadable = new Set()
+    this.unreadable = new Set();
   }
 
   /**
@@ -69,38 +69,38 @@ export class BridgeStorage {
    */
   async load(keys) {
     try {
-      const values = await this.bridge.storage.get([...keys], false)
-      if (!Array.isArray(values)) throw new TypeError('Bridge storage gave no list')
+      const values = await this.bridge.storage.get([...keys], false);
+      if (!Array.isArray(values)) throw new TypeError('Bridge storage gave no list');
       keys.forEach((key, i) => {
-        const value = values[i]
-        if (typeof value === 'string') this.cache.set(key, value)
-        else if (value !== null && value !== undefined) this.unreadable.add(key)
-      })
+        const value = values[i];
+        if (typeof value === 'string') this.cache.set(key, value);
+        else if (value !== null && value !== undefined) this.unreadable.add(key);
+      });
     } catch {
       // No answer: what the portal holds is unknown, not empty.
-      for (const key of keys) this.unreadable.add(key)
+      for (const key of keys) this.unreadable.add(key);
     }
   }
 
   /** @returns {string | null} */
   getItem(key) {
-    if (this.unreadable.has(key)) throw new Error('This save could not be loaded from the portal')
-    return this.cache.has(key) ? this.cache.get(key) : null
+    if (this.unreadable.has(key)) throw new Error('This save could not be loaded from the portal');
+    return this.cache.has(key) ? this.cache.get(key) : null;
   }
 
   setItem(key, value) {
-    const text = String(value)
-    if (this.cache.get(key) === text && !this.unreadable.has(key)) return
-    this.unreadable.delete(key)
-    this.cache.set(key, text)
-    quietly(() => this.bridge.storage.set([key], [text]))
+    const text = String(value);
+    if (this.cache.get(key) === text && !this.unreadable.has(key)) return;
+    this.unreadable.delete(key);
+    this.cache.set(key, text);
+    quietly(() => this.bridge.storage.set([key], [text]));
   }
 
   removeItem(key) {
-    if (!this.cache.has(key) && !this.unreadable.has(key)) return
-    this.unreadable.delete(key)
-    this.cache.delete(key)
-    quietly(() => this.bridge.storage.delete([key]))
+    if (!this.cache.has(key) && !this.unreadable.has(key)) return;
+    this.unreadable.delete(key);
+    this.cache.delete(key);
+    quietly(() => this.bridge.storage.delete([key]));
   }
 }
 
@@ -116,121 +116,123 @@ export class BridgeStorage {
  * - Ads come from Bridge only, and are not offered when Bridge finds them blocked.
  */
 export class PlaygamaAdService extends AdService {
-  id = 'playgama'
-  #bridge = null
-  #events = null
-  #storage = null
-  #adsBlocked = false
-  #portalPaused = false
-  #adOpen = false
-  #paused = false
-  #inLevel = false
+  id = 'playgama';
+  #bridge = null;
+  #events = null;
+  #storage = null;
+  #adsBlocked = false;
+  #portalPaused = false;
+  #adOpen = false;
+  #paused = false;
+  #inLevel = false;
 
   /** @param {{ bridge?: object }} [host] where the Bridge script put `bridge` */
   constructor(host = globalThis) {
     // The game chooses where an ad fits (between two levels, never in the first two of the
     // session); Bridge alone decides how often, from the portal's rules: Playgama's required
     // steps forbid a cooldown of the game's own on top of it (a call that comes too early is skipped).
-    super(new AdPolicy({ minIntervalMs: 0, graceLevels: 2 }))
-    this.host = host
+    super(new AdPolicy({ minIntervalMs: 0, graceLevels: 2 }));
+    this.host = host;
   }
 
   /** Initializes Bridge, then loads the saves. Never fails: without Bridge the game runs as on our site. */
   async init() {
-    const bridge = this.host.bridge
-    if (!bridge) return
+    const bridge = this.host.bridge;
+    if (!bridge) return;
     try {
-      await bridge.initialize()
+      await bridge.initialize();
     } catch {
-      return
+      return;
     }
-    this.#bridge = bridge
-    this.#events = eventsOf(bridge)
-    this.#followPortal(bridge)
-    this.#checkAds()
-    this.#storage = new BridgeStorage(bridge)
-    await this.#storage.load(SAVE_KEYS)
+    this.#bridge = bridge;
+    this.#events = eventsOf(bridge);
+    this.#followPortal(bridge);
+    this.#checkAds();
+    this.#storage = new BridgeStorage(bridge);
+    await this.#storage.load(SAVE_KEYS);
   }
 
   /** Saves through `bridge.storage` (localStorage interface), or null without Bridge. */
   get cloudStorage() {
-    return this.#storage
+    return this.#storage;
   }
 
   /** Language given by the portal (ISO 639-1), read at the door as a language tag, or null. */
   get locale() {
     try {
-      return readLanguageTag(this.#bridge?.platform.language)
+      return readLanguageTag(this.#bridge?.platform.language);
     } catch {
-      return null
+      return null;
     }
   }
 
   /** Playgama rule: the interface follows `platform.language` at every launch. */
   get localeAuthoritative() {
-    return this.#bridge !== null
+    return this.#bridge !== null;
   }
 
   get portalMuted() {
     try {
-      return this.#bridge ? this.#bridge.platform.isAudioEnabled === false : false
+      return this.#bridge ? this.#bridge.platform.isAudioEnabled === false : false;
     } catch {
-      return false
+      return false;
     }
   }
 
   /** Paused by the portal (hidden tab, its own overlay) or by a full-screen ad. */
   get portalPaused() {
-    return this.#paused
+    return this.#paused;
   }
 
   get rewardedAvailable() {
-    return this.#canShow(this.#bridge?.advertisement?.isRewardedSupported === true)
+    return this.#canShow(this.#bridge?.advertisement?.isRewardedSupported === true);
   }
 
   /** Passes the loading progress to Bridge, which shows the portal's loading bar. */
   loadingProgress(percent) {
-    const bridge = this.#bridge
-    if (!bridge || typeof bridge.setGameLoadingProgress !== 'function') return
-    if (typeof percent !== 'number' || !Number.isFinite(percent)) return
-    const value = Math.max(0, Math.min(100, Math.round(percent)))
-    quietly(() => bridge.setGameLoadingProgress(value))
+    const bridge = this.#bridge;
+    if (!bridge || typeof bridge.setGameLoadingProgress !== 'function') return;
+    if (typeof percent !== 'number' || !Number.isFinite(percent)) return;
+    const value = Math.max(0, Math.min(100, Math.round(percent)));
+    quietly(() => bridge.setGameLoadingProgress(value));
   }
 
   loadingFinished() {
-    this.loadingProgress(100)
-    this.#send('game_ready')
+    this.loadingProgress(100);
+    this.#send('game_ready');
   }
 
   gameplayStart() {
-    this.#send(this.#inLevel ? 'level_resumed' : 'level_started')
-    this.#inLevel = true
+    this.#send(this.#inLevel ? 'level_resumed' : 'level_started');
+    this.#inLevel = true;
   }
 
   gameplayStop() {
-    if (this.#inLevel) this.#send('level_paused')
+    if (this.#inLevel) this.#send('level_paused');
   }
 
   /** The level is over: won or lost. */
   levelEnded(won) {
-    if (!this.#inLevel) return
-    this.#inLevel = false
-    this.#send(won ? 'level_completed' : 'level_failed')
+    if (!this.#inLevel) return;
+    this.#inLevel = false;
+    this.#send(won ? 'level_completed' : 'level_failed');
   }
 
   _showInterstitial(pause) {
-    const ads = this.#bridge?.advertisement
-    if (!ads || !this.#canShow(ads.isInterstitialSupported === true)) return Promise.resolve(false)
+    const ads = this.#bridge?.advertisement;
+    if (!ads || !this.#canShow(ads.isInterstitialSupported === true)) return Promise.resolve(false);
     return this.#watch(this.#events.interstitial, pause, () => ads.showInterstitial('between_levels')).then(
       (result) => result.opened,
-    )
+    );
   }
 
   _showRewarded(pause, purpose) {
-    const ads = this.#bridge?.advertisement
-    if (!ads || !this.rewardedAvailable) return Promise.resolve(false)
-    const placement = REWARDED_PLACEMENTS[purpose] ?? 'revive'
-    return this.#watch(this.#events.rewarded, pause, () => ads.showRewarded(placement)).then((result) => result.rewarded)
+    const ads = this.#bridge?.advertisement;
+    if (!ads || !this.rewardedAvailable) return Promise.resolve(false);
+    const placement = REWARDED_PLACEMENTS[purpose] ?? 'revive';
+    return this.#watch(this.#events.rewarded, pause, () => ads.showRewarded(placement)).then(
+      (result) => result.rewarded,
+    );
   }
 
   /**
@@ -238,30 +240,30 @@ export class PlaygamaAdService extends AdService {
    * (Playgama may launch some by itself), during which the game must be still and silent.
    */
   #followPortal(bridge) {
-    const ads = bridge.advertisement
-    this.#portalPaused = bridge.platform.isPaused === true
-    this.#adOpen = [ads?.interstitialState, ads?.rewardedState].includes('opened')
-    this.#tellPaused()
+    const ads = bridge.advertisement;
+    this.#portalPaused = bridge.platform.isPaused === true;
+    this.#adOpen = [ads?.interstitialState, ads?.rewardedState].includes('opened');
+    this.#tellPaused();
     bridge.platform.on(this.#events.pause, (paused) => {
-      this.#portalPaused = paused === true
-      this.#tellPaused()
-    })
-    bridge.platform.on(this.#events.audio, (enabled) => this.emit('mute', enabled === false))
+      this.#portalPaused = paused === true;
+      this.#tellPaused();
+    });
+    bridge.platform.on(this.#events.audio, (enabled) => this.emit('mute', enabled === false));
     const onAd = (state) => {
-      if (state === 'opened') this.#adOpen = true
-      else if (state === 'closed' || state === 'failed') this.#adOpen = false
-      else return
-      this.#tellPaused()
-    }
-    ads?.on(this.#events.interstitial, onAd)
-    ads?.on(this.#events.rewarded, onAd)
+      if (state === 'opened') this.#adOpen = true;
+      else if (state === 'closed' || state === 'failed') this.#adOpen = false;
+      else return;
+      this.#tellPaused();
+    };
+    ads?.on(this.#events.interstitial, onAd);
+    ads?.on(this.#events.rewarded, onAd);
   }
 
   #tellPaused() {
-    const paused = this.#portalPaused || this.#adOpen
-    if (paused === this.#paused) return
-    this.#paused = paused
-    this.emit('portalPause', paused)
+    const paused = this.#portalPaused || this.#adOpen;
+    if (paused === this.#paused) return;
+    this.#paused = paused;
+    this.emit('portalPause', paused);
   }
 
   /**
@@ -269,9 +271,9 @@ export class PlaygamaAdService extends AdService {
    * blocked, and no ad is under way (Bridge would ignore the request).
    */
   #canShow(supported) {
-    const ads = this.#bridge?.advertisement
-    if (!ads || !supported || this.#adsBlocked) return false
-    return !AD_BUSY.includes(ads.interstitialState ?? '') && !AD_BUSY.includes(ads.rewardedState ?? '')
+    const ads = this.#bridge?.advertisement;
+    if (!ads || !supported || this.#adsBlocked) return false;
+    return !AD_BUSY.includes(ads.interstitialState ?? '') && !AD_BUSY.includes(ads.rewardedState ?? '');
   }
 
   /** Asks Bridge once whether ads can run at all: if not, none is offered or requested. */
@@ -279,10 +281,10 @@ export class PlaygamaAdService extends AdService {
     try {
       Promise.resolve(this.#bridge.advertisement?.checkAdBlock?.()).then(
         (blocked) => {
-          this.#adsBlocked = blocked === true
+          this.#adsBlocked = blocked === true;
         },
         () => {},
-      )
+      );
     } catch {
       // No answer: ads stay offered, and a request that hangs is given up.
     }
@@ -294,41 +296,41 @@ export class PlaygamaAdService extends AdService {
    * @returns {Promise<{ opened: boolean, rewarded: boolean }>}
    */
   #watch(event, pause, show) {
-    const ads = this.#bridge.advertisement
+    const ads = this.#bridge.advertisement;
     return new Promise((resolve) => {
-      let opened = false
-      let rewarded = false
-      let timer = null
+      let opened = false;
+      let rewarded = false;
+      let timer = null;
       const finish = () => {
-        clearTimeout(timer)
-        ads.off?.(event, handler)
-        resolve({ opened, rewarded })
-      }
+        clearTimeout(timer);
+        ads.off?.(event, handler);
+        resolve({ opened, rewarded });
+      };
       /** Each state gives the ad a new deadline to reach the next one. */
       const wait = (delay) => {
-        clearTimeout(timer)
-        timer = setTimeout(finish, delay)
-      }
+        clearTimeout(timer);
+        timer = setTimeout(finish, delay);
+      };
       const handler = (state) => {
-        if (state === 'loading') wait(AD_OPEN_TIMEOUT)
+        if (state === 'loading') wait(AD_OPEN_TIMEOUT);
         else if (state === 'opened') {
-          wait(AD_TIMEOUT)
-          if (!opened) pause()
-          opened = true
-        } else if (state === 'rewarded') rewarded = true
-        else if (state === 'closed' || state === 'failed') finish()
-      }
-      wait(AD_START_TIMEOUT)
-      ads.on(event, handler)
+          wait(AD_TIMEOUT);
+          if (!opened) pause();
+          opened = true;
+        } else if (state === 'rewarded') rewarded = true;
+        else if (state === 'closed' || state === 'failed') finish();
+      };
+      wait(AD_START_TIMEOUT);
+      ads.on(event, handler);
       try {
-        show()
+        show();
       } catch {
-        finish()
+        finish();
       }
-    })
+    });
   }
 
   #send(message) {
-    quietly(() => this.#bridge?.platform.sendMessage(message))
+    quietly(() => this.#bridge?.platform.sendMessage(message));
   }
 }

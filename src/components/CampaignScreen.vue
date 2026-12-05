@@ -1,17 +1,26 @@
 <template>
   <section class="campaign" :class="'theme-' + chapter.theme" aria-labelledby="campaign-title">
     <header class="cmap-top">
-      <button type="button" class="icon-btn cmap-back" :aria-label="$t('app.back')" :title="$t('app.back')" @click="$actions.go('home')">
+      <button
+        type="button"
+        class="icon-btn cmap-back"
+        :aria-label="$t('app.back')"
+        :title="$t('app.back')"
+        @click="$actions.go('home')"
+      >
         <AppIcon name="back" />
       </button>
       <div :key="'banner-' + chapter.id" class="cmap-banner cloth">
         <span class="cmap-eyebrow">
-          <template v-if="track === 'coop'">{{ $t('campaign.coopTitle') }} · </template>{{ $t('campaign.chapter', { n: chapter.id }) }}
+          <template v-if="track === 'coop'">{{ $t('campaign.coopTitle') }} · </template
+          >{{ $t('campaign.chapter', { n: chapter.id }) }}
         </span>
         <h1 id="campaign-title" class="cmap-title">{{ $t('chapters.c' + chapter.id + '.name') }}</h1>
       </div>
       <span class="cmap-stars mat-iron" :title="$t('campaign.chapterStars', { stars: chapterStars, max: 30 })">
-        <AppIcon name="star" /><span class="sr-only">{{ $t('campaign.chapterStars', { stars: chapterStars, max: 30 }) }}</span>
+        <AppIcon name="star" /><span class="sr-only">{{
+          $t('campaign.chapterStars', { stars: chapterStars, max: 30 })
+        }}</span>
         <span aria-hidden="true">{{ chapterStars }}/30</span>
       </span>
     </header>
@@ -39,18 +48,32 @@
             <span v-else class="node-num">{{ n.number }}</span>
             <AppIcon v-if="n.boss" name="skull" class="node-skull" />
           </button>
-          <span v-if="n.done" class="node-stars" aria-hidden="true">{{ '★'.repeat(n.stars) + '☆'.repeat(3 - n.stars) }}</span>
+          <span v-if="n.done" class="node-stars" aria-hidden="true">{{
+            '★'.repeat(n.stars) + '☆'.repeat(3 - n.stars)
+          }}</span>
         </li>
       </ol>
       <!-- The kingdom's pennant over the level to play. -->
-      <span v-if="current" :key="'flag-' + chapter.id" class="cmap-pennant" :style="{ left: current.x + 'px', top: current.y + 'px' }" aria-hidden="true">
+      <span
+        v-if="current"
+        :key="'flag-' + chapter.id"
+        class="cmap-pennant"
+        :style="{ left: current.x + 'px', top: current.y + 'px' }"
+        aria-hidden="true"
+      >
         <span class="pennant-pole"></span>
         <span class="pennant-cloth cloth"></span>
       </span>
     </div>
 
     <nav class="cmap-bottom" :aria-label="$t('campaign.chapters')">
-      <button type="button" class="btn btn-secondary cmap-arrow" :disabled="!canGo(-1)" :aria-label="$t('campaign.prevChapter')" @click="go(-1)">
+      <button
+        type="button"
+        class="btn btn-secondary cmap-arrow"
+        :disabled="!canGo(-1)"
+        :aria-label="$t('campaign.prevChapter')"
+        @click="go(-1)"
+      >
         <AppIcon name="back" />
       </button>
       <span class="cmap-dots">
@@ -66,7 +89,13 @@
           @click="$store.chapter = c.id"
         ></button>
       </span>
-      <button type="button" class="btn btn-secondary cmap-arrow" :disabled="!canGo(1)" :aria-label="$t('campaign.nextChapter')" @click="go(1)">
+      <button
+        type="button"
+        class="btn btn-secondary cmap-arrow"
+        :disabled="!canGo(1)"
+        :aria-label="$t('campaign.nextChapter')"
+        @click="go(1)"
+      >
         <AppIcon name="back" class="flip" />
       </button>
     </nav>
@@ -99,7 +128,6 @@ export default {
   },
   computed: {
     saves() {
-       
       this.$store.progressTick;
       return services.saves;
     },
@@ -122,8 +150,22 @@ export default {
         const ach = countAchievements(this.saves.achievementsFor(level.number, this.track));
         const boss = Boolean(level.boss);
         const params = { n: level.number, stars, ach, boss: this.$t('chapters.c' + this.chapter.id + '.boss') };
-        const key = unlocked ? (boss ? 'campaign.levelBoss' : 'campaign.levelLabel') : boss ? 'campaign.levelBossLocked' : 'campaign.levelLocked';
-        return { number: level.number, unlocked, stars, done: stars > 0, boss, next: level.number === this.completed + 1, label: this.$t(key, params) };
+        const key = unlocked
+          ? boss
+            ? 'campaign.levelBoss'
+            : 'campaign.levelLabel'
+          : boss
+            ? 'campaign.levelBossLocked'
+            : 'campaign.levelLocked';
+        return {
+          number: level.number,
+          unlocked,
+          stars,
+          done: stars > 0,
+          boss,
+          next: level.number === this.completed + 1,
+          label: this.$t(key, params),
+        };
       });
     },
     chapterStars() {

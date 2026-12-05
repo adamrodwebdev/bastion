@@ -12,7 +12,8 @@
 
     <div class="header-actions">
       <span v-if="!inPlay" class="crowns-badge" :title="$t('workshop.crowns')">
-        <AppIcon name="crown" /><span class="sr-only">{{ $t('workshop.crowns') }}</span>{{ crowns }}
+        <AppIcon name="crown" /><span class="sr-only">{{ $t('workshop.crowns') }}</span
+        >{{ crowns }}
       </span>
       <label class="select-wrap">
         <span class="sr-only">{{ $t('app.language') }}</span>
@@ -40,7 +41,14 @@
       >
         <AppIcon :name="$store.theme === 'dark' ? 'sun' : 'moon'" />
       </button>
-      <button v-if="!inPlay" type="button" class="icon-btn" :aria-label="$t('settings.title')" :title="$t('settings.title')" @click="$actions.go('settings')">
+      <button
+        v-if="!inPlay"
+        type="button"
+        class="icon-btn"
+        :aria-label="$t('settings.title')"
+        :title="$t('settings.title')"
+        @click="$actions.go('settings')"
+      >
         <AppIcon name="gear" />
       </button>
     </div>
@@ -126,7 +134,6 @@ export default {
       return this.$store.view === 'game' || this.$store.view === 'duel';
     },
     crowns() {
-       
       this.$store.progressTick;
       return services.saves.progress.crowns;
     },

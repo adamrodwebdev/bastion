@@ -174,7 +174,13 @@ export const actions = {
     // The game in progress as the door read it: typed, frozen, its track checked against its players.
     const snap = services.saves.loadGame();
     if (!snap) return;
-    store.game = { levelNumber: snap.levelNumber, resume: true, key: store.game.key + 1, track: snap.track, loadout: [...snap.loadout] };
+    store.game = {
+      levelNumber: snap.levelNumber,
+      resume: true,
+      key: store.game.key + 1,
+      track: snap.track,
+      loadout: [...snap.loadout],
+    };
     actions.go('game');
   },
 
@@ -215,7 +221,6 @@ export function scrollToTop() {
 
 /** Translation helper; reading store.locale makes templates re-render on language change. */
 export function t(key, params) {
-   
   store.locale;
   return services.i18n.t(key, params);
 }

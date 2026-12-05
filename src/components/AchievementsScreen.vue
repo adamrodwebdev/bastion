@@ -7,7 +7,15 @@
     <p class="lead">{{ $t('achievements.intro') }}</p>
 
     <nav class="chapter-tabs chapter-tabs--small" :aria-label="$t('campaign.chapters')">
-      <button v-for="c in chapters" :key="c.id" type="button" class="chapter-tab" :class="['theme-' + c.theme, { 'is-active': chapter === c.id }]" :aria-current="chapter === c.id ? 'page' : undefined" @click="chapter = c.id">
+      <button
+        v-for="c in chapters"
+        :key="c.id"
+        type="button"
+        class="chapter-tab"
+        :class="['theme-' + c.theme, { 'is-active': chapter === c.id }]"
+        :aria-current="chapter === c.id ? 'page' : undefined"
+        @click="chapter = c.id"
+      >
         <span class="chapter-num">{{ c.id }}</span>
         <span class="chapter-stars">{{ c.done }}/30</span>
       </button>
@@ -38,7 +46,12 @@ import AppIcon from './AppIcon.vue';
 import ScreenHeader from './ScreenHeader.vue';
 import { services } from '../services/index.js';
 import { LevelCatalog, CHAPTERS } from '../core/index.js';
-import { achievementsFor, achievementParams, ACHIEVEMENTS, countAchievements } from '../core/progression/Achievements.js';
+import {
+  achievementsFor,
+  achievementParams,
+  ACHIEVEMENTS,
+  countAchievements,
+} from '../core/progression/Achievements.js';
 
 export default {
   name: 'AchievementsScreen',
@@ -48,7 +61,6 @@ export default {
   },
   computed: {
     saves() {
-       
       this.$store.progressTick;
       return services.saves;
     },
@@ -70,7 +82,8 @@ export default {
         const mask = this.maskOf(level.number);
         return {
           number: level.number,
-          unlocked: this.saves.isLevelUnlocked(level.number, 'solo') || this.saves.isLevelUnlocked(level.number, 'coop'),
+          unlocked:
+            this.saves.isLevelUnlocked(level.number, 'solo') || this.saves.isLevelUnlocked(level.number, 'coop'),
           challenges: achievementsFor(level).map((id, i) => ({
             id,
             icon: ACHIEVEMENTS[id].icon,

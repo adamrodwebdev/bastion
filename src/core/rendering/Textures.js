@@ -134,7 +134,9 @@ function* wood(ctx, w, h, rnd) {
       const k = ((2 + Math.floor(rnd() * 5)) * TAU) / w;
       const phase = rnd() * TAU;
       const dark = rnd() < 0.72;
-      ctx.strokeStyle = dark ? `rgba(40,20,8,${(0.14 + rnd() * 0.2).toFixed(3)})` : `rgba(255,200,140,${(0.08 + rnd() * 0.1).toFixed(3)})`;
+      ctx.strokeStyle = dark
+        ? `rgba(40,20,8,${(0.14 + rnd() * 0.2).toFixed(3)})`
+        : `rgba(255,200,140,${(0.08 + rnd() * 0.1).toFixed(3)})`;
       ctx.lineWidth = 0.8 + rnd() * 1.4;
       ctx.beginPath();
       for (let x = 0; x <= w; x += 8) ctx.lineTo(x, yy + Math.sin(x * k + phase) * amp);
@@ -143,19 +145,20 @@ function* wood(ctx, w, h, rnd) {
     // A knot, but not on the first plank: buttons show only that one, and under a label it reads as a smudge.
     const kx = rnd() * w;
     const ky = y0 + plank / 2 + (rnd() - 0.5) * plank * 0.3;
-    if (p > 0) wrappedX(kx, 30, w, (x) => {
-      ctx.strokeStyle = 'rgba(40,20,8,0.34)';
-      ctx.lineWidth = 1.4;
-      for (let r = 14; r > 2; r -= 3) {
+    if (p > 0)
+      wrappedX(kx, 30, w, (x) => {
+        ctx.strokeStyle = 'rgba(40,20,8,0.34)';
+        ctx.lineWidth = 1.4;
+        for (let r = 14; r > 2; r -= 3) {
+          ctx.beginPath();
+          ctx.ellipse(x, ky, r * 1.9, r * 0.7, 0, 0, TAU);
+          ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(30,14,6,0.55)';
         ctx.beginPath();
-        ctx.ellipse(x, ky, r * 1.9, r * 0.7, 0, 0, TAU);
-        ctx.stroke();
-      }
-      ctx.fillStyle = 'rgba(30,14,6,0.55)';
-      ctx.beginPath();
-      ctx.ellipse(x, ky, 4, 1.8, 0, 0, TAU);
-      ctx.fill();
-    });
+        ctx.ellipse(x, ky, 4, 1.8, 0, 0, TAU);
+        ctx.fill();
+      });
     ctx.fillStyle = 'rgba(20,10,4,0.85)';
     ctx.fillRect(0, y0 + plank - 3, w, 3);
     ctx.fillStyle = 'rgba(255,220,170,0.2)';
@@ -169,13 +172,24 @@ function* iron(ctx, w, h, rnd, makeCanvas) {
   softLayer(ctx, w, h, makeCanvas, (low, lw, lh) => {
     for (let i = 0; i < 12; i++) {
       const light = i % 3 === 0;
-      stain(low, rnd() * lw, rnd() * lh, (60 + rnd() * 90) / 4, light ? '255,255,255' : '0,0,0', light ? 0.035 : 0.1, lw, lh);
+      stain(
+        low,
+        rnd() * lw,
+        rnd() * lh,
+        (60 + rnd() * 90) / 4,
+        light ? '255,255,255' : '0,0,0',
+        light ? 0.035 : 0.1,
+        lw,
+        lh,
+      );
     }
   });
   yield;
   for (let b = 0; b < 8; b++) {
     const light = b % 2 === 0;
-    ctx.strokeStyle = light ? `rgba(255,255,255,${(0.03 + b * 0.006).toFixed(3)})` : `rgba(0,0,0,${(0.05 + b * 0.008).toFixed(3)})`;
+    ctx.strokeStyle = light
+      ? `rgba(255,255,255,${(0.03 + b * 0.006).toFixed(3)})`
+      : `rgba(0,0,0,${(0.05 + b * 0.008).toFixed(3)})`;
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let i = 0; i < 90; i++) {

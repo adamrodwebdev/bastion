@@ -2,7 +2,9 @@
   <section class="panel shop" :aria-label="$t('shop.title')">
     <div class="sheet-head">
       <h2 class="panel-title">{{ $t('shop.title') }}</h2>
-      <button type="button" class="btn-close btn-close--sm" :aria-label="$t('tower.deselect')" @click="$emit('close')"><AppIcon name="close" /></button>
+      <button type="button" class="btn-close btn-close--sm" :aria-label="$t('tower.deselect')" @click="$emit('close')">
+        <AppIcon name="close" />
+      </button>
     </div>
     <div class="shop-grid">
       <button
@@ -19,7 +21,10 @@
       >
         <SpriteIcon :type="item.type" :px="34" />
         <span class="shop-name">{{ $t('towers.' + item.type + '.name') }}</span>
-        <span class="shop-cost"><AppIcon name="coin" class="coin-icon" />{{ item.cost }}<span class="sr-only"> {{ $t('hud.gold') }}</span></span>
+        <span class="shop-cost"
+          ><AppIcon name="coin" class="coin-icon" />{{ item.cost
+          }}<span class="sr-only"> {{ $t('hud.gold') }}</span></span
+        >
         <span class="shop-tags" aria-hidden="true">
           <AppIcon v-if="item.targets === 'both'" name="wing" />
           <AppIcon v-if="item.dtype === 'magic'" name="bolt" />

@@ -13,7 +13,9 @@
           <li>{{ $t('multiplayer.coopP2') }}</li>
         </ul>
         <p class="mp-progress">{{ $t('multiplayer.coopProgress', { n: coopDone }) }}</p>
-        <button type="button" class="btn btn-primary btn-lg" @click="$actions.openCampaign('coop')"><AppIcon name="map" /> {{ $t('multiplayer.coopPlay') }}</button>
+        <button type="button" class="btn btn-primary btn-lg" @click="$actions.openCampaign('coop')">
+          <AppIcon name="map" /> {{ $t('multiplayer.coopPlay') }}
+        </button>
       </article>
 
       <article class="mp-card card">
@@ -24,7 +26,13 @@
           <legend>{{ $t('multiplayer.arena') }}</legend>
           <div class="arena-grid">
             <label v-for="a in arenas" :key="a.number" class="arena" :class="{ 'is-active': arena === a.number }">
-              <input type="radio" name="arena" :value="a.number" :checked="arena === a.number" @change="arena = a.number" />
+              <input
+                type="radio"
+                name="arena"
+                :value="a.number"
+                :checked="arena === a.number"
+                @change="arena = a.number"
+              />
               <svg viewBox="0 0 16 9" aria-hidden="true" :class="'theme-' + a.theme">
                 <rect width="16" height="9" class="lp-ground" />
                 <polyline v-for="(p, i) in a.paths" :key="i" :points="p" class="lp-road" />
@@ -33,12 +41,19 @@
             </label>
           </div>
         </fieldset>
-        <p class="mp-progress">{{ $t('multiplayer.duelRecord', { played: duel.played, a: duel.wins[0], b: duel.wins[1] }) }}</p>
-        <button type="button" class="btn btn-primary btn-lg" @click="$actions.startDuel(arena)"><AppIcon name="swords" /> {{ $t('multiplayer.duelPlay') }}</button>
+        <p class="mp-progress">
+          {{ $t('multiplayer.duelRecord', { played: duel.played, a: duel.wins[0], b: duel.wins[1] }) }}
+        </p>
+        <button type="button" class="btn btn-primary btn-lg" @click="$actions.startDuel(arena)">
+          <AppIcon name="swords" /> {{ $t('multiplayer.duelPlay') }}
+        </button>
       </article>
     </div>
 
-    <p class="notice">{{ $t('multiplayer.names') }} <button type="button" class="link-btn" @click="$actions.go('settings')">{{ $t('settings.title') }}</button></p>
+    <p class="notice">
+      {{ $t('multiplayer.names') }}
+      <button type="button" class="link-btn" @click="$actions.go('settings')">{{ $t('settings.title') }}</button>
+    </p>
   </section>
 </template>
 
@@ -60,7 +75,6 @@ export default {
   },
   computed: {
     saves() {
-       
       this.$store.progressTick;
       return services.saves;
     },
@@ -73,7 +87,12 @@ export default {
     arenas() {
       return ARENAS.map((n) => {
         const l = LevelCatalog.byNumber(n);
-        return { number: n, chapter: l.chapter, theme: l.theme, paths: l.paths.map((wp) => wp.map(([c, r]) => `${c + 0.5},${r + 0.5}`).join(' ')) };
+        return {
+          number: n,
+          chapter: l.chapter,
+          theme: l.theme,
+          paths: l.paths.map((wp) => wp.map(([c, r]) => `${c + 0.5},${r + 0.5}`).join(' ')),
+        };
       });
     },
   },

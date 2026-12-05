@@ -181,14 +181,56 @@ function goldRing(ctx, cx, y, w) {
 }
 
 function plinth(ctx, w = 0.8) {
-  cylinder(ctx, 0, BASE + 0.03, w, 0.09, { light: '#a59c88', mid: '#8a8170', dark: '#625a4c', line: 'rgba(40,30,20,0.35)', row: 0.2 });
+  cylinder(ctx, 0, BASE + 0.03, w, 0.09, {
+    light: '#a59c88',
+    mid: '#8a8170',
+    dark: '#625a4c',
+    line: 'rgba(40,30,20,0.35)',
+    row: 0.2,
+  });
 }
 
-const STONE = { light: M.stone, mid: M.stoneMid, dark: M.stoneDark, line: 'rgba(60,45,30,0.38)', top: '#e4dccb', floor: '#9c917b' };
-const WOOD = { light: M.woodLight, mid: M.wood, dark: M.woodDark, line: 'rgba(50,30,15,0.55)', top: '#c99a64', floor: '#8a6038', planks: true };
-const GRANITE = { light: '#bdb7ae', mid: '#958f86', dark: '#5f5a54', line: 'rgba(30,25,20,0.4)', top: '#cfc9c0', floor: '#7d776f' };
-const ICE = { light: '#f1f7fb', mid: '#c8d9e6', dark: '#8aa2b6', line: 'rgba(60,90,120,0.35)', top: '#ffffff', floor: '#a9c0d2' };
-const SLATE = { light: '#7d7f92', mid: '#5c5e70', dark: '#3a3b4a', line: 'rgba(15,15,25,0.45)', top: '#8a8ca0', floor: '#4a4b5c' };
+const STONE = {
+  light: M.stone,
+  mid: M.stoneMid,
+  dark: M.stoneDark,
+  line: 'rgba(60,45,30,0.38)',
+  top: '#e4dccb',
+  floor: '#9c917b',
+};
+const WOOD = {
+  light: M.woodLight,
+  mid: M.wood,
+  dark: M.woodDark,
+  line: 'rgba(50,30,15,0.55)',
+  top: '#c99a64',
+  floor: '#8a6038',
+  planks: true,
+};
+const GRANITE = {
+  light: '#bdb7ae',
+  mid: '#958f86',
+  dark: '#5f5a54',
+  line: 'rgba(30,25,20,0.4)',
+  top: '#cfc9c0',
+  floor: '#7d776f',
+};
+const ICE = {
+  light: '#f1f7fb',
+  mid: '#c8d9e6',
+  dark: '#8aa2b6',
+  line: 'rgba(60,90,120,0.35)',
+  top: '#ffffff',
+  floor: '#a9c0d2',
+};
+const SLATE = {
+  light: '#7d7f92',
+  mid: '#5c5e70',
+  dark: '#3a3b4a',
+  line: 'rgba(15,15,25,0.45)',
+  top: '#8a8ca0',
+  floor: '#4a4b5c',
+};
 
 // ---------------------------------------------------------------- static bodies
 
@@ -196,17 +238,28 @@ const SLATE = { light: '#7d7f92', mid: '#5c5e70', dark: '#3a3b4a', line: 'rgba(1
 export function topOf(type, level) {
   const L = Math.min(level, 3) - 1;
   switch (type) {
-    case 'archer': return BASE - [0.5, 0.62, 0.78][L];
-    case 'cannon': return BASE - [0.32, 0.42, 0.5][L];
-    case 'frost': return BASE - [0.6, 0.76, 0.9][L];
-    case 'ballista': return BASE - [0.24, 0.3, 0.38][L];
-    case 'catapult': return BASE - 0.14;
-    case 'fire': return BASE - [0.4, 0.5, 0.6][L];
-    case 'storm': return BASE - [0.7, 0.86, 1.0][L];
-    case 'watch': return BASE - [0.86, 1.0, 1.12][L];
-    case 'barracks': return BASE - [0.62, 0.68, 0.72][L];
-    case 'treasury': return BASE - 0.6;
-    default: return BASE - 0.5;
+    case 'archer':
+      return BASE - [0.5, 0.62, 0.78][L];
+    case 'cannon':
+      return BASE - [0.32, 0.42, 0.5][L];
+    case 'frost':
+      return BASE - [0.6, 0.76, 0.9][L];
+    case 'ballista':
+      return BASE - [0.24, 0.3, 0.38][L];
+    case 'catapult':
+      return BASE - 0.14;
+    case 'fire':
+      return BASE - [0.4, 0.5, 0.6][L];
+    case 'storm':
+      return BASE - [0.7, 0.86, 1.0][L];
+    case 'watch':
+      return BASE - [0.86, 1.0, 1.12][L];
+    case 'barracks':
+      return BASE - [0.62, 0.68, 0.72][L];
+    case 'treasury':
+      return BASE - 0.6;
+    default:
+      return BASE - 0.5;
   }
 }
 
@@ -614,7 +667,14 @@ function watch(ctx, L, elite) {
       ctx.stroke();
     }
   };
-  legs([[-0.16, -0.09], [0.16, 0.09]], M.woodDark, 0.035);
+  legs(
+    [
+      [-0.16, -0.09],
+      [0.16, 0.09],
+    ],
+    M.woodDark,
+    0.035,
+  );
   ctx.strokeStyle = M.wood;
   ctx.lineWidth = 0.018;
   const segs = 3;
@@ -630,7 +690,14 @@ function watch(ctx, L, elite) {
     ctx.lineTo(-x1, y1);
     ctx.stroke();
   }
-  legs([[-0.22, -0.12], [0.22, 0.12]], M.wood, 0.045);
+  legs(
+    [
+      [-0.22, -0.12],
+      [0.22, 0.12],
+    ],
+    M.wood,
+    0.045,
+  );
   // Cabin.
   ctx.fillStyle = M.wood;
   ctx.fillRect(-0.2, top - 0.02, 0.4, 0.16);
@@ -1032,7 +1099,11 @@ export function drawLive(ctx, t, time, aim, { reduced = false, banner: bannerCol
     }
     case 'barracks': {
       const ry = topOf('barracks', level);
-      banner(ctx, -0.2, ry + 0.02, 0.26, bannerColor || t.constructor.color, time + t.id, { width: 0.18, emblem: elite ? M.gold : null, still: reduced });
+      banner(ctx, -0.2, ry + 0.02, 0.26, bannerColor || t.constructor.color, time + t.id, {
+        width: 0.18,
+        emblem: elite ? M.gold : null,
+        still: reduced,
+      });
       break;
     }
     case 'watch': {
@@ -1178,13 +1249,23 @@ export function levelPips(ctx, level, elite) {
 export function lightsOf(t) {
   const top = topOf(t.type, t.level);
   switch (t.type) {
-    case 'fire': return [{ x: 0, y: top - 0.1, r: 1.3, color: '255,150,60' }];
-    case 'frost': return [{ x: 0, y: top - 0.35, r: 0.8, color: '120,210,255' }];
-    case 'storm': return [{ x: 0, y: top - 0.2, r: 0.9, color: '170,140,255' }];
-    case 'watch': return [{ x: 0, y: top + 0.04, r: 1.0, color: '255,210,120' }];
-    case 'barracks': return [{ x: -0.25, y: BASE - 0.2, r: 0.45, color: '255,190,100' }, { x: 0.25, y: BASE - 0.2, r: 0.45, color: '255,190,100' }];
-    case 'treasury': return [{ x: 0, y: BASE - 0.2, r: 0.6, color: '255,210,110' }];
-    default: return t.level >= 2 ? [{ x: -0.1, y: top + 0.25, r: 0.4, color: '255,190,100' }] : [];
+    case 'fire':
+      return [{ x: 0, y: top - 0.1, r: 1.3, color: '255,150,60' }];
+    case 'frost':
+      return [{ x: 0, y: top - 0.35, r: 0.8, color: '120,210,255' }];
+    case 'storm':
+      return [{ x: 0, y: top - 0.2, r: 0.9, color: '170,140,255' }];
+    case 'watch':
+      return [{ x: 0, y: top + 0.04, r: 1.0, color: '255,210,120' }];
+    case 'barracks':
+      return [
+        { x: -0.25, y: BASE - 0.2, r: 0.45, color: '255,190,100' },
+        { x: 0.25, y: BASE - 0.2, r: 0.45, color: '255,190,100' },
+      ];
+    case 'treasury':
+      return [{ x: 0, y: BASE - 0.2, r: 0.6, color: '255,210,110' }];
+    default:
+      return t.level >= 2 ? [{ x: -0.1, y: top + 0.25, r: 0.4, color: '255,190,100' }] : [];
   }
 }
 

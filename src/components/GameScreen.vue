@@ -1,13 +1,31 @@
 <template>
   <section
     class="game"
-    :class="['layout-' + layout, { 'is-paused': paused, 'is-coop': coop, 'is-touch': touchLayout, 'overlay-top': overlaySide === 'top', 'overlay-bottom': overlaySide === 'bottom' }]"
+    :class="[
+      'layout-' + layout,
+      {
+        'is-paused': paused,
+        'is-coop': coop,
+        'is-touch': touchLayout,
+        'overlay-top': overlaySide === 'top',
+        'overlay-bottom': overlaySide === 'bottom',
+      },
+    ]"
     :style="stageStyle"
     aria-labelledby="game-title"
   >
-    <h1 id="game-title" class="sr-only">Bastion — {{ training ? $t('training.lessons.' + training + '.title') : $t('briefing.level', { n: levelNumber }) }}</h1>
+    <h1 id="game-title" class="sr-only">
+      Bastion —
+      {{ training ? $t('training.lessons.' + training + '.title') : $t('briefing.level', { n: levelNumber }) }}
+    </h1>
 
-    <CoachBubble v-if="coachText && !end && touchLayout" :text="coachText" :next="coachNext" @dismiss="dismissCoach" @next="ackCoach" />
+    <CoachBubble
+      v-if="coachText && !end && touchLayout"
+      :text="coachText"
+      :next="coachNext"
+      @dismiss="dismissCoach"
+      @next="ackCoach"
+    />
     <div v-if="spot && coachText && !end" class="spotlight" :style="spot" aria-hidden="true"></div>
 
     <div class="game-layout">
@@ -34,10 +52,28 @@
               </div>
             </div>
             <div class="hud-controls">
-              <button type="button" class="icon-btn" data-tutorial="pause" :aria-label="paused ? $t('hud.resume') : $t('hud.pause')" :title="paused ? $t('hud.resume') : $t('hud.pause')" :disabled="!!end" @click="togglePause">
+              <button
+                type="button"
+                class="icon-btn"
+                data-tutorial="pause"
+                :aria-label="paused ? $t('hud.resume') : $t('hud.pause')"
+                :title="paused ? $t('hud.resume') : $t('hud.pause')"
+                :disabled="!!end"
+                @click="togglePause"
+              >
                 <AppIcon :name="paused ? 'play' : 'pause'" />
               </button>
-              <button type="button" class="icon-btn icon-btn--text" data-tutorial="speed" :aria-label="$t('hud.speed', { n: speed })" :title="$t('hud.speed', { n: speed })" :disabled="!!end" @click="cycleSpeed">×{{ speed }}</button>
+              <button
+                type="button"
+                class="icon-btn icon-btn--text"
+                data-tutorial="speed"
+                :aria-label="$t('hud.speed', { n: speed })"
+                :title="$t('hud.speed', { n: speed })"
+                :disabled="!!end"
+                @click="cycleSpeed"
+              >
+                ×{{ speed }}
+              </button>
               <button
                 type="button"
                 class="icon-btn hud-sound"
@@ -48,7 +84,15 @@
               >
                 <AppIcon :name="$store.muted ? 'mute' : 'sound'" />
               </button>
-              <button v-if="!training" type="button" class="icon-btn hud-save" :aria-label="$t('hud.save')" :title="$t('hud.save')" :disabled="!!end" @click="saveAndQuit">
+              <button
+                v-if="!training"
+                type="button"
+                class="icon-btn hud-save"
+                :aria-label="$t('hud.save')"
+                :title="$t('hud.save')"
+                :disabled="!!end"
+                @click="saveAndQuit"
+              >
                 <AppIcon name="save" />
               </button>
             </div>
@@ -77,7 +121,9 @@
             <div class="board-ui">
               <div v-if="boss" class="boss-bar" role="status">
                 <span class="boss-name"><AppIcon name="skull" /> {{ $t('chapters.c' + level.chapter + '.boss') }}</span>
-                <span class="boss-track"><span class="boss-fill" :style="{ width: boss.ratio * 100 + '%' }"></span></span>
+                <span class="boss-track"
+                  ><span class="boss-fill" :style="{ width: boss.ratio * 100 + '%' }"></span
+                ></span>
               </div>
 
               <button
@@ -111,26 +157,55 @@
                 :aria-expanded="waveCard ? 'true' : 'false'"
                 @click="waveCard = !waveCard"
               >
-                <span v-for="g in nextWave.slice(0, 2)" :key="g.type" class="wave-chip-group"><SpriteIcon kind="enemy" :type="g.type" :px="22" />×{{ g.count }}</span>
+                <span v-for="g in nextWave.slice(0, 2)" :key="g.type" class="wave-chip-group"
+                  ><SpriteIcon kind="enemy" :type="g.type" :px="22" />×{{ g.count }}</span
+                >
                 <span v-if="nextWave.length > 2" class="wave-chip-more">+{{ nextWave.length - 2 }}</span>
               </button>
-              <div v-if="waveCard && waveChip" class="wave-card" :style="waveChip.cardStyle" role="dialog" :aria-label="$t('hud.nextWave')">
+              <div
+                v-if="waveCard && waveChip"
+                class="wave-card"
+                :style="waveChip.cardStyle"
+                role="dialog"
+                :aria-label="$t('hud.nextWave')"
+              >
                 <div class="wave-card-head">
                   <strong>{{ $t('hud.waveOf', { n: hud.wave + 1, total: hud.total }) }}</strong>
-                  <button type="button" class="btn-close btn-close--sm" :aria-label="$t('tower.deselect')" @click="waveCard = false"><AppIcon name="close" /></button>
+                  <button
+                    type="button"
+                    class="btn-close btn-close--sm"
+                    :aria-label="$t('tower.deselect')"
+                    @click="waveCard = false"
+                  >
+                    <AppIcon name="close" />
+                  </button>
                 </div>
                 <ul class="wave-card-list" role="list">
-                  <li v-for="g in nextWave" :key="g.type"><SpriteIcon kind="enemy" :type="g.type" :px="30" />{{ g.count }} × {{ $t('enemies.' + g.type + '.name') }}</li>
+                  <li v-for="g in nextWave" :key="g.type">
+                    <SpriteIcon kind="enemy" :type="g.type" :px="30" />{{ g.count }} ×
+                    {{ $t('enemies.' + g.type + '.name') }}
+                  </li>
                 </ul>
                 <p class="wave-card-hint">{{ $t('hud.flagHint') }}</p>
               </div>
 
               <!-- Touch build: the tower previewed on its tile -->
-              <span v-if="trayGhost" class="tray-ghost" :style="trayGhost" aria-hidden="true"><SpriteIcon :type="trayPick" :px="Math.round(board.tile * 1.25)" /></span>
+              <span v-if="trayGhost" class="tray-ghost" :style="trayGhost" aria-hidden="true"
+                ><SpriteIcon :type="trayPick" :px="Math.round(board.tile * 1.25)"
+              /></span>
 
               <div v-if="touchLayout && aiming" class="aim-chip" role="status">
-                <span class="aim-chip-text"><strong>{{ $t('powers.' + aiming + '.name') }}</strong> · {{ $t('powers.aimTouch') }}</span>
-                <button type="button" class="btn-close btn-close--sm" :aria-label="$t('powers.cancelAim')" @click="aiming = null"><AppIcon name="close" /></button>
+                <span class="aim-chip-text"
+                  ><strong>{{ $t('powers.' + aiming + '.name') }}</strong> · {{ $t('powers.aimTouch') }}</span
+                >
+                <button
+                  type="button"
+                  class="btn-close btn-close--sm"
+                  :aria-label="$t('powers.cancelAim')"
+                  @click="aiming = null"
+                >
+                  <AppIcon name="close" />
+                </button>
               </div>
 
               <div
@@ -167,7 +242,14 @@
 
           <!-- Larger screens: Gontran floats on the map too, on the half away from the tile in play,
                so a bubble that comes or goes never moves the board -->
-          <CoachBubble v-if="coachText && !end && !touchLayout" :class="'coach--' + coachSide" :text="coachText" :next="coachNext" @dismiss="dismissCoach" @next="ackCoach" />
+          <CoachBubble
+            v-if="coachText && !end && !touchLayout"
+            :class="'coach--' + coachSide"
+            :text="coachText"
+            :next="coachNext"
+            @dismiss="dismissCoach"
+            @next="ackCoach"
+          />
 
           <!-- Phones held upright: the build tray and the tower panel lie on the map, on the side away from the tile -->
           <div v-if="layout === 'phone' && !end" class="stage-overlays">
@@ -203,17 +285,34 @@
               <h2 class="pause-title">{{ $t('hud.paused') }}</h2>
               <button type="button" class="btn btn-primary btn-lg" @click="togglePause">{{ $t('hud.resume') }}</button>
               <button type="button" class="btn btn-secondary" @click="restart">{{ $t('end.retry') }}</button>
-              <button v-if="training" type="button" class="btn btn-ghost" @click="quit">{{ $t('training.quit') }}</button>
+              <button v-if="training" type="button" class="btn btn-ghost" @click="quit">
+                {{ $t('training.quit') }}
+              </button>
               <button v-else type="button" class="btn btn-ghost" @click="saveAndQuit">{{ $t('hud.save') }}</button>
             </div>
           </div>
 
-          <EndPanel v-if="end" :result="end" @next="nextLevel" @retry="restart" @levels="toLevels" @revive="revive" @double="doubleCrowns" />
+          <EndPanel
+            v-if="end"
+            :result="end"
+            @next="nextLevel"
+            @retry="restart"
+            @levels="toLevels"
+            @revive="revive"
+            @double="doubleCrowns"
+          />
         </div>
 
         <!-- One size in every state: the button centred under the map, what comes next beside it -->
         <div v-if="!touchLayout" class="wave-bar">
-          <button type="button" class="btn btn-primary btn-wave" :class="{ 'is-pulsing': hud.canStart && hud.state === 'prepare' }" :disabled="!hud.canStart" data-tutorial="wave" @click="startWave">
+          <button
+            type="button"
+            class="btn btn-primary btn-wave"
+            :class="{ 'is-pulsing': hud.canStart && hud.state === 'prepare' }"
+            :disabled="!hud.canStart"
+            data-tutorial="wave"
+            @click="startWave"
+          >
             <!-- All the labels share one cell: the button keeps the width of the longest one -->
             <span class="btn-wave-labels">
               <span :class="{ 'is-on': waveLabel === 'first' }">{{ $t('hud.startFirst') }}</span>
@@ -250,14 +349,36 @@
       <!-- Sidebar ------------------------------------------------------ -->
       <aside class="sidebar">
         <div v-if="coop" class="player-switch segmented-track" role="group" :aria-label="$t('coop.whoPlays')">
-          <button v-for="p in [1, 2]" :key="p" type="button" class="segmented-option" :class="['player-tab--' + p, { 'is-active': activePlayer === p }]" :aria-pressed="activePlayer === p ? 'true' : 'false'" @click="setActivePlayer(p)">
+          <button
+            v-for="p in [1, 2]"
+            :key="p"
+            type="button"
+            class="segmented-option"
+            :class="['player-tab--' + p, { 'is-active': activePlayer === p }]"
+            :aria-pressed="activePlayer === p ? 'true' : 'false'"
+            @click="setActivePlayer(p)"
+          >
             <span class="player-dot" :class="'player-dot--' + p" aria-hidden="true"></span>{{ playerName(p) }}
           </button>
         </div>
-        <PowerBar :powers="powerList" :enabled="hud.state === 'running' && !paused" :aiming="aiming" @activate="onPower" />
+        <PowerBar
+          :powers="powerList"
+          :enabled="hud.state === 'running' && !paused"
+          :aiming="aiming"
+          @activate="onPower"
+        />
         <!-- Phones on their side: the same touch tray and compact panel, in the side column -->
         <Transition v-if="layout === 'landscape'" name="swap" mode="out-in">
-          <TowerPanel v-if="towerInfo" key="panel" compact :info="towerInfo" @upgrade="upgrade" @sell="sell" @targeting="setTargeting" @close="clearSelection" />
+          <TowerPanel
+            v-if="towerInfo"
+            key="panel"
+            compact
+            :info="towerInfo"
+            @upgrade="upgrade"
+            @sell="sell"
+            @targeting="setTargeting"
+            @close="clearSelection"
+          />
           <BuildTray
             v-else-if="tray"
             key="tray"
@@ -281,11 +402,21 @@
             @close="clearSelection"
             @preview="upgradePreview = $event"
           />
-          <TowerShop v-else :items="shopItems" :armed-type="armedType" :cell-state="cellState" :disabled="!!end" @pick="pickTower" @close="clearSelection" />
+          <TowerShop
+            v-else
+            :items="shopItems"
+            :armed-type="armedType"
+            :cell-state="cellState"
+            :disabled="!!end"
+            @pick="pickTower"
+            @close="clearSelection"
+          />
         </Transition>
         <!-- Larger screens: the level's challenges stay in view (optional goals) -->
         <LevelGoals v-if="!touchLayout && !training" :level="level" :track="coop ? 'coop' : 'solo'" />
-        <button v-if="!touchLayout" type="button" class="btn btn-ghost btn-menu" @click="quit"><AppIcon name="back" /> {{ $t('hud.menu') }}</button>
+        <button v-if="!touchLayout" type="button" class="btn btn-ghost btn-menu" @click="quit">
+          <AppIcon name="back" /> {{ $t('hud.menu') }}
+        </button>
       </aside>
     </div>
   </section>
@@ -303,7 +434,16 @@
  */
 import SpriteIcon from './SpriteIcon.vue';
 import { markRaw } from 'vue';
-import { Game, GameLoop, Renderer, LevelCatalog, Difficulty, TowerFactory, EnemyFactory, COOP_HP } from '../core/index.js';
+import {
+  Game,
+  GameLoop,
+  Renderer,
+  LevelCatalog,
+  Difficulty,
+  TowerFactory,
+  EnemyFactory,
+  COOP_HP,
+} from '../core/index.js';
 import { achievementsFor, evaluateAchievements, runOf } from '../core/progression/Achievements.js';
 import { Tutorial } from '../core/tutorial/Tutorial.js';
 import { LESSONS, lessonById, trainingLevel, TrainingScript, TRAINING_REWARD } from '../core/tutorial/Training.js';
@@ -340,7 +480,18 @@ export default {
   data() {
     return {
       tick: 0,
-      hud: { lives: 0, players: [], wave: 0, total: 0, state: 'prepare', canStart: true, countdown: 0, bonus: 0, ratio: 1, done: false },
+      hud: {
+        lives: 0,
+        players: [],
+        wave: 0,
+        total: 0,
+        state: 'prepare',
+        canStart: true,
+        countdown: 0,
+        bonus: 0,
+        ratio: 1,
+        done: false,
+      },
       // Size of the board in CSS pixels, for the interface laid on the map.
       board: { w: 0, h: 0, tile: 1, rotated: false, cols: 16, rows: 9 },
       radialHover: null,
@@ -388,7 +539,6 @@ export default {
      * a free tile), the arrow elsewhere; while aiming, the crosshair of the stylesheet.
      */
     boardCursor() {
-       
       this.tick;
       const game = this.engine.game;
       const cell = this.hover;
@@ -396,7 +546,6 @@ export default {
       return game.map.actsAt(cell.col, cell.row) ? 'pointer' : null;
     },
     selectedTower() {
-       
       this.tick;
       if (!this.selectedTowerId || !this.engine.game) return null;
       return this.engine.game.towers.find((t) => t.id === this.selectedTowerId) || null;
@@ -405,16 +554,31 @@ export default {
       // Read the refresh counter here too: `selectedTower` keeps returning the
       // same (non-reactive) tower object, so on its own it would never tell
       // this panel that the gold, the level or the price have changed.
-       
+
       this.tick;
       const t = this.selectedTower;
       if (!t) return null;
       const s = t.stats;
       const stats = [];
-      if (t.type === 'barracks') stats.push({ key: 'soldiers', value: s.soldiers }, { key: 'hp', value: Math.round(s.hp * this.engine.game.modifier('soldierHp')) }, { key: 'dps', value: t.dps });
-      else if (t.type === 'watch') stats.push({ key: 'range', value: t.range.toFixed(1) }, { key: 'buff', value: `+${Math.round(s.rangeBuff * 100)}%` });
-      else if (t.type === 'treasury') stats.push({ key: 'income', value: Math.round(s.income * this.engine.game.modifier('income')) });
-      else stats.push({ key: 'damage', value: Math.round(s.damage) }, { key: 'range', value: t.range.toFixed(1) }, { key: 'dps', value: t.dps });
+      if (t.type === 'barracks')
+        stats.push(
+          { key: 'soldiers', value: s.soldiers },
+          { key: 'hp', value: Math.round(s.hp * this.engine.game.modifier('soldierHp')) },
+          { key: 'dps', value: t.dps },
+        );
+      else if (t.type === 'watch')
+        stats.push(
+          { key: 'range', value: t.range.toFixed(1) },
+          { key: 'buff', value: `+${Math.round(s.rangeBuff * 100)}%` },
+        );
+      else if (t.type === 'treasury')
+        stats.push({ key: 'income', value: Math.round(s.income * this.engine.game.modifier('income')) });
+      else
+        stats.push(
+          { key: 'damage', value: Math.round(s.damage) },
+          { key: 'range', value: t.range.toFixed(1) },
+          { key: 'dps', value: t.dps },
+        );
       stats.push({ key: 'kills', value: t.kills });
       const owner = this.coop ? this.activePlayer : 1;
       return {
@@ -446,7 +610,6 @@ export default {
     },
     /** The touch build tray, open on the free tile the player tapped. */
     tray() {
-       
       this.tick;
       const g = this.engine.game;
       const c = this.selectedCell;
@@ -485,24 +648,26 @@ export default {
       };
     },
     shopItems() {
-       
       this.tick;
       const g = this.engine.game;
       if (!g) return [];
       const gold = g.player(this.coop ? this.activePlayer : 1).gold;
       return TowerFactory.catalogue()
         .filter((c) => g.isTowerAllowed(c.type))
-        .map((c, i) => ({ ...c, cost: g.priceOf(c.type), affordable: gold >= g.priceOf(c.type), key: this.coop ? null : TOWER_KEYS[i] }));
+        .map((c, i) => ({
+          ...c,
+          cost: g.priceOf(c.type),
+          affordable: gold >= g.priceOf(c.type),
+          key: this.coop ? null : TOWER_KEYS[i],
+        }));
     },
     cellState() {
-       
       this.tick;
       const c = this.selectedCell;
       if (!c || !this.engine.game) return 'none';
       return this.engine.game.map.isBuildable(c.col, c.row) ? 'buildable' : 'blocked';
     },
     powerList() {
-       
       this.tick;
       if (!this.engine.game) return [];
       return this.engine.game.powers.powers.map((p) => ({
@@ -515,7 +680,6 @@ export default {
       }));
     },
     nextWave() {
-       
       this.tick;
       if (!this.engine.game) return [];
       return this.engine.game.waves.preview().map((g) => ({ ...g, color: EnemyFactory.get(g.type).stats.color }));
@@ -525,7 +689,11 @@ export default {
       const all = this.nextWave;
       const shown = all.length > 4 ? all.slice(0, 3) : all;
       const more = all.slice(shown.length);
-      return { shown, more, moreText: more.map((g) => `${g.count} × ${this.$t('enemies.' + g.type + '.name')}`).join(', ') };
+      return {
+        shown,
+        more,
+        moreText: more.map((g) => `${g.count} × ${this.$t('enemies.' + g.type + '.name')}`).join(', '),
+      };
     },
     /** What the wave button says. */
     waveLabel() {
@@ -556,7 +724,6 @@ export default {
      * @returns {{mode:'ring'|'tray', style:object, icon:number, items:Array<object>}|null}
      */
     radial() {
-       
       this.tick;
       const { w, h, tile } = this.board;
       const g = this.engine.game;
@@ -599,7 +766,6 @@ export default {
      * during the countdown, when calling it early pays a bonus).
      */
     flags() {
-       
       this.tick;
       const { w, h, cols, rows } = this.board;
       const g = this.engine.game;
@@ -629,14 +795,12 @@ export default {
       return flags;
     },
     boss() {
-       
       this.tick;
       const g = this.engine.game;
       const b = g && g.enemies.find((e) => e.boss && e.alive);
       return b ? { ratio: b.hpRatio } : null;
     },
     p2Card() {
-       
       this.tick;
       const g = this.engine.game;
       if (!g || !this.coop) return '';
@@ -664,7 +828,15 @@ export default {
   },
   created() {
     // Non-reactive holder for engine objects (kept out of Vue for speed).
-    this.engine = markRaw({ game: null, renderer: null, loop: null, observer: null, lastSync: 0, size: '', tutorial: null });
+    this.engine = markRaw({
+      game: null,
+      renderer: null,
+      loop: null,
+      observer: null,
+      lastSync: 0,
+      size: '',
+      tutorial: null,
+    });
     this.levelNumber = this.$store.game.levelNumber;
     this.coop = this.$store.game.track === 'coop';
     this.rewards = { revive: false, double: false };
@@ -709,7 +881,13 @@ export default {
       if (lesson) {
         // Training: its own small map, gentle difficulty, no workshop bonus.
         this.training = lesson.id;
-        game = new Game({ level: trainingLevel(lesson), difficulty: Difficulty.get('easy'), loadout: lesson.loadout, mods: {}, players: 1 });
+        game = new Game({
+          level: trainingLevel(lesson),
+          difficulty: Difficulty.get('easy'),
+          loadout: lesson.loadout,
+          mods: {},
+          players: 1,
+        });
       }
       if (!game && resume) game = Game.restore(services.saves.loadGame());
       if (!game) {
@@ -826,14 +1004,26 @@ export default {
       services.ads?.gameplayStop();
       const mask = won ? evaluateAchievements(level, runOf(game)) : 0;
       const before = services.saves.achievementsFor(level.number, track);
-      const res = services.saves.completeLevel({ level, difficulty: game.difficulty.id, won, stars, score, mask, track });
+      const res = services.saves.completeLevel({
+        level,
+        difficulty: game.difficulty.id,
+        won,
+        stars,
+        score,
+        mask,
+        track,
+      });
       const ids = achievementsFor(level);
       this.end = {
         won,
         stars,
         score,
         crowns: res.crowns,
-        challenges: ids.map((id, i) => ({ id, passed: Boolean(mask & (1 << i)), newly: Boolean(mask & (1 << i)) && !(before & (1 << i)) })),
+        challenges: ids.map((id, i) => ({
+          id,
+          passed: Boolean(mask & (1 << i)),
+          newly: Boolean(mask & (1 << i)) && !(before & (1 << i)),
+        })),
         newPowers: res.newPowers,
         last: won && level.number === LevelCatalog.count,
         canRevive: !won && !game.revived && services.ads?.rewardedAvailable,
@@ -939,7 +1129,9 @@ export default {
         this.sideH = portrait ? 0 : Math.floor(this.battleRoom(vp));
         maxWidth = wrap.clientWidth;
         // The map gets what its frame and the wave bar under it leave.
-        maxHeight = portrait ? vp.h * 0.52 : Math.max(200, this.sideH - (wrap.offsetHeight - this.$refs.canvas.offsetHeight));
+        maxHeight = portrait
+          ? vp.h * 0.52
+          : Math.max(200, this.sideH - (wrap.offsetHeight - this.$refs.canvas.offsetHeight));
       }
       const key = `${layout}:${Math.round(maxWidth)}x${Math.round(maxHeight)}`;
       if (key === this.engine.size) return;
@@ -1026,7 +1218,10 @@ export default {
         selectedCell: this.selectedCell,
         selectedTower: this.selectedTower,
         hoverCell: this.hover,
-        previewType: this.armedType || this.radialHover || this.trayPick ? TowerFactory.get(this.armedType || this.radialHover || this.trayPick) : null,
+        previewType:
+          this.armedType || this.radialHover || this.trayPick
+            ? TowerFactory.get(this.armedType || this.radialHover || this.trayPick)
+            : null,
         telegraph: game.canStartWave && !this.end ? this.nextRoutes() : null,
         upgradePreview: this.upgradePreview,
         aim: power && this.aimPoint ? { ...this.aimPoint, radius: power.constructor.radius } : null,
@@ -1117,10 +1312,16 @@ export default {
       if (target !== this.spotTarget) {
         this.spotTarget = target;
         const view = el.closest('.sidebar')?.getBoundingClientRect() ?? { top: 0, bottom: window.innerHeight };
-        if (!this.touchLayout && (r.top < view.top || r.bottom > view.bottom)) el.scrollIntoView({ block: 'center', behavior: services.motion.reduced ? 'auto' : 'smooth' });
+        if (!this.touchLayout && (r.top < view.top || r.bottom > view.bottom))
+          el.scrollIntoView({ block: 'center', behavior: services.motion.reduced ? 'auto' : 'smooth' });
       }
       const pad = 6;
-      this.spot = { left: `${r.left - pad}px`, top: `${r.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px` };
+      this.spot = {
+        left: `${r.left - pad}px`,
+        top: `${r.top - pad}px`,
+        width: `${r.width + pad * 2}px`,
+        height: `${r.height + pad * 2}px`,
+      };
     },
 
     autosave() {
@@ -1241,7 +1442,10 @@ export default {
         this.togglePause();
         return;
       }
-      if (name === ' ' && (document.activeElement === this.$refs.canvas || document.activeElement === document.body || this.coop)) {
+      if (
+        name === ' ' &&
+        (document.activeElement === this.$refs.canvas || document.activeElement === document.body || this.coop)
+      ) {
         evt.preventDefault();
         this.startWave();
         return;
@@ -1251,7 +1455,8 @@ export default {
         evt.preventDefault();
         const owner = this.coop ? 2 : 1;
         const id = game.powers.powers[pi].id;
-        if (this.coop && game.powers.powers[pi].targeted) this.castAt(id, { x: this.p2.col + 0.5, y: this.p2.row + 0.5 }, 2);
+        if (this.coop && game.powers.powers[pi].targeted)
+          this.castAt(id, { x: this.p2.col + 0.5, y: this.p2.row + 0.5 }, 2);
         else this.onPower(id, owner);
         return;
       }
@@ -1272,7 +1477,8 @@ export default {
       if (ti >= 0 && allowed[ti]) {
         evt.preventDefault();
         const type = allowed[ti].type;
-        if (!game.canAfford(type, 2)) this.$actions.toast(this.$t('toast.noGoldP', { name: this.playerName(2) }), 'warn');
+        if (!game.canAfford(type, 2))
+          this.$actions.toast(this.$t('toast.noGoldP', { name: this.playerName(2) }), 'warn');
         else game.buildTower(type, this.p2.col, this.p2.row, 2);
         this.sync();
         return;

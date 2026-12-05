@@ -41,7 +41,17 @@ function trimmed(src, size) {
   const k = size / box;
   const cx = (x0 + x1) / 2;
   const cy = (y0 + y1) / 2;
-  o.drawImage(src, x0, y0, x1 - x0 + 1, y1 - y0 + 1, size / 2 - (cx - x0) * k, size / 2 - (cy - y0) * k, (x1 - x0 + 1) * k, (y1 - y0 + 1) * k);
+  o.drawImage(
+    src,
+    x0,
+    y0,
+    x1 - x0 + 1,
+    y1 - y0 + 1,
+    size / 2 - (cx - x0) * k,
+    size / 2 - (cy - y0) * k,
+    (x1 - x0 + 1) * k,
+    (y1 - y0 + 1) * k,
+  );
   return out.toDataURL('image/png');
 }
 
@@ -63,7 +73,15 @@ export function towerIcon(type, { level = 1, elite = false, color = '#888', size
   ctx.setTransform(s, 0, 0, s, big / 2, top * s);
   ctx.lineJoin = 'round';
   drawBody(ctx, type, level, elite, color);
-  const fake = { type, level: elite ? 4 : level, isElite: elite, id: 3, recoil: 0, constructor: { color }, baseLevels: 3 };
+  const fake = {
+    type,
+    level: elite ? 4 : level,
+    isElite: elite,
+    id: 3,
+    recoil: 0,
+    constructor: { color },
+    baseLevels: 3,
+  };
   drawLive(ctx, fake, 0.8, -0.5, { reduced: true });
   drawFront(ctx, type, level, elite);
   url = trimmed(c, size);

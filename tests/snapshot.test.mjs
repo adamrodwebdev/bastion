@@ -114,7 +114,12 @@ describe('readGameSnapshot: hostile snapshots, field by field', () => {
     assert.equal(refusal(COOP), 'accepted');
   });
 
-  for (const [name, value] of [['null', null], ['a list', []], ['a text', '{}'], ['a number', 2]]) {
+  for (const [name, value] of [
+    ['null', null],
+    ['a list', []],
+    ['a text', '{}'],
+    ['a number', 2],
+  ]) {
     test(`${name} is no snapshot`, () => assert.equal(refusal(value), 'currentGame: not-a-record'));
   }
 
@@ -130,7 +135,11 @@ describe('readGameSnapshot: hostile snapshots, field by field', () => {
     ['a difficulty in capitals', (s) => (s.difficulty = 'HARD'), 'currentGame.difficulty'],
     ['a difficulty named __proto__', (s) => (s.difficulty = '__proto__'), 'currentGame.difficulty'],
     ['no player', (s) => (s.players = []), 'currentGame.players'],
-    ['three players', (s) => s.players.push({ ...s.players[0], id: 2 }, { ...s.players[0], id: 3 }), 'currentGame.players'],
+    [
+      'three players',
+      (s) => s.players.push({ ...s.players[0], id: 2 }, { ...s.players[0], id: 3 }),
+      'currentGame.players',
+    ],
     ['player 2 first', (s) => (s.players[0].id = 2), 'currentGame.players[0].id'],
     ['negative gold', (s) => (s.players[0].gold = -1), 'currentGame.players[0].gold'],
     ['gold written as text', (s) => (s.players[0].gold = '900'), 'currentGame.players[0].gold'],
@@ -156,10 +165,18 @@ describe('readGameSnapshot: hostile snapshots, field by field', () => {
     ['spawns waiting before any wave', (s) => (s.waves.waveIndex = -1), 'currentGame.waves.queue'],
     ['an unknown enemy waiting', (s) => (s.waves.queue[0].type = 'dragon'), 'currentGame.waves.queue[0].type'],
     ['a spawn on a road the map has not', (s) => (s.waves.queue[0].path = 9), 'currentGame.waves.queue[0].path'],
-    ['a spawn of a wave not started', (s) => (s.waves.queue[0].wave = s.waves.waveIndex + 1), 'currentGame.waves.queue[0].wave'],
+    [
+      'a spawn of a wave not started',
+      (s) => (s.waves.queue[0].wave = s.waves.waveIndex + 1),
+      'currentGame.waves.queue[0].wave',
+    ],
     ['a spawn time written as text', (s) => (s.waves.queue[0].time = '1'), 'currentGame.waves.queue[0].time'],
     ['a flight flag written as text', (s) => (s.waves.queue[0].air = 'yes'), 'currentGame.waves.queue[0].air'],
-    ['more spawns than any level sends', (s) => (s.waves.queue = many(1_025, s.waves.queue[0])), 'currentGame.waves.queue'],
+    [
+      'more spawns than any level sends',
+      (s) => (s.waves.queue = many(1_025, s.waves.queue[0])),
+      'currentGame.waves.queue',
+    ],
     ['an unknown power', (s) => (s.powers[0].id = 'nuke'), 'currentGame.powers[0].id'],
     ['a power in no known state', (s) => (s.powers[0].state = 'exploding'), 'currentGame.powers[0].state'],
     ['a negative power timer', (s) => (s.powers[0].timer = -1), 'currentGame.powers[0].timer'],
@@ -169,17 +186,33 @@ describe('readGameSnapshot: hostile snapshots, field by field', () => {
     ['a tower off the map', (s) => (s.towers[0].col = 16), 'currentGame.towers[0].col'],
     ['a tower at a negative row', (s) => (s.towers[0].row = -1), 'currentGame.towers[0].row'],
     ['a tower on a road', (s) => Object.assign(s.towers[0], ROAD), 'currentGame.towers[0].col'],
-    ['two towers on one tile', (s) => s.towers.push({ ...s.towers[0] }), `currentGame.towers[${SNAPSHOT.towers.length}].col`],
+    [
+      'two towers on one tile',
+      (s) => s.towers.push({ ...s.towers[0] }),
+      `currentGame.towers[${SNAPSHOT.towers.length}].col`,
+    ],
     ['a tower of player 2 in a solo game', (s) => (s.towers[0].owner = 2), 'currentGame.towers[0].owner'],
     ['a tower at level 0', (s) => (s.towers[0].level = 0), 'currentGame.towers[0].level'],
-    ['a mastery the workshop has not given', (s) => Object.assign(s.towers.find((t) => t.type !== 'archer'), { level: 4 }), 'currentGame.towers['],
+    [
+      'a mastery the workshop has not given',
+      (s) =>
+        Object.assign(
+          s.towers.find((t) => t.type !== 'archer'),
+          { level: 4 },
+        ),
+      'currentGame.towers[',
+    ],
     ['a tower level that is null', (s) => (s.towers[0].level = null), 'currentGame.towers[0].level'],
     ['a negative investment', (s) => (s.towers[0].invested = -5), 'currentGame.towers[0].invested'],
     ['an unknown targeting', (s) => (s.towers[0].targeting = 'random'), 'currentGame.towers[0].targeting'],
     ['more towers than tiles', (s) => (s.towers = many(145, s.towers[0])), 'currentGame.towers'],
     ['an unknown enemy', (s) => (s.enemies[0].type = 'dragon'), 'currentGame.enemies[0].type'],
     ['an enemy on a road the map has not', (s) => (s.enemies[0].pathIndex = 9), 'currentGame.enemies[0].pathIndex'],
-    ['an enemy healthier than its maximum', (s) => (s.enemies[0].hp = s.enemies[0].maxHp + 1), 'currentGame.enemies[0].hp'],
+    [
+      'an enemy healthier than its maximum',
+      (s) => (s.enemies[0].hp = s.enemies[0].maxHp + 1),
+      'currentGame.enemies[0].hp',
+    ],
     ['an enemy without health', (s) => (s.enemies[0].maxHp = 0), 'currentGame.enemies[0].maxHp'],
     ['an enemy beyond the end of its road', (s) => (s.enemies[0].distance = 1e6), 'currentGame.enemies[0].distance'],
     ['an enemy distance written as text', (s) => (s.enemies[0].distance = '5'), 'currentGame.enemies[0].distance'],
@@ -190,9 +223,21 @@ describe('readGameSnapshot: hostile snapshots, field by field', () => {
     ['a statistic missing', (s) => delete s.stats.leaks, 'currentGame.stats.leaks'],
     ['a road travelled twice', (s) => (s.stats.maxProgress = 2), 'currentGame.stats.maxProgress'],
     ['an unknown tower built', (s) => (s.stats.towerTypes = ['dragon']), 'currentGame.stats.towerTypes[0]'],
-    ['kills credited to "constructor"', (s) => (s.stats.killsByCause = { constructor: 1 }), 'currentGame.stats.killsByCause key'],
-    ['negative kills of a cause', (s) => (s.stats.killsByCause = { 'tower:archer': -1 }), 'currentGame.stats.killsByCause.tower:archer'],
-    ['kills of a tower named __proto__', (s) => (s.stats.killsByTower = JSON.parse('{"__proto__": 1}')), 'currentGame.stats.killsByTower key'],
+    [
+      'kills credited to "constructor"',
+      (s) => (s.stats.killsByCause = { constructor: 1 }),
+      'currentGame.stats.killsByCause key',
+    ],
+    [
+      'negative kills of a cause',
+      (s) => (s.stats.killsByCause = { 'tower:archer': -1 }),
+      'currentGame.stats.killsByCause.tower:archer',
+    ],
+    [
+      'kills of a tower named __proto__',
+      (s) => (s.stats.killsByTower = JSON.parse('{"__proto__": 1}')),
+      'currentGame.stats.killsByTower key',
+    ],
   ];
   for (const [what, edit, field] of rows) {
     test(`refuses ${what}`, () => {
@@ -237,7 +282,11 @@ describe('readGameSnapshot: every snapshot the game wrote still loads', () => {
       // A power that was active comes back on cooldown (Power#restore: its effect is not replayed).
       snap.powers.forEach((power, i) => {
         if (power.state !== 'active') assert.deepEqual(again.powers[i], power);
-        else assert.deepEqual([again.powers[i].id, again.powers[i].state, again.powers[i].uses], [power.id, 'cooldown', power.uses]);
+        else
+          assert.deepEqual(
+            [again.powers[i].id, again.powers[i].state, again.powers[i].uses],
+            [power.id, 'cooldown', power.uses],
+          );
       });
       assert.deepEqual({ ...again, powers: [] }, { ...snap, powers: [] });
     });
