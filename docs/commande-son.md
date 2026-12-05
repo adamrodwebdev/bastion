@@ -36,7 +36,7 @@ jeu les ouvre et les ferme selon l'action :
 |---|---|---|
 | Thème du menu | écran-titre, carte | 100 BPM, éolien (à refaire en médiéval) |
 | Marche | chapitres 1, 2, 5, 7 | 96 BPM, dorien |
-| Siège | chapitres 3, 4, 6, 8, 9 | 104,35 BPM, éolien |
+| Siège | chapitres 3, 4, 6, 8, 9 | 104,3478 BPM, éolien |
 | Final | chapitre 10, Mordrac | 112,5 BPM, éolien harmonique |
 
 Les tempos du Siège et du Final sont retouchés (104 et 112 aujourd'hui) pour que chaque mesure
