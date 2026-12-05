@@ -126,7 +126,7 @@ export default {
       return this.$store.view === 'game' || this.$store.view === 'duel';
     },
     crowns() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.$store.progressTick;
       return services.saves.progress.crowns;
     },

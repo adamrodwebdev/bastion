@@ -104,7 +104,7 @@ export default {
   },
   computed: {
     s() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.$store.progressTick;
       // A copy: the same object again would not refresh the screen (Vue 3.4+ only re-renders a
       // changed computed value), and the volume shown beside a slider stayed where it started.

@@ -86,7 +86,7 @@ describe('SaveManager: saves the game cannot read are kept (regressions)', () =>
     const bridge = {
       storage: {
         get: () => Promise.reject(new Error('network')),
-        set: (keys, values) => {
+        set: (keys) => {
           sets.push(keys);
           return Promise.resolve();
         },

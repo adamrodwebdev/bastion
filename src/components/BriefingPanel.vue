@@ -128,7 +128,7 @@ export default {
       return LevelCatalog.byNumber(this.number);
     },
     storyOn() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.$store.progressTick;
       return services.saves.settings.story;
     },
@@ -158,7 +158,7 @@ export default {
       return services.saves.powerSlots;
     },
     bestStars() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.$store.progressTick;
       return services.saves.starsFor(this.number, this.$store.difficulty, this.$store.track);
     },

@@ -32,7 +32,7 @@ export default {
   components: { AppIcon, ScreenHeader, PixelPortrait },
   computed: {
     beats() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.$store.progressTick;
       return StoryRepository.all().map((b) => ({
         id: b.id,

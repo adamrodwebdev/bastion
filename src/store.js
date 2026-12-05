@@ -215,7 +215,7 @@ export function scrollToTop() {
 
 /** Translation helper; reading store.locale makes templates re-render on language change. */
 export function t(key, params) {
-  // eslint-disable-next-line no-unused-expressions
+   
   store.locale;
   return services.i18n.t(key, params);
 }

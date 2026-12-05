@@ -286,7 +286,7 @@ export class BarracksTower extends Tower {
     }
   }
 
-  update(dt, game) {
+  update(dt, _game) {
     for (const s of this.soldiers) {
       if (s.alive) continue;
       s.respawnTimer += dt;

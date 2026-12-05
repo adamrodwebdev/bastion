@@ -57,7 +57,7 @@ export default {
   components: { AppIcon, ScreenHeader, PixelPortrait, SpriteIcon },
   computed: {
     saves() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.$store.progressTick;
       return services.saves;
     },

@@ -8,8 +8,8 @@
       <div class="story-stage" :class="{ 'is-narrator': !page.speaker }">
         <PixelPortrait
           v-for="(c, i) in page.cast"
-          :key="c + i"
           :id="c"
+          :key="c + i"
           class="story-portrait"
           :class="{ 'is-speaking': c === page.speaker, 'is-left': i === 0 && page.cast.length > 1, 'is-right': i === 1 }"
           :flip="flipFor(c, i)"

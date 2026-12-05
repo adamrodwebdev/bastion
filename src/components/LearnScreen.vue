@@ -87,7 +87,7 @@
                 <span v-if="t.dtype && t.targets !== 'none'" class="chip chip-sm">{{ $t('learn.damage.' + t.dtype + '.name') }}</span>
                 <span v-if="t.targets === 'both'" class="chip chip-sm"><AppIcon name="wing" /> {{ $t('learn.hitsAir') }}</span>
                 <span v-else-if="t.targets === 'ground'" class="chip chip-sm chip-muted">{{ $t('learn.groundOnly') }}</span>
-                <span class="chip chip-sm chip-muted"><AppIcon name="lock" v-if="t.locked" /> {{ $t('learn.fromLevel', { n: t.unlock }) }}</span>
+                <span class="chip chip-sm chip-muted"><AppIcon v-if="t.locked" name="lock" /> {{ $t('learn.fromLevel', { n: t.unlock }) }}</span>
               </p>
             </div>
           </li>
@@ -203,7 +203,7 @@ export default {
   },
   computed: {
     saves() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.$store.progressTick;
       return services.saves;
     },

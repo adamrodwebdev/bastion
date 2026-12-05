@@ -1,0 +1,14 @@
+# Built and generated files
+dist/
+dist-*/
+release/
+standalone/
+test-results/
+playwright-report/
+package-lock.json
+# Prose is written by hand: Prettier would re-align its tables
+*.md
+# Claude Code's own folder (other sessions' worktrees)
+.claude/
+# The worktree's link to the main checkout's packages
+node_modules/

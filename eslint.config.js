@@ -27,7 +27,8 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: { ...globals.browser },
+      // __TARGET__: the build target (web, crazygames, poki, playgama), set by vite.config.js.
+      globals: { ...globals.browser, __TARGET__: 'readonly' },
     },
     rules: {
       'no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrors: 'none' }],

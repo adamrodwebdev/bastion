@@ -79,6 +79,12 @@ export default {
       return [n[0] || this.$t('coop.player', { n: 1 }), n[1] || this.$t('coop.player', { n: 2 })];
     },
   },
+  watch: {
+    /** The portal pauses the game (Playgama overlay or ad): the duel stops; the players resume it. */
+    '$store.portalPaused'(paused) {
+      if (paused && !this.paused && !this.result) this.togglePause();
+    },
+  },
   created() {
     this.match = markRaw(new DuelMatch({ arena: this.$store.duel.arena }));
     this.match.on('over', (r) => {
@@ -93,12 +99,6 @@ export default {
       this.$actions.toast(this.$t('duel.sent', { name: this.names[player - 1], n: count, enemy: this.$t('enemies.' + type + '.name') }));
     });
     this.match.on('start', () => services.audio.sfx('horn'));
-  },
-  watch: {
-    /** The portal pauses the game (Playgama overlay or ad): the duel stops; the players resume it. */
-    '$store.portalPaused'(paused) {
-      if (paused && !this.paused && !this.result) this.togglePause();
-    },
   },
   mounted() {
     this.loop = markRaw(

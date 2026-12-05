@@ -101,19 +101,19 @@ export default {
     },
     /** The mouse cursor over this board: the hand only over a tile where a click acts, the arrow elsewhere. */
     boardCursor() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const cell = this.hover;
       if (!cell || this.out || this.match.over) return null;
       return this.game.map.actsAt(cell.col, cell.row) ? 'pointer' : null;
     },
     hud() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       return { lives: this.game.lives, gold: this.game.gold, income: this.match.income[this.player - 1] };
     },
     out() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       return this.game.state === 'lost';
     },
@@ -121,22 +121,27 @@ export default {
       return TowerFactory.catalogue().filter((c) => this.game.isTowerAllowed(c.type));
     },
     sendable() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       return Object.entries(SENDABLE).map(([type, s]) => ({ type, ...s, color: EnemyFactory.get(type).stats.color, can: this.match.canSend(this.player, type) }));
     },
     selectedTower() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       return this.towerId ? this.game.towers.find((t) => t.id === this.towerId) || null : null;
     },
     /** Fresh copy of what the panel shows, rebuilt on every refresh (the tower object itself never changes identity). */
     towerView() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const t = this.selectedTower;
       if (!t) return null;
       return { type: t.type, level: t.level, canUpgrade: t.canUpgrade, upgradePrice: t.upgradePrice, affordable: this.game.gold >= t.upgradePrice };
+    },
+  },
+  watch: {
+    '$store.theme'(mode) {
+      this.r?.setMode(mode);
     },
   },
   created() {
@@ -151,11 +156,6 @@ export default {
     r.attach(this.game);
     this.r = markRaw(r);
     this.resize();
-  },
-  watch: {
-    '$store.theme'(mode) {
-      this.r?.setMode(mode);
-    },
   },
   methods: {
     resize(maxHeight) {

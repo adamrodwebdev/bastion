@@ -388,7 +388,7 @@ export default {
      * a free tile), the arrow elsewhere; while aiming, the crosshair of the stylesheet.
      */
     boardCursor() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const game = this.engine.game;
       const cell = this.hover;
@@ -396,7 +396,7 @@ export default {
       return game.map.actsAt(cell.col, cell.row) ? 'pointer' : null;
     },
     selectedTower() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       if (!this.selectedTowerId || !this.engine.game) return null;
       return this.engine.game.towers.find((t) => t.id === this.selectedTowerId) || null;
@@ -405,7 +405,7 @@ export default {
       // Read the refresh counter here too: `selectedTower` keeps returning the
       // same (non-reactive) tower object, so on its own it would never tell
       // this panel that the gold, the level or the price have changed.
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const t = this.selectedTower;
       if (!t) return null;
@@ -446,7 +446,7 @@ export default {
     },
     /** The touch build tray, open on the free tile the player tapped. */
     tray() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const g = this.engine.game;
       const c = this.selectedCell;
@@ -485,7 +485,7 @@ export default {
       };
     },
     shopItems() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const g = this.engine.game;
       if (!g) return [];
@@ -495,14 +495,14 @@ export default {
         .map((c, i) => ({ ...c, cost: g.priceOf(c.type), affordable: gold >= g.priceOf(c.type), key: this.coop ? null : TOWER_KEYS[i] }));
     },
     cellState() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const c = this.selectedCell;
       if (!c || !this.engine.game) return 'none';
       return this.engine.game.map.isBuildable(c.col, c.row) ? 'buildable' : 'blocked';
     },
     powerList() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       if (!this.engine.game) return [];
       return this.engine.game.powers.powers.map((p) => ({
@@ -515,7 +515,7 @@ export default {
       }));
     },
     nextWave() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       if (!this.engine.game) return [];
       return this.engine.game.waves.preview().map((g) => ({ ...g, color: EnemyFactory.get(g.type).stats.color }));
@@ -556,7 +556,7 @@ export default {
      * @returns {{mode:'ring'|'tray', style:object, icon:number, items:Array<object>}|null}
      */
     radial() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const { w, h, tile } = this.board;
       const g = this.engine.game;
@@ -599,7 +599,7 @@ export default {
      * during the countdown, when calling it early pays a bonus).
      */
     flags() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const { w, h, cols, rows } = this.board;
       const g = this.engine.game;
@@ -629,14 +629,14 @@ export default {
       return flags;
     },
     boss() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const g = this.engine.game;
       const b = g && g.enemies.find((e) => e.boss && e.alive);
       return b ? { ratio: b.hpRatio } : null;
     },
     p2Card() {
-      // eslint-disable-next-line no-unused-expressions
+       
       this.tick;
       const g = this.engine.game;
       if (!g || !this.coop) return '';

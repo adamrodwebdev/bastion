@@ -84,7 +84,6 @@ function humanoid(ctx, L, size, a, C) {
   const bob = a.moving ? Math.abs(Math.cos(a.phase)) * 0.03 : 0;
   if (L.lean) ctx.rotate(L.lean * (a.moving ? 1 : 0.3));
   ctx.translate(0, -bob);
-  const lw = 0.05;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   const skin = L.skeleton ? '#e6e0cc' : SKIN;
@@ -259,7 +258,7 @@ function humanoid(ctx, L, size, a, C) {
   ctx.moveTo(0.08 * bulk, shoulder);
   ctx.lineTo(hx, hyy);
   ctx.stroke();
-  weapon(ctx, L, hx, hyy, swingAng, C, a, bulk);
+  weapon(ctx, L, hx, hyy, swingAng, C, a);
   ctx.fillStyle = C(L.skeleton ? skin : armor ? shade(armor, -0.1) : SKIN);
   ctx.beginPath();
   ctx.arc(hx, hyy, 0.035 * bulk, 0, TAU);
@@ -402,7 +401,7 @@ function helmet(ctx, L, hy, hr, C, a) {
   }
 }
 
-function weapon(ctx, L, hx, hy, ang, C, a, bulk) {
+function weapon(ctx, L, hx, hy, ang, C, a) {
   ctx.save();
   ctx.translate(hx, hy);
   ctx.lineCap = 'round';
