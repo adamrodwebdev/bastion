@@ -4,8 +4,9 @@ Ce guide explique comment travailler sur Bastion à plusieurs sans se marcher de
 
 ## Les branches
 
-- `main` contient toujours une version qui fonctionne. On n'écrit jamais directement dessus.
-- Pour chaque tâche, créez une branche à partir de `main` :
+- `main` est la version en ligne : Netlify publie chaque envoi sur `main`. On n'y touche que pour publier, à la demande du propriétaire, en y fusionnant `dev`.
+- `dev` reçoit tout le travail. On n'écrit jamais directement dessus non plus : une règle du dépôt exige que la CI soit verte.
+- Pour chaque tâche, créez une branche à partir de `dev` :
 
 | Type de travail | Nom de branche |
 |---|---|
@@ -14,7 +15,15 @@ Ce guide explique comment travailler sur Bastion à plusieurs sans se marcher de
 | Documentation | `docs/nom-court` |
 | Nettoyage du code sans changement visible | `refactor/nom-court` |
 
-Quand la tâche est terminée, ouvrez une **pull request** vers `main`. Un collègue la relit avant de la fusionner.
+Quand la tâche est terminée, ouvrez une **pull request** vers `dev`. Elle se fusionne d'elle-même (auto-merge) dès que la CI est verte.
+
+Publier, c'est fusionner `dev` dans `main`, et seulement quand le propriétaire le demande :
+
+```bash
+git switch main && git merge --ff-only dev && git push origin main && git switch dev
+```
+
+Le travail prévu est décrit dans [ROADMAP.md](ROADMAP.md).
 
 ## Les messages de commit
 
@@ -70,11 +79,11 @@ docs: explique comment ajouter une langue
 - [ ] Les méthodes publiques ont un commentaire JSDoc (`@param`, `@returns`).
 - [ ] Le CHANGELOG est à jour.
 
-**Vérification automatique (CI).** À chaque pull request et à chaque envoi sur `main`, GitHub Actions
+**Vérification automatique (CI).** À chaque pull request et à chaque envoi sur `main` ou `dev`, GitHub Actions
 ([.github/workflows/ci.yml](.github/workflows/ci.yml)) installe le projet sous Node 20 (la version des
 builds Netlify) et Node 24, puis lance les builds (site, CrazyGames, Poki, et Playgama avec les contrôles de son paquet), `npm run check:i18n`,
 `npm run test:unit`, `npm test` et la campagne en Facile (`node scripts/simulate.mjs --diff=easy`). Le résultat s'affiche en bas
-de la pull request. Les deux vérifications sont **obligatoires** : `main` est protégée, et une pull request
+de la pull request. Les deux vérifications sont **obligatoires** : `main` et `dev` sont protégées, et une pull request
 ne peut pas y être fusionnée tant qu'elles ne sont pas au vert (les administrateurs du dépôt peuvent passer
 outre en cas d'urgence). Les tests sur téléphone, en mode sombre et à deux restent à faire à la main.
 

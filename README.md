@@ -184,7 +184,9 @@ Sur tablette, chaque joueur peut aussi toucher directement sa moitié d'écran.
 
 Avant de modifier le code, lisez [CONTRIBUTING.md](CONTRIBUTING.md). Il explique comment nommer les branches et écrire les messages de commit.
 
-Les changements de chaque version sont listés dans [CHANGELOG.md](CHANGELOG.md).
+Les changements de chaque version sont listés dans [CHANGELOG.md](CHANGELOG.md), et ceux qui sont prévus dans [ROADMAP.md](ROADMAP.md) : la version 3 refond le jeu autour d'un bastion qu'on manœuvre (herses, écluses et réactions entre les états des ennemis).
+
+Tout le travail se fait sur la branche `dev` ; `main` est la version en ligne et ne reçoit `dev` qu'au moment de publier.
 
 ## Crédits
 
