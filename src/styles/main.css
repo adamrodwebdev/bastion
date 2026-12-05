@@ -5350,6 +5350,22 @@ kbd {
   padding: 8px;
 }
 
+/* Phones on their side with a narrow map (568 × 320, 667 × 375): the round buttons stand in a
+   column on the map's right edge, so the plaques keep one row and nothing overlaps them. */
+@media (width < 45rem) {
+  .layout-landscape .board-frame .hud-controls {
+    position: absolute;
+    top: 0;
+    right: 0;
+    flex-direction: column;
+  }
+
+  /* The plaques wrap before the column (a 44 px button and its gap). */
+  .layout-landscape .board-frame .hud-stats {
+    padding-inline-end: 50px;
+  }
+}
+
 .side-hint {
   margin: 0;
   padding: 12px;

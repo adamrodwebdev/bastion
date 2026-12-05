@@ -90,6 +90,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les n
 ### Corrigé
 
 - Sur Playgama, quand le portail ne donnait aucune langue (ou une valeur illisible), le jeu prenait celle du navigateur ou le choix enregistré : c'est maintenant l'anglais, comme le demande la plateforme.
+- Sur un petit téléphone à l'horizontale (568 × 320, 667 × 375), les boutons ronds du HUD (pause, vitesse, son, sauvegarde) recouvraient l'or et la vague, et la vague touchait le drapeau d'appel : ils forment maintenant une colonne au bord droit de la carte, et les plaques passent à la ligne avant elle.
 
 - `?lang=constructor` ou `?lang=__proto__` dans l'adresse (et la même valeur glissée dans la liste des langues) affichait toutes les clés de traduction (« settings.title »…) à la place des textes.
 - Un nom de joueur enregistré comme un objet (une sauvegarde abîmée ou modifiée) empêchait le jeu de démarrer : l'écran-titre restait figé.
