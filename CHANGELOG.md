@@ -10,8 +10,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les n
 
 ## [Non publié]
 
+### Ajouté
+
+- Contrôles de qualité : ESLint, Prettier (tout le code formaté une fois), et des parcours de bout en bout avec Playwright sous Chromium et WebKit, sur téléphone et ordinateur (premier niveau gagné, aucun défilement horizontal de 320 à 2560 pixels, réorganisation à 320 × 256). La CI les lance à chaque pull request.
+
 ### Corrigé
 
+- L'en-tête de l'accueil ne déborde plus entre 480 et 560 pixels de large (la page défilait sur le côté) : le nom du jeu laisse la place, le château reste le bouton d'accueil.
 - Gagner sans rien vendre un niveau qui propose le défi « Sans regret » (15 niveaux, dont le 100) bloquait la fin du niveau : la victoire n'était pas enregistrée et le résultat ne s'affichait pas.
 
 ## [2.1.0] - 2026-12-05

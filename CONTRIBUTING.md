@@ -68,7 +68,9 @@ docs: explique comment ajouter une langue
 
 ## Avant d'ouvrir une pull request
 
+- [ ] `npm run lint` ne signale ni erreur ni avertissement, et `npm run format:check` passe (sinon `npm run format`).
 - [ ] `npm run build` fonctionne sans erreur.
+- [ ] `npm run e2e` passe : les parcours de bout en bout sur le build (`npm run build` d'abord). En local, au moins Chromium (`npx playwright test --project=chromium-desktop --project=chromium-phone`), et WebKit aussi quand l'affichage change. Les navigateurs de Playwright s'installent une fois avec `npx playwright install chromium webkit`.
 - [ ] `npm test` termine sans erreur, et les 100 niveaux restent gagnables en Facile et en Normal.
 - [ ] `npm run test:unit` passe (tests unitaires des données lues à la porte, deux à la fois au plus).
 - [ ] `npm run check:i18n` ne signale aucun texte manquant.
@@ -81,8 +83,9 @@ docs: explique comment ajouter une langue
 
 **Vérification automatique (CI).** À chaque pull request et à chaque envoi sur `main` ou `dev`, GitHub Actions
 ([.github/workflows/ci.yml](.github/workflows/ci.yml)) installe le projet sous Node 20 (la version des
-builds Netlify) et Node 24, puis lance les builds (site, CrazyGames, Poki, et Playgama avec les contrôles de son paquet), `npm run check:i18n`,
-`npm run test:unit`, `npm test` et la campagne en Facile (`node scripts/simulate.mjs --diff=easy`). Le résultat s'affiche en bas
+builds Netlify) et Node 24, puis lance le lint et le formatage, les builds (site, CrazyGames, Poki, et Playgama avec les contrôles de son paquet), `npm run check:i18n`,
+`npm run test:unit`, `npm test` et la campagne en Facile (`node scripts/simulate.mjs --diff=easy`). Un troisième job joue les parcours
+de bout en bout sous Chromium et WebKit, téléphone et ordinateur, dans l'image officielle de Playwright. Le résultat s'affiche en bas
 de la pull request. Les deux vérifications sont **obligatoires** : `main` et `dev` sont protégées, et une pull request
 ne peut pas y être fusionnée tant qu'elles ne sont pas au vert (les administrateurs du dépôt peuvent passer
 outre en cas d'urgence). Les tests sur téléphone, en mode sombre et à deux restent à faire à la main.
@@ -96,7 +99,7 @@ outre en cas d'urgence). Les tests sur téléphone, en mode sombre et à deux re
 - **Publicités** : tout le code des portails est dans `src/services/ads/`. Le reste du jeu ne parle qu'à l'interface `AdService`, qui ne fait rien sur notre site.
 - **Ce qui vient de l'extérieur est lu à la porte** (règle du 9 novembre 2026) : sauvegardes et réglages, adresse (`?lang=`), navigateur, valeurs des SDK des portails, messages du worker, champs et touches. Chaque valeur passe un lecteur de `src/core/input.js` : un nombre est un vrai nombre fini dans sa plage (jamais `parseInt`, `parseFloat`, `Number(x)` ni `+x`), un texte une chaîne nettoyée dont la longueur maximale vient de la table `TEXT_LIMITS` (`src/core/limits.js`, la même valeur que le `maxlength` du champ), un nom un élément de sa liste, lu dans une `Map` ou parmi les champs propres d'un objet (jamais `objet[clé]` avec une clé venue de dehors). Ce qui ne convient pas est refusé, jamais converti ni coupé. Chaque lecteur a sa table d'entrées hostiles dans `tests/`.
 - **Le curseur dit ce qui se clique** : la flèche sur le contenu, la main sur les seuls éléments cliquables, la barre de texte dans les champs. Ces règles sont posées une seule fois au début de `src/styles/main.css` ; n'ajoutez pas de `cursor: pointer` ailleurs (un test le vérifie). Le plateau ne montre la main que sur une case où un clic agit.
-- **Mise en forme** : 2 espaces, guillemets simples, point-virgule, 120 caractères par ligne au maximum. Le fichier `.editorconfig` règle votre éditeur automatiquement.
+- **Mise en forme** : 2 espaces, guillemets simples, point-virgule, 120 caractères par ligne au maximum. Prettier l'applique (`npm run format`) et la CI le vérifie ; le fichier `.editorconfig` règle votre éditeur. Le commit qui a tout formaté est ignoré par `git blame` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).
 
 ## Version de démonstration
 
