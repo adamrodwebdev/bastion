@@ -32,12 +32,17 @@ jeu les ouvre et les ferme selon l'action :
 | 2 | action | basse, luth en croches, tambour plus serré |
 | 3 | sommet | contre-chant de chalemie, roulements |
 
-| Pièce | Usage | Tempo et mode d'aujourd'hui |
+| Pièce | Usage | Tempo et mode |
 |---|---|---|
 | Thème du menu | écran-titre, carte | 100 BPM, éolien (à refaire en médiéval) |
 | Marche | chapitres 1, 2, 5, 7 | 96 BPM, dorien |
-| Siège | chapitres 3, 4, 6, 8, 9 | 104 BPM, éolien |
-| Final | chapitre 10, Mordrac | 112 BPM, éolien harmonique |
+| Siège | chapitres 3, 4, 6, 8, 9 | 104,35 BPM, éolien |
+| Final | chapitre 10, Mordrac | 112,5 BPM, éolien harmonique |
+
+Les tempos du Siège et du Final sont retouchés (104 et 112 aujourd'hui) pour que chaque mesure
+tombe sur un nombre entier de blocs de 160 images à 48 kHz ; le jeu ne dépend d'aucun tempo. Les
+boucles gardent une longueur musicale naturelle (8 ou 16 mesures), et **les quatre couches d'une
+pièce ont exactement la même longueur**.
 
 Plus trois courts motifs, qui jouent une seule fois : victoire, défaite, chute d'un boss.
 
@@ -53,7 +58,7 @@ Plus trois courts motifs, qui jouent une seule fois : victoire, défaite, chute 
 | `hit-fire` | le feu du brasero touche |
 | `hit-storm` | un éclair frappe |
 | `hit-power` | un pouvoir touche |
-| `kill` | un ennemi tombe (le jeu fait varier la hauteur) |
+| `kill` | un ennemi tombe |
 | `bossDown` | un boss tombe |
 | `build` | une tour est construite |
 | `upgrade` | une tour est améliorée |
@@ -68,9 +73,12 @@ Plus trois courts motifs, qui jouent une seule fois : victoire, défaite, chute 
 | `click` | bouton de l'interface |
 | `error` | action refusée (pas assez d'or) |
 
-Ces sons jouent souvent : le jeu limite leur cadence et les fait varier. Ils doivent rester courts
-(moins de 0,6 s, sauf `horn`, `bossDown` et les pouvoirs) et ne pas fatiguer sur une partie de
-10 minutes.
+Ces sons jouent souvent : le jeu limite leur cadence (un `kill` toutes les 60 ms au plus, un
+`hit-` toutes les 70 ms) et le nouveau lecteur fera varier leur hauteur de ±1 demi-ton au plus
+(taux de lecture entre 0,94 et 1,06). `kill`, `hit-archer` et `hit-cannon`, les plus fréquents,
+viennent en 3 variantes ; les autres en une seule. Ils doivent rester courts (moins de 0,6 s, sauf
+`horn`, `bossDown` et les pouvoirs) et ne pas fatiguer sur une partie de 10 minutes. Les sons de
+coups et `kill` restent discrets ; les impacts lourds et le boss passent devant.
 
 ## Lot 2, pour la version 3 (à préciser après le prototype)
 
@@ -96,8 +104,9 @@ Le format des autres jeux de la maison (`.helpers/sound-design`, « Game-ready f
 - la musique fait environ −18 LUFS une fois les couches additionnées, sans dépasser −1 dBTP ;
 - un `game-manifest.json` qui donne pour chaque fichier son identifiant, sa durée, son niveau et ses
   points de boucle ;
-- le poids total compte (portails web, téléphones) : la musique se charge chapitre par chapitre,
-  jamais au démarrage.
+- le poids compte (portails web, téléphones) : au plus environ 1,2 Mo d'Opus par pièce (ses
+  quatre couches ensemble), et au plus 400 Ko pour tous les bruitages et motifs du lot 1. La
+  musique se charge une pièce à la fois, jamais au démarrage.
 
 ## Propriété et licences
 
