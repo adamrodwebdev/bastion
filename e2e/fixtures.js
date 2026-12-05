@@ -8,12 +8,31 @@ import { test as base, expect } from '@playwright/test';
 /** The game's own sound switch, on before the first script runs (silent work, WebKit included). */
 const MUTED_SETTINGS = JSON.stringify({ muted: true });
 
+/**
+ * Messages an engine logs about itself, never about the game, by engine. Each one is proved on a
+ * page without the game, and only its exact text is set aside.
+ *
+ * WebKit (Playwright 1.64, 05/12/2026): any `<select>` under a policy whose `style-src` has no
+ * 'unsafe-inline' raises a `style-src-attr` violation from the browser's own drawing of the
+ * control, on a bare page with one select and no script touching it (Chromium raises none). The
+ * game's policy stays strict; whether Safari on an iPhone logs it too is checked on the device.
+ */
+const ENGINE_NOISE = new Map([
+  [
+    'webkit',
+    new Set([
+      "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
+    ]),
+  ],
+]);
+
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  page: async ({ page, browserName }, use) => {
     const errors = [];
+    const noise = ENGINE_NOISE.get(browserName) ?? new Set();
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {
-      if (message.type() === 'error') errors.push(message.text());
+      if (message.type() === 'error' && !noise.has(message.text())) errors.push(message.text());
     });
     await page.addInitScript((settings) => {
       try {
