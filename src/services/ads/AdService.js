@@ -7,6 +7,19 @@ import { AdPolicy } from './AdPolicy.js';
 import { RewardTicket } from './RewardTicket.js';
 
 /**
+ * Where a level sits, as the portals' level messages spell it: `world` the chapter's landscape
+ * ('meadow'…, or 'training' for a lesson), `level` its number ('12', or the lesson's id 't1');
+ * `resumed` when a saved game goes on.
+ * @typedef {{world: string, level: string, resumed: boolean}} LevelPlace
+ */
+
+/**
+ * How a level ended. `wave`: waves started; `stars`: 0 unless won.
+ * @typedef {{result: 'completed' | 'failed' | 'abandoned', mode: 'solo' | 'coop' | 'training',
+ *   wave: number, waves: number, stars: number}} LevelOutcome
+ */
+
+/**
  * Ad and platform service (Adapter pattern).
  *
  * The game only knows this interface; each portal has its own subclass
@@ -56,6 +69,29 @@ export class AdService extends EventEmitter {
   levelEnded(won) {} // eslint-disable-line no-unused-vars
   /** The player took a second chance after a defeat: the level that ended goes on. */
   levelRevived() {}
+
+  /**
+   * The level about to be played, before `gameplayStart()`: the portal's level messages carry it.
+   * @param {LevelPlace} place
+   */
+  enterLevel(place) {} // eslint-disable-line no-unused-vars
+
+  /**
+   * How a level ended, for the portal's analytics: where players stop.
+   * @param {LevelOutcome} outcome
+   */
+  levelOutcome(outcome) {} // eslint-disable-line no-unused-vars
+
+  /** Does this portal collect frame-time samples? Without it the game measures nothing. */
+  get measuresPerformance() {
+    return false;
+  }
+
+  /**
+   * One summary of 30 seconds of play (see FrameSampler).
+   * @param {Record<string, number>} sample
+   */
+  performanceSample(sample) {} // eslint-disable-line no-unused-vars
 
   /**
    * Portal share link carrying parameters (v3.9, "Beat my shot"),

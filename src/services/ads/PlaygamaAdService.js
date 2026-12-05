@@ -5,6 +5,8 @@
 import { AdService } from './AdService.js';
 import { AdPolicy } from './AdPolicy.js';
 import { readLanguageTag } from '../I18nService.js';
+import { readChoice, readNumber } from '../../core/input.js';
+import { CHAPTERS } from '../../core/config/chapters.js';
 
 /**
  * Keys of the game's saves (as StorageService namespaces them): loaded together
@@ -26,6 +28,22 @@ const AD_TIMEOUT = 120_000;
 const AD_BUSY = ['loading', 'opened', 'rewarded'];
 /** Bridge placements of the rewarded videos, by reward (see RewardTicket). */
 const REWARDED_PLACEMENTS = { revive: 'revive', 'double-crowns': 'double_crowns' };
+
+/** The worlds a level message may name: the chapters' landscapes, and the training lessons. */
+const WORLDS = Object.freeze([...CHAPTERS.map((c) => c.theme), 'training']);
+/** A level's name in a message: a campaign number (1 to 100) or a lesson id (t1 to t9). */
+const LEVEL_NAME = /^(?:[1-9]\d?|100|t[1-9])$/;
+/** The bounded values of a level's outcome (analytics keep few, stable values). */
+const OUTCOME = Object.freeze({
+  results: Object.freeze(['completed', 'failed', 'abandoned']),
+  modes: Object.freeze(['solo', 'coop', 'training']),
+  wave: { min: 0, max: 60, integer: true },
+  waves: { min: 1, max: 60, integer: true },
+  stars: { min: 0, max: 3, integer: true },
+});
+
+/** The game's version, set by the build (`define`); absent when the code runs outside it (tests). */
+const GAME_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : null;
 
 /** Event names of Bridge v2, with the documented values as a fallback. */
 const eventsOf = (bridge) => ({
@@ -125,6 +143,8 @@ export class PlaygamaAdService extends AdService {
   #adOpen = false;
   #paused = false;
   #inLevel = false;
+  /** The level being played, as its messages name it, or null. @type {{world: string, level: string} | null} */
+  #place = null;
 
   /** @param {{ [name: string]: unknown, bridge?: object }} [host] where the Bridge script put `bridge` */
   constructor(host = globalThis) {
@@ -139,6 +159,8 @@ export class PlaygamaAdService extends AdService {
   async init() {
     const bridge = this.host.bridge;
     if (!bridge) return;
+    // Before initialize: every error report and analytics event then carries the version.
+    if (GAME_VERSION) quietly(() => (bridge.gameVersion = GAME_VERSION));
     try {
       await bridge.initialize();
     } catch {
@@ -202,20 +224,72 @@ export class PlaygamaAdService extends AdService {
     this.#send('game_ready');
   }
 
+  /**
+   * The level about to be played. A new level (not a saved game going on) starts afresh: the
+   * next start is `level_started`, even after a lesson or a level left half-way.
+   * @param {import('./AdService.js').LevelPlace} place
+   */
+  enterLevel(place) {
+    const world = WORLDS.includes(place?.world) ? place.world : null;
+    const level = typeof place?.level === 'string' && LEVEL_NAME.test(place.level) ? place.level : null;
+    this.#place = world && level ? { world, level } : null;
+    if (place?.resumed !== true) this.#inLevel = false;
+  }
+
   gameplayStart() {
-    this.#send(this.#inLevel ? 'level_resumed' : 'level_started');
+    this.#send(this.#inLevel ? 'level_resumed' : 'level_started', true);
     this.#inLevel = true;
   }
 
   gameplayStop() {
-    if (this.#inLevel) this.#send('level_paused');
+    if (this.#inLevel) this.#send('level_paused', true);
   }
 
   /** The level is over: won or lost. */
   levelEnded(won) {
     if (!this.#inLevel) return;
     this.#inLevel = false;
-    this.#send(won ? 'level_completed' : 'level_failed');
+    this.#send(won ? 'level_completed' : 'level_failed', true);
+  }
+
+  /**
+   * How the level ended, as one analytics event with its bounded details. A value out of its
+   * range sends nothing (analytics must never fill with odd values).
+   * @param {import('./AdService.js').LevelOutcome} outcome
+   */
+  levelOutcome(outcome) {
+    const analytics = this.#bridge?.analytics;
+    if (!this.#place || typeof analytics?.send !== 'function') return;
+    let data;
+    try {
+      data = {
+        ...this.#place,
+        result: readChoice(outcome?.result, OUTCOME.results, 'outcome.result'),
+        mode: readChoice(outcome?.mode, OUTCOME.modes, 'outcome.mode'),
+        wave: readNumber(outcome?.wave, OUTCOME.wave, 'outcome.wave'),
+        waves: readNumber(outcome?.waves, OUTCOME.waves, 'outcome.waves'),
+        stars: readNumber(outcome?.stars, OUTCOME.stars, 'outcome.stars'),
+      };
+    } catch {
+      return;
+    }
+    quietly(() => analytics.send('level_outcome', data));
+  }
+
+  get measuresPerformance() {
+    return typeof this.#bridge?.analytics?.send === 'function';
+  }
+
+  /**
+   * One frame-time summary (Playgama's `performance_sample` contract), numbers only.
+   * @param {Record<string, number>} sample
+   */
+  performanceSample(sample) {
+    const analytics = this.#bridge?.analytics;
+    if (typeof analytics?.send !== 'function' || typeof sample !== 'object' || sample === null) return;
+    const entries = Object.entries(sample);
+    if (entries.length > 40 || !entries.every(([, v]) => typeof v === 'number' && Number.isFinite(v))) return;
+    quietly(() => analytics.send('performance_sample', { ...sample }));
   }
 
   /** A second chance: the level goes on, so the next start is `level_resumed`, not `level_started`. */
@@ -335,7 +409,14 @@ export class PlaygamaAdService extends AdService {
     });
   }
 
-  #send(message) {
-    quietly(() => this.#bridge?.platform.sendMessage(message));
+  /**
+   * @param {string} message
+   * @param {boolean} [withPlace] level messages name the level being played, when known
+   */
+  #send(message, withPlace = false) {
+    const place = withPlace && this.#place ? { ...this.#place } : undefined;
+    quietly(() =>
+      place ? this.#bridge?.platform.sendMessage(message, place) : this.#bridge?.platform.sendMessage(message),
+    );
   }
 }

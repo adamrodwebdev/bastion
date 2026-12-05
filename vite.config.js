@@ -13,6 +13,7 @@
  */
 
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
 import vue from '@vitejs/plugin-vue';
 import { createHash } from 'node:crypto';
 import { buildCsp } from './build/csp.js';
@@ -150,6 +151,9 @@ function crazygamesPlugin() {
   };
 }
 
+/** The game's version (package.json), given to the portals' SDKs with every report. */
+const APP_VERSION = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version;
+
 export default defineConfig(({ mode }) => {
   /** Target platform: our site ('web') or a portal (mode of the same name). */
   const target = PORTALS.includes(mode) ? mode : 'web';
@@ -182,6 +186,7 @@ export default defineConfig(({ mode }) => {
     },
     define: {
       __TARGET__: JSON.stringify(target),
+      __APP_VERSION__: JSON.stringify(APP_VERSION),
       __VUE_OPTIONS_API__: true,
       __VUE_PROD_DEVTOOLS__: false,
       __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
