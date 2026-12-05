@@ -71,6 +71,7 @@ Le joueur ne pose plus seulement des tours le long d'une route : il commande les
 | Personnages | Animés : squelettes et clips (marche, coups, réactions, mort) | Choix du propriétaire, plutôt que des figurines rigides |
 | Ligne visuelle | **La même que Catapulte Mania v7**, dont Bastion est la suite : monde réaliste (géométrie réelle, textures scannées CC0, ciel et lumière physiques), Fumivore pour les titres et le HUD, Mordrac qui industrialise son royaume à la vapeur (machines de fer riveté, cuivre, fumée), la gravure gardée pour les menus et les écrans d'histoire | Un seul royaume, une seule image ; les assets se partagent |
 | Assets | Réutiliser ceux de Catapulte Mania v7 (unités réalistes déjà gréées et animées, textures, végétation, machines à vapeur) et partager ce que Bastion ajoute, par `private-assets/shared/` | « Payer une fois, réutiliser toujours » ; aucun crédit dépensé sans l'accord du propriétaire |
+| Orientation | **Horizontale seulement sur téléphone** : tenu en portrait, un écran « Tournez votre téléphone » (lisible dès 320 × 568) met le jeu en pause ; le plancher de mise en page du combat devient 568 × 320. Tablettes et ordinateurs gardent les deux orientations, et la fenêtre carrée de Playgama (800 × 800) a sa mise en page | Comme Catapulte Mania : une caméra fixe de trois quarts sur un plateau en 16:9 serait minuscule en portrait. Android verrouille l'orientation en plein écran, iOS non : l'écran d'invite couvre les deux |
 | Les défauts de mise en page de la 2.x | La fenêtre carrée et le téléphone à l'horizontale partent avec le nouvel écran de combat de la v3 | Le combat est entièrement redessiné en 3D |
 
 ### Ce que la 3D demande, et les garde-fous
@@ -124,8 +125,8 @@ propriétaire.
   caméra du jeu.
 - **Budgets par niveau de qualité** mesurés : triangles, appels de dessin, mémoire, foule animée.
 - **Maquette des écrans clés** : combat avec herses et écluses, choix d'une branche, aperçu de
-  vague avec les changements de route, Répétition ; téléphone d'abord (orientation à trancher),
-  puis bureau, clair et sombre.
+  vague avec les changements de route, Répétition ; téléphone à l'horizontale d'abord (568 × 320),
+  l'écran « Tournez votre téléphone » à 320 × 568, la fenêtre carrée, puis bureau, clair et sombre.
 - **Prototype jouable en 3D** d'une carte : une herse, une écluse, deux réactions, une vague
   animée, le zoom ; mesuré sur un téléphone modeste.
 
