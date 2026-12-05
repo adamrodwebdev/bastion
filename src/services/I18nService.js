@@ -41,10 +41,13 @@ export class I18nService extends EventEmitter {
   /**
    * @param {Record<string, () => Promise<{default: object}>>} loaders one dynamic import per language
    * @param {Record<string, string>} names language names shown in the picker
-   * @param {string} fallback
+   * @param {{fallback?: string, pageMeta?: boolean}} [options] `pageMeta`: the page's title and
+   *   search tags follow the language (our own site). A portal page keeps its own: Playgama shows
+   *   the game under the title of its listing.
    */
-  constructor(loaders, names, fallback = 'en') {
+  constructor(loaders, names, { fallback = 'en', pageMeta = true } = {}) {
     super();
+    this.pageMeta = pageMeta;
     /** @type {Map<string, () => Promise<{default: object}>>} */
     this.loaders = new Map(Object.entries(loaders));
     this.names = new Map(Object.entries(names));
@@ -121,6 +124,7 @@ export class I18nService extends EventEmitter {
     const meta = this.dictionaries.get(this.locale)?._meta;
     if (!meta) return;
     document.documentElement.lang = this.locale;
+    if (!this.pageMeta) return;
     document.title = meta.title;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', meta.description);
