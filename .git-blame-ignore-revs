@@ -1,0 +1,5 @@
+# Commits that only reformat the code: git blame skips them
+# (git config blame.ignoreRevsFile .git-blame-ignore-revs; GitHub reads this file by itself).
+
+# style: tout le code formaté par Prettier
+f49ed8354501494a2eefca5f9bfb14c9c3a48457
