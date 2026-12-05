@@ -126,7 +126,7 @@ export class PlaygamaAdService extends AdService {
   #paused = false;
   #inLevel = false;
 
-  /** @param {{ bridge?: object }} [host] where the Bridge script put `bridge` */
+  /** @param {{ [name: string]: unknown, bridge?: object }} [host] where the Bridge script put `bridge` */
   constructor(host = globalThis) {
     // The game chooses where an ad fits (between two levels, never in the first two of the
     // session); Bridge alone decides how often, from the portal's rules: Playgama's required

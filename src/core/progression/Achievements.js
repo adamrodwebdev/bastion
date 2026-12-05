@@ -187,8 +187,7 @@ export function achievementsFor(level) {
 
 /**
  * Facts about a finished level needed by the tests.
- * @param {import('../Game.js').Game} game
- * @param {number} [owner] player whose gold counts (cooperation: both players' gold)
+ * @param {import('../Game.js').Game} game (cooperation: both players' gold counts)
  */
 export function runOf(game) {
   return {

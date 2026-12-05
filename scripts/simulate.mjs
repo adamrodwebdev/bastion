@@ -21,22 +21,25 @@ import { Bot } from './Bot.mjs';
 
 /** The options of the command line, each with its reader: the arguments are outside values. */
 const LEVEL = { min: 1, max: LevelCatalog.count, integer: true };
-const OPTIONS = new Map([
-  [
-    'diff',
-    (value) =>
-      Difficulty.get(
-        readChoice(
-          value,
-          Difficulty.all().map((d) => d.id),
-          '--diff',
+/** @type {Map<string, (value: string | true) => unknown>} */
+const OPTIONS = new Map(
+  /** @type {Array<[string, (value: string | true) => unknown]>} */ ([
+    [
+      'diff',
+      (value) =>
+        Difficulty.get(
+          readChoice(
+            value,
+            Difficulty.all().map((d) => d.id),
+            '--diff',
+          ),
         ),
-      ),
-  ],
-  ['from', (value) => parseNumber(value, LEVEL, '--from')],
-  ['to', (value) => parseNumber(value, LEVEL, '--to')],
-  ['save', (value) => readChoice(value, [true], '--save')],
-]);
+    ],
+    ['from', (value) => parseNumber(value, LEVEL, '--from')],
+    ['to', (value) => parseNumber(value, LEVEL, '--to')],
+    ['save', (value) => readChoice(value, [true], '--save')],
+  ]),
+);
 
 /**
  * Reads the command line: `--name=value` for the known names, `--save` alone.
@@ -52,9 +55,9 @@ function readArguments(argv) {
     read.set(name, OPTIONS.get(name)(value ?? true));
   }
   const options = {
-    diff: read.get('diff') ?? Difficulty.NORMAL,
-    from: read.get('from') ?? 1,
-    to: read.get('to') ?? LevelCatalog.count,
+    diff: /** @type {Difficulty} */ (read.get('diff') ?? Difficulty.NORMAL),
+    from: /** @type {number} */ (read.get('from') ?? 1),
+    to: /** @type {number} */ (read.get('to') ?? LevelCatalog.count),
     save: read.has('save'),
   };
   if (options.from > options.to) throw new InvalidInput('--from', 'out-of-range');

@@ -165,8 +165,8 @@ export function readText(value, rule, field) {
 }
 
 /**
- * A value that must be one of a closed set: an enum, a theme, a tower type.
- * @template {string|number} T
+ * A value that must be one of a closed set: an enum, a theme, a tower type, a flag.
+ * @template {string|number|boolean} T
  * @param {unknown} value
  * @param {readonly T[]} choices
  * @param {string} field

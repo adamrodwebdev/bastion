@@ -19,11 +19,13 @@ export const TEXTURE_NAMES = Object.freeze(['parchment', 'wood', 'iron', 'weave'
  */
 export function readTextureMessage(data) {
   if (typeof data !== 'object' || data === null) return null;
-  const owns = (key) => Object.prototype.hasOwnProperty.call(data, key);
-  if (owns('done')) return data.done === true ? { done: true } : null;
-  if (!owns('name') || !TEXTURE_NAMES.includes(data.name)) return null;
-  if (data.blob === null) return { name: data.name, blob: null };
-  return typeof Blob === 'function' && data.blob instanceof Blob ? { name: data.name, blob: data.blob } : null;
+  const message = /** @type {Record<string, unknown>} */ (data);
+  const owns = (key) => Object.prototype.hasOwnProperty.call(message, key);
+  if (owns('done')) return message.done === true ? { done: true } : null;
+  const name = message.name;
+  if (!owns('name') || typeof name !== 'string' || !TEXTURE_NAMES.includes(name)) return null;
+  if (message.blob === null) return { name, blob: null };
+  return typeof Blob === 'function' && message.blob instanceof Blob ? { name, blob: message.blob } : null;
 }
 
 /** Runs fn when the browser is idle, or soon where it has no idle callback. */
@@ -103,7 +105,7 @@ export class TextureService {
       worker.addEventListener('message', ({ data }) => {
         const message = readTextureMessage(data);
         if (!message) return;
-        if (message.done) end(blobs.size ? blobs : null);
+        if ('done' in message) end(blobs.size ? blobs : null);
         else if (message.blob) blobs.set(message.name, message.blob);
       });
       worker.addEventListener('error', () => end(null));

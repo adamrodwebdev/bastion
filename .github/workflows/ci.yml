@@ -1,4 +1,4 @@
-# Checks every pull request and every push: lint and format, the builds (site and
+# Checks every pull request and every push: lint, types and format, the builds (site and
 # portals, with the Playgama package and its checks), the translations, the unit tests
 # (what comes from outside is read at the door: saves, address, portals, keys, fields),
 # the campaign bot (all 100 levels must stay winnable in Normal and Easy), and the
@@ -45,6 +45,9 @@ jobs:
 
       - name: Lint (ESLint)
         run: npm run lint
+
+      - name: Types (TypeScript)
+        run: npm run typecheck
 
       - name: Mise en forme (Prettier)
         run: npm run format:check

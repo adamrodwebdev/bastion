@@ -12,6 +12,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les n
 
 ### Ajouté
 
+- Vérification des types du JavaScript par TypeScript (`npm run typecheck`, d'après les commentaires JSDoc), lancée par la CI.
 - Contrôles de qualité : ESLint, Prettier (tout le code formaté une fois), et des parcours de bout en bout avec Playwright sous Chromium et WebKit, sur téléphone et ordinateur (premier niveau gagné, aucun défilement horizontal de 320 à 2560 pixels, réorganisation à 320 × 256). La CI les lance à chaque pull request.
 
 ### Corrigé

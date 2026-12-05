@@ -99,7 +99,10 @@ export class Renderer {
     this._gates = null;
   }
 
-  /** World (tile units) → device pixels transform, as setTransform() arguments. */
+  /**
+   * World (tile units) → device pixels transform, as setTransform() arguments.
+   * @returns {[number, number, number, number, number, number]}
+   */
   _worldTransform(ox = 0, oy = 0) {
     const s = this.scale;
     // Rotated: screen.x = (rows - y) * s, screen.y = x * s (90° clockwise).
@@ -249,6 +252,7 @@ export class Renderer {
    * @param {Array<{col:number,row:number,player:number}>} [ui.cursors] keyboard cursors (two players)
    * @param {boolean} [ui.coop] draw tower owners
    * @param {Array<{index:number, air:boolean}>|null} [ui.telegraph] roads the next wave will take (chevrons)
+   * @param {{col:number,row:number}|null} [ui.hint] tile the coach points at
    */
   render(game, ui = {}) {
     const ctx = this.ctx;

@@ -254,7 +254,7 @@ export class TrainingScript {
 
   /**
    * @param {object} ctx { game, selected, selectedTower, armedType, speed, aiming }
-   * @returns {{key:string, params:object, target?:string, cell?:number[], next?:boolean}|null}
+   * @returns {{key:string, params:object, target?:string, cell?:number[], next?:boolean, raw?:boolean}|null}
    */
   current(ctx) {
     if (this.skipped) return null;

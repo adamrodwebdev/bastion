@@ -130,7 +130,8 @@ const BASE = [
 ];
 
 /** Mastery of each tower: unlocks its fourth (elite) level. */
-const MASTERY = [
+/** @type {Upgrade[]} */
+const MASTERY = /** @type {Array<[string, number, number]>} */ ([
   ['archer', 600, 15],
   ['barracks', 700, 20],
   ['cannon', 800, 25],
@@ -141,7 +142,7 @@ const MASTERY = [
   ['catapult', 1200, 90],
   ['fire', 1200, 110],
   ['storm', 1400, 130],
-].map(([tower, price, stars]) => ({
+]).map(([tower, price, stars]) => ({
   id: `mastery-${tower}`,
   group: 'mastery',
   icon: 'star',

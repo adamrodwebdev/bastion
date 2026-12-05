@@ -94,6 +94,7 @@ export class Priest extends Enemy {
     threat: 2.6,
   };
 
+  /** @param {ConstructorParameters<typeof Enemy>} args */
   constructor(...args) {
     super(...args);
     this.healCooldown = 2;
@@ -260,6 +261,7 @@ export class Necromancer extends Enemy {
     threat: 4,
   };
 
+  /** @param {ConstructorParameters<typeof Enemy>} args */
   constructor(...args) {
     super(...args);
     this.summonCooldown = 3;
@@ -376,6 +378,7 @@ export class Mordrac extends Enemy {
     threat: 90,
   };
 
+  /** @param {ConstructorParameters<typeof Enemy>} args */
   constructor(...args) {
     super(...args);
     this.wardCooldown = 8;

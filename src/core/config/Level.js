@@ -101,6 +101,10 @@ export class Level {
   /**
    * Rocks and water: placed on free cells, mostly away from the road so the
    * best spots stay buildable.
+   * @param {Array<Array<[number,number]>>} paths
+   * @param {{rocks: number, water: number}} chapter
+   * @param {SeededRandom} rng
+   * @returns {{rocks: Array<[number,number]>, water: Array<[number,number]>}}
    */
   static decorate(paths, chapter, rng) {
     const probe = new GameMap({ cols: GRID.cols, rows: GRID.rows, paths });
@@ -114,6 +118,7 @@ export class Level {
     const used = new Set();
     const key = (c, r) => `${c},${r}`;
 
+    /** @type {Array<[number,number]>} */
     const water = [];
     let budget = chapter.water;
     while (budget > 0 && far.length) {
@@ -140,6 +145,7 @@ export class Level {
       }
     }
 
+    /** @type {Array<[number,number]>} */
     const rocks = [];
     const nearShare = Math.round(chapter.rocks * 0.3);
     for (const [list, n] of [
