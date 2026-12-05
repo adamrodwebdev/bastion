@@ -19,6 +19,9 @@ import { LOADERS, LANGUAGE_NAMES } from '../locales/index.js';
  */
 const PORTAL_SAVES = typeof __TARGET__ !== 'undefined' && __TARGET__ === 'playgama';
 
+/** Any portal build (CrazyGames, Poki, Playgama): the portal owns the page around the game. */
+const ON_PORTAL = typeof __TARGET__ !== 'undefined' && __TARGET__ !== 'web';
+
 /**
  * Service container (simple dependency injection).
  * Every service is a single instance shared by the whole app.
@@ -27,7 +30,8 @@ class ServiceContainer {
   constructor() {
     this.storage = new StorageService('bastion-td', PORTAL_SAVES ? null : StorageService.detectBackend());
     this.saves = new SaveManager(this.storage);
-    this.i18n = new I18nService(LOADERS, LANGUAGE_NAMES, 'en');
+    // Portal pages keep the title of their listing ("Bastion Tower Defense"), set by the build.
+    this.i18n = new I18nService(LOADERS, LANGUAGE_NAMES, { pageMeta: !ON_PORTAL });
     this.theme = new ThemeService();
     this.audio = new AudioService();
     this.haptics = new Haptics();
