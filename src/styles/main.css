@@ -4943,8 +4943,10 @@ kbd {
   }
 }
 
-/* Narrow phones: the castle logo alone is the home button, so the header actions always fit. */
-@media (max-width: 479px) {
+/* Narrow screens: the castle logo alone is the home button, so the header actions always fit
+   (from 480 to about 520 px the name, the crowns, the language and three buttons did not:
+   the page scrolled sideways, found by e2e/responsive.spec.js). */
+@media (max-width: 559px) {
   .brand-name {
     display: none;
   }

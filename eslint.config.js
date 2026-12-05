@@ -35,7 +35,7 @@ export default [
     },
   },
   {
-    files: ['scripts/**', 'tests/**', 'build/**', '*.config.js', 'vite.config.js'],
+    files: ['scripts/**', 'tests/**', 'build/**', 'e2e/**', '*.config.js', 'vite.config.js'],
     languageOptions: { globals: { ...globals.node } },
   },
   {

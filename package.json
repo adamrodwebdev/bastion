@@ -24,7 +24,11 @@
     "test": "node scripts/simulate.mjs",
     "test:unit": "node --test --test-concurrency=2 tests/*.test.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "build:standalone": "node scripts/build-standalone.mjs"
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "vue": "^3.5.13"
