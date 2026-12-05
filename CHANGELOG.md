@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les n
 
 ## [Non publié]
 
+## [2.1.0] - 2026-12-05
+
 ### Ajouté
 
 - **Version Playgama** (`npm run package:playgama`) avec le Playgama Bridge SDK v2 : publicités entre deux niveaux et vidéos facultatives, sauvegardes sur la plateforme, langue de la plateforme à chaque lancement, son et pause de la plateforme (y compris pendant les publicités qu'elle lance), messages de niveau. Aucune publicité n'est proposée quand un bloqueur est détecté. Le paquet contrôle les exigences de Playgama et de ses partenaires, et trois couvertures sont peintes par le moteur du jeu (`marketing/playgama/`).
@@ -100,6 +102,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les n
 
 ### Sécurité
 
+- **Vite 6.4.6** (outil de build, absent du jeu livré) : corrige les failles du serveur de développement (GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22) et du `launch-editor` qu'il embarque (GHSA-587h-7wmj-h5pm, GHSA-r825-w8mm-5pxw, GHSA-698v-4r3x-3vcv). `npm audit` ne signale plus rien.
 - **Ce qui vient de l'extérieur est lu à la porte** (règle du 9 novembre 2026) : sauvegardes et réglages, adresse (`?lang=`), langues du navigateur, valeurs des SDK de CrazyGames et de Playgama, messages du worker des textures, champs des réglages, touches du clavier, arguments du robot. Un nombre est un vrai nombre fini dans sa plage, un texte une chaîne nettoyée (caractères invisibles et inversions retirés) dont la longueur est bornée, un nom un élément de sa liste ; rien n'est converti, coupé ni deviné. Les lecteurs sont dans `src/core/input.js`, les limites dans une seule table (`src/core/limits.js`), la même que le `maxlength` du champ des noms.
 - **Sauvegardes** : leur taille est vérifiée avant la lecture (progression 65 536 caractères, réglages 8 192, partie en cours 262 144, pour 18 286, 228 et 13 810 au plus plein), chaque champ est lu à part (un champ abîmé reprend sa valeur par défaut, les autres restent), et la partie en cours est relue en entier. Une sauvegarde illisible est gardée : seul un progrès du joueur (un niveau gagné, un achat, un réglage choisi) la remplace, jamais ce que le jeu note seul. Le jeu n'écrit jamais une partie qu'il ne pourrait pas relire.
 - **Tests unitaires** (`npm run test:unit`, aussi en CI) : 412 tests sous `node:test`, dont les 113 des lecteurs partagés et une table d'entrées hostiles par porte (sauvegardes falsifiées et anciennes, adresse, portails, touches, champs, script du thème, robot).
@@ -171,6 +174,7 @@ Première version.
 - SEO : balises meta, Open Graph, données structurées, sitemap, robots.txt et manifest.
 - Test automatique d'équilibrage (`npm test`).
 
-[Non publié]: https://github.com/adamrodwebdev/bastion/compare/v2.0.0...HEAD
+[Non publié]: https://github.com/adamrodwebdev/bastion/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/adamrodwebdev/bastion/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/adamrodwebdev/bastion/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/adamrodwebdev/bastion/releases/tag/v1.0.0

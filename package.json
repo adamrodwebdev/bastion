@@ -1,6 +1,6 @@
 {
   "name": "bastion-tower-defense",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Bastion — tower defense 100% front-end (Vue 3 + Vite) : campagne de 100 niveaux, histoire, succès, améliorations, coopération et duel à deux sur le même écran. FR/EN, mobile, mode sombre.",
   "author": "adamrodwebdev",
