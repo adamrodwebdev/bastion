@@ -450,6 +450,7 @@ import { LESSONS, lessonById, trainingLevel, TrainingScript, TRAINING_REWARD } f
 import { StoryRepository } from '../core/story/StoryRepository.js';
 import { RewardTicket } from '../services/ads/RewardTicket.js';
 import { services } from '../services/index.js';
+import { FrameSampler } from '../services/FrameSampler.js';
 import AppIcon from './AppIcon.vue';
 import TowerShop from './TowerShop.vue';
 import TowerPanel from './TowerPanel.vue';
@@ -836,6 +837,8 @@ export default {
       lastSync: 0,
       size: '',
       tutorial: null,
+      // Frame-time summaries, only where a portal collects them (Playgama).
+      sampler: null,
     });
     this.levelNumber = this.$store.game.levelNumber;
     this.coop = this.$store.game.track === 'coop';
@@ -860,6 +863,8 @@ export default {
     services.audio?.music('battle', { chapter: this.level.chapter });
   },
   beforeUnmount() {
+    // Left half-way (save and quit, the menu, home): the level is abandoned at the wave reached.
+    if (!this.end) this.reportOutcome('abandoned', 0);
     this.autosave();
     this.$store.savedGame = services.saves.loadGame();
     this.teardown();
@@ -903,6 +908,13 @@ export default {
       }
       this.coop = game.playerCount === 2;
       this.levelNumber = game.level.number;
+      // The portal's level messages name the level (chapter landscape and number, or the lesson).
+      services.ads?.enterLevel(
+        lesson
+          ? { world: 'training', level: lesson.id, resumed: false }
+          : { world: game.level.theme, level: String(game.level.number), resumed: Boolean(resume) },
+      );
+      if (services.ads?.measuresPerformance) this.engine.sampler = markRaw(new FrameSampler());
 
       const renderer = new Renderer(this.$refs.canvas, game.level);
       renderer.setMode(this.$store.theme);
@@ -1002,6 +1014,7 @@ export default {
       services.audio?.music(won ? 'victory' : 'menu');
       services.ads?.levelEnded(won);
       services.ads?.gameplayStop();
+      this.reportOutcome(won ? 'completed' : 'failed', won ? stars : 0);
       const mask = won ? evaluateAchievements(level, runOf(game)) : 0;
       const before = services.saves.achievementsFor(level.number, track);
       const res = services.saves.completeLevel({
@@ -1041,6 +1054,9 @@ export default {
 
     finishTraining(won, stars, score) {
       const id = this.training;
+      services.ads?.levelEnded(won);
+      services.ads?.gameplayStop();
+      this.reportOutcome(won ? 'completed' : 'failed', won ? stars : 0);
       services.audio?.sfx(won ? 'victory' : 'defeat');
       services.audio?.music(won ? 'victory' : 'menu');
       this.$store.toasts.splice(0);
@@ -1231,6 +1247,29 @@ export default {
       });
       const now = performance.now();
       if (now - this.engine.lastSync > 100) this.sync(now);
+      const sampler = this.engine.sampler;
+      if (sampler) {
+        // Only the play counts: a pause, the result panel or a hidden tab cut the measure.
+        sampler.frame(now, !this.paused && !this.end && !document.hidden);
+        if (sampler.ready) services.ads?.performanceSample(sampler.take(now));
+      }
+    },
+
+    /**
+     * How the level ended, for the portal's analytics.
+     * @param {'completed' | 'failed' | 'abandoned'} result
+     * @param {number} stars
+     */
+    reportOutcome(result, stars) {
+      const { game } = this.engine;
+      if (!game) return;
+      services.ads?.levelOutcome({
+        result,
+        mode: this.training ? 'training' : this.coop ? 'coop' : 'solo',
+        wave: game.waves.current,
+        waves: game.waves.total,
+        stars,
+      });
     },
 
     /** Copies what the template needs (throttled: Vue does not re-render 60 times per second). */

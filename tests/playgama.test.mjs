@@ -14,7 +14,7 @@ import { MemoryBackend } from './helpers.mjs';
  * recorded.
  * @param {{ language?: unknown, progress?: boolean }} [opts]
  */
-function fakeBridge({ language = 'en', progress = true } = {}) {
+function fakeBridge({ language = 'en', progress = true, analytics = true } = {}) {
   const listeners = new Map();
   const on = (event, fn) => listeners.set(event, [...(listeners.get(event) ?? []), fn]);
   const off = (event, fn) =>
@@ -26,6 +26,10 @@ function fakeBridge({ language = 'en', progress = true } = {}) {
   const bridge = {
     shown: 0,
     messages: [],
+    /** What each message carried (the level it names), or null. */
+    places: [],
+    /** Analytics events sent: [name, data]. */
+    events: [],
     progress: [],
     EVENT_NAME: {
       PAUSE_STATE_CHANGED: 'pause_state_changed',
@@ -39,7 +43,10 @@ function fakeBridge({ language = 'en', progress = true } = {}) {
       isAudioEnabled: true,
       isPaused: false,
       on,
-      sendMessage: (message) => bridge.messages.push(message),
+      sendMessage: (message, place) => {
+        bridge.messages.push(message);
+        bridge.places.push(place ?? null);
+      },
     },
     advertisement: {
       isInterstitialSupported: true,
@@ -58,6 +65,7 @@ function fakeBridge({ language = 'en', progress = true } = {}) {
     storage: { get: (keys) => Promise.resolve(keys.map(() => null)), set: () => Promise.resolve() },
   };
   if (progress) bridge.setGameLoadingProgress = (percent) => bridge.progress.push(percent);
+  if (analytics) bridge.analytics = { send: (name, data) => bridge.events.push([name, data]) };
   return bridge;
 }
 
@@ -206,4 +214,118 @@ describe('Playgama: the level messages follow the level', () => {
     ads.gameplayStart();
     assert.equal(bridge.messages.at(-1), 'level_started');
   });
+});
+
+describe('Playgama: the level messages name the level', () => {
+  const MEADOW_12 = { world: 'meadow', level: '12', resumed: false };
+
+  test('a level started names its chapter landscape and its number', async () => {
+    const bridge = fakeBridge();
+    const ads = await started(bridge);
+    ads.enterLevel(MEADOW_12);
+    ads.gameplayStart();
+    assert.deepEqual(bridge.places.at(-1), { world: 'meadow', level: '12' });
+  });
+
+  test('a new level after a lesson starts afresh (regression: it sent level_resumed)', async () => {
+    const bridge = fakeBridge();
+    const ads = await started(bridge);
+    ads.enterLevel({ world: 'training', level: 't1', resumed: false });
+    ads.gameplayStart();
+    ads.gameplayStop(); // the lesson is left without a result
+    ads.enterLevel(MEADOW_12);
+    ads.gameplayStart();
+    assert.equal(bridge.messages.at(-1), 'level_started');
+  });
+
+  test('a saved game going on is resumed', async () => {
+    const bridge = fakeBridge();
+    const ads = await started(bridge);
+    ads.enterLevel(MEADOW_12);
+    ads.gameplayStart();
+    ads.gameplayStop();
+    ads.enterLevel({ ...MEADOW_12, resumed: true });
+    ads.gameplayStart();
+    assert.equal(bridge.messages.at(-1), 'level_resumed');
+  });
+
+  for (const [label, place] of [
+    ['an unknown world', { world: 'mars', level: '12', resumed: false }],
+    ['a level out of the campaign', { world: 'meadow', level: '101', resumed: false }],
+    ['a level that is a number, not text', { world: 'meadow', level: 12, resumed: false }],
+    ['a prototype key', { world: '__proto__', level: '12', resumed: false }],
+    ['no place at all', null],
+  ]) {
+    test(`${label} is not named in the messages`, async () => {
+      const bridge = fakeBridge();
+      const ads = await started(bridge);
+      ads.enterLevel(place);
+      ads.gameplayStart();
+      assert.equal(bridge.places.at(-1), null);
+    });
+  }
+});
+
+describe('Playgama: how a level ended, in analytics', () => {
+  const PLACE = { world: 'swamp', level: '14', resumed: false };
+  const ABANDONED = { result: 'abandoned', mode: 'solo', wave: 3, waves: 8, stars: 0 };
+
+  test('one level_outcome event with the level and its bounded details', async () => {
+    const bridge = fakeBridge();
+    const ads = await started(bridge);
+    ads.enterLevel(PLACE);
+    ads.levelOutcome(ABANDONED);
+    assert.deepEqual(bridge.events, [['level_outcome', { world: 'swamp', level: '14', ...ABANDONED }]]);
+  });
+
+  for (const [label, change] of [
+    ['an unknown result', { result: 'quit' }],
+    ['an unknown mode', { mode: 'duel' }],
+    ['a wave out of range', { wave: 61 }],
+    ['a fractional wave', { wave: 2.5 }],
+    ['stars as text', { stars: '3' }],
+    ['NaN waves', { waves: Number.NaN }],
+  ]) {
+    test(`${label} sends nothing`, async () => {
+      const bridge = fakeBridge();
+      const ads = await started(bridge);
+      ads.enterLevel(PLACE);
+      ads.levelOutcome({ ...ABANDONED, ...change });
+      assert.deepEqual(bridge.events, []);
+    });
+  }
+
+  test('nothing is sent before the level is known', async () => {
+    const bridge = fakeBridge();
+    const ads = await started(bridge);
+    ads.levelOutcome(ABANDONED);
+    assert.deepEqual(bridge.events, []);
+  });
+});
+
+describe('Playgama: frame-time samples', () => {
+  test('are collected only where Bridge has analytics', async () => {
+    assert.equal((await started(fakeBridge())).measuresPerformance, true);
+    assert.equal((await started(fakeBridge({ analytics: false }))).measuresPerformance, false);
+  });
+
+  test('a sample of numbers goes out as performance_sample', async () => {
+    const bridge = fakeBridge();
+    const ads = await started(bridge);
+    ads.performanceSample({ target_fps: 60, fps_avg: 58.2, frame_count: 1746 });
+    assert.deepEqual(bridge.events, [['performance_sample', { target_fps: 60, fps_avg: 58.2, frame_count: 1746 }]]);
+  });
+
+  for (const [label, sample] of [
+    ['a value that is text', { fps_avg: '60' }],
+    ['an infinite value', { fps_avg: Infinity }],
+    ['no sample', null],
+  ]) {
+    test(`${label} sends nothing`, async () => {
+      const bridge = fakeBridge();
+      const ads = await started(bridge);
+      ads.performanceSample(sample);
+      assert.deepEqual(bridge.events, []);
+    });
+  }
 });

@@ -12,11 +12,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les n
 
 ### Ajouté
 
+- **Version Playgama : mesurer où les joueurs s'arrêtent.** Les messages de niveau envoyés à la plateforme nomment le chapitre et le niveau. Un événement `level_outcome` dit comment chaque niveau se termine (gagné, perdu ou abandonné, la vague atteinte, les étoiles, le mode). Toutes les 30 secondes de jeu actif, un relevé de fluidité (images par seconde, images lentes) part aussi. La version du jeu est déclarée au SDK, pour classer ses rapports d'erreurs. Notre propre site n'envoie rien.
 - Vérification des types du JavaScript par TypeScript (`npm run typecheck`, d'après les commentaires JSDoc), lancée par la CI.
 - Contrôles de qualité : ESLint, Prettier (tout le code formaté une fois), et des parcours de bout en bout avec Playwright sous Chromium et WebKit, sur téléphone et ordinateur (premier niveau gagné, aucun défilement horizontal de 320 à 2560 pixels, réorganisation à 320 × 256). La CI les lance à chaque pull request.
 
 ### Corrigé
 
+- Version Playgama : après une leçon ou un niveau quitté en cours, le niveau suivant s'annonçait comme une reprise (`level_resumed`) au lieu d'un départ (`level_started`).
 - L'en-tête de l'accueil ne déborde plus entre 480 et 560 pixels de large (la page défilait sur le côté) : le nom du jeu laisse la place, le château reste le bouton d'accueil.
 - Gagner sans rien vendre un niveau qui propose le défi « Sans regret » (15 niveaux, dont le 100) bloquait la fin du niveau : la victoire n'était pas enregistrée et le résultat ne s'affichait pas.
 
