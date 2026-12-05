@@ -81,8 +81,15 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les n
 - **Barres de défilement aux couleurs du jeu** (souris et pavé tactile) : une tige dorée dans une rainure de la matière où elle se trouve (fer du cadre, parchemin, bois). Les téléphones gardent leur fine barre d'origine.
 - **Le curseur dit ce qui se clique** : la flèche sur tout le contenu (titres, textes, plaques du HUD, bulles de Gontran), la main sur les seuls boutons, liens, listes et commandes, la barre de texte dans les champs, « interdit » sur une commande désactivée. Sur le plateau, la main n'apparaît que sur une case où un clic agit (une case libre où construire, une tour) et la flèche reste sur les routes, les rochers et l'eau ; le viseur reste quand on vise un pouvoir. Ces règles sont posées une seule fois au début de `main.css`.
 - Les curseurs de volume vont de 0 à 100 % par pas de 5 %, et le pourcentage affiché à côté suit le curseur.
+- **Version Playgama, selon les exigences relues le 5 décembre 2026** :
+  - le jeu choisit seulement où une publicité trouve sa place (entre deux niveaux, jamais dans les deux premiers de la session) ; le Bridge décide seul de leur espacement, sans la pause de 3 minutes que le jeu y ajoutait ;
+  - rien du jeu ne s'affiche avant que le Bridge soit prêt : le titre pré-affiché (en français) est retiré, la page démarre en anglais, et les matières de l'interface sont peintes après le Bridge ;
+  - la barre de chargement du portail suit le chargement du jeu (`setGameLoadingProgress`) jusqu'à `game_ready`.
+- Sur un écran tactile, les listes de touches du clavier (guide du défenseur, Réglages, touches du duel) ne s'affichent plus : on y joue au doigt.
 
 ### Corrigé
+
+- Sur Playgama, quand le portail ne donnait aucune langue (ou une valeur illisible), le jeu prenait celle du navigateur ou le choix enregistré : c'est maintenant l'anglais, comme le demande la plateforme.
 
 - `?lang=constructor` ou `?lang=__proto__` dans l'adresse (et la même valeur glissée dans la liste des langues) affichait toutes les clés de traduction (« settings.title »…) à la place des textes.
 - Un nom de joueur enregistré comme un objet (une sauvegarde abîmée ou modifiée) empêchait le jeu de démarrer : l'écran-titre restait figé.

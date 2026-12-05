@@ -56,7 +56,7 @@
         </label>
       </section>
 
-      <section class="card settings-card">
+      <section class="card settings-card keyboard-only">
         <h2 class="section-title">{{ $t('settings.keys') }}</h2>
         <dl class="keys">
           <div v-for="k in keys" :key="k"><dt>{{ $t('settings.keyList.' + k + '.keys') }}</dt><dd>{{ $t('settings.keyList.' + k + '.what') }}</dd></div>

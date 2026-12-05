@@ -67,7 +67,7 @@ l'écran titre (« Bastion », puis « Tower Defense » sous le logo) et dans le
 |---|---|---|
 | Bridge v2 dans le `<head>`, `bridge.initialize()` attendu avant tout | ✓ | `PlaygamaAdService.init`, démarrage avant le chargement des sauvegardes ; contrôlé par le paquet |
 | `playgama-bridge-config.json` à côté d'`index.html` | ✓ | Émis par le build (interstitiel `between_levels`, récompenses `revive` et `double_crowns`) |
-| Langue de la plateforme à chaque lancement, anglais sinon | ✓ | `platform.language` prioritaire sur le choix enregistré ; langue absente → anglais |
+| Langue de la plateforme à chaque lancement, anglais sinon | ✓ | `platform.language` seul, jamais le navigateur ni le choix enregistré ; langue absente, illisible ou que le jeu n'a pas → anglais (tests) |
 | Choix de la langue compréhensible sans lire | ✓ | Icône globe dans l'en-tête, langues écrites dans leur propre langue |
 | Sauvegardes par `bridge.storage` seulement, une lecture groupée au lancement | ✓ | `BridgeStorage` : un `storage.get` des 3 clés, écritures seulement quand une valeur change ; aucun accès à `localStorage` (vérifié dans Chrome) |
 | Progression conservée (rechargement, rotation, publicité) | ✓ | Partie en cours retrouvée après rechargement (Chrome, faux Bridge) |
@@ -75,9 +75,9 @@ l'écran titre (« Bastion », puis « Tower Defense » sous le logo) et dans le
 | Publicité lancée par Playgama lui-même | ✓ | États `INTERSTITIAL/REWARDED_STATE_CHANGED` suivis en permanence : pause et silence |
 | Son coupé quand la page est cachée | ✓ | Contexte audio suspendu (`visibilitychange`) |
 | Bouton muet | ✓ | En-tête, sur tous les écrans (réglage enregistré) |
-| `game_ready` une fois, au premier écran interactif | ✓ | Après le montage de l'écran titre |
+| Ordre de démarrage : Bridge d'abord, progression du chargement, puis `game_ready` | ✓ | Rien n'est affiché avant le Bridge (`#app` vide, contrôlé par le paquet) ; `setGameLoadingProgress` 40, 70, 90, 100 ; `game_ready` une fois, après le montage de l'écran titre |
 | Messages de niveau | ✓ | `level_started`, `level_paused`, `level_resumed`, `level_completed`, `level_failed` |
-| Interstitiel aux pauses naturelles | ✓ | Entre deux niveaux seulement, jamais avant 2 niveaux terminés dans la session, 3 min au moins entre deux |
+| Interstitiel aux pauses naturelles | ✓ | Entre deux niveaux seulement, jamais avant 2 niveaux terminés dans la session ; l'espacement est laissé au Bridge (aucune pause propre au jeu, étape obligatoire 7, revue du 05/12/2026) |
 | Pas de publicité sous le doigt ; jeu en pause et muet pendant | ✓ | Voile « Publicité en cours… » ; pause et silence |
 | Publicités récompensées facultatives et annoncées | ✓ | « Seconde chance : +5 vies (vidéo) » une fois par niveau, « Doubler les couronnes (vidéo) » ; récompense seulement à l'état `rewarded` |
 | Bloqueur de publicité | ✓ | `checkAdBlock()` au lancement : aucune publicité proposée ni demandée ; une publicité restée « en chargement » est abandonnée au bout de 12 s |

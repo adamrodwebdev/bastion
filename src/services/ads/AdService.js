@@ -41,6 +41,11 @@ export class AdService extends EventEmitter {
   /** Initializes the SDK (never fails: the game goes on without ads). */
   async init() {}
 
+  /**
+   * How far the game's loading has gone, for portals that show their own loading bar.
+   * @param {number} percent from 0 to 100
+   */
+  loadingProgress(percent) {} // eslint-disable-line no-unused-vars
   /** The game is loaded and ready. */
   loadingFinished() {}
   /** The player starts or resumes a game. */

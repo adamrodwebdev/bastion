@@ -94,6 +94,9 @@ function portalPlugin() {
  * the script applying the saved theme before first paint is removed (saves live in
  * `bridge.storage`). The page of Playgama has its own social and search tags: ours
  * (pointing to our site) and the home-screen icon are removed.
+ * Nothing of the game shows before Bridge is initialized (Playgama's startup order): the
+ * pre-rendered title, in French, is removed, and the page starts in English, the
+ * platform's default language, until the player's language is loaded.
  */
 function playgamaPlugin() {
   return {
@@ -103,6 +106,8 @@ function playgamaPlugin() {
     transformIndexHtml(html) {
       return {
         html: html
+          .replace('<html lang="fr">', '<html lang="en">')
+          .replace(/<div id="app">[\s\S]*?<\/main>\s*<\/div>/, '<div id="app"></div>')
           .replace(/ *<!-- Applies the saved theme before first paint[^>]*-->\s*<script>[\s\S]*?<\/script>\n?/, '')
           .replace(/ *<meta (property|name)="(og:[^"]*|twitter:[^"]*|keywords|robots)"[^>]*>\n?/g, '')
           .replace(/ *<link rel="apple-touch-icon"[^>]*>\n?/g, '')

@@ -128,8 +128,10 @@ export class PlaygamaAdService extends AdService {
 
   /** @param {{ bridge?: object }} [host] where the Bridge script put `bridge` */
   constructor(host = globalThis) {
-    // Playgama advises 120–240 s between interstitials (Bridge itself waits 60 s).
-    super(new AdPolicy({ minIntervalMs: 180_000, graceLevels: 2 }))
+    // The game chooses where an ad fits (between two levels, never in the first two of the
+    // session); Bridge alone decides how often, from the portal's rules: Playgama's required
+    // steps forbid a cooldown of the game's own on top of it (a call that comes too early is skipped).
+    super(new AdPolicy({ minIntervalMs: 0, graceLevels: 2 }))
     this.host = host
   }
 
@@ -186,7 +188,17 @@ export class PlaygamaAdService extends AdService {
     return this.#canShow(this.#bridge?.advertisement?.isRewardedSupported === true)
   }
 
+  /** Passes the loading progress to Bridge, which shows the portal's loading bar. */
+  loadingProgress(percent) {
+    const bridge = this.#bridge
+    if (!bridge || typeof bridge.setGameLoadingProgress !== 'function') return
+    if (typeof percent !== 'number' || !Number.isFinite(percent)) return
+    const value = Math.max(0, Math.min(100, Math.round(percent)))
+    quietly(() => bridge.setGameLoadingProgress(value))
+  }
+
   loadingFinished() {
+    this.loadingProgress(100)
     this.#send('game_ready')
   }
 

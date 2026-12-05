@@ -143,12 +143,12 @@
           <article class="card two-card">
             <h3 class="codex-name"><AppIcon name="swords" /> {{ $t('multiplayer.duel') }}</h3>
             <p>{{ $t('multiplayer.duelDesc') }}</p>
-            <p>{{ $t('duel.keysP1') }}</p>
-            <p>{{ $t('duel.keysP2') }}</p>
+            <p class="keyboard-only">{{ $t('duel.keysP1') }}</p>
+            <p class="keyboard-only">{{ $t('duel.keysP2') }}</p>
           </article>
         </div>
-        <h3 class="guide-sub">{{ $t('settings.keys') }}</h3>
-        <dl class="key-list">
+        <h3 class="guide-sub keyboard-only">{{ $t('settings.keys') }}</h3>
+        <dl class="key-list keyboard-only">
           <template v-for="k in keyList" :key="k">
             <dt><kbd class="kbd-inline">{{ $t('settings.keyList.' + k + '.keys') }}</kbd></dt>
             <dd>{{ $t('settings.keyList.' + k + '.what') }}</dd>

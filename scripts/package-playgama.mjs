@@ -62,6 +62,10 @@ const checks = [
   ['Relative paths only', !/(src|href)="\/(?!\/)/.test(html) && !/["'(]\/assets\//.test(code), 'no absolute asset path'],
   ['Bridge v2 first in <head>', /<head>\s*<script src="https:\/\/bridge\.playgama\.com\/v2\/stable\/playgama-bridge\.js"><\/script>/.test(html), 'CDN'],
   ['Bridge config next to index', config !== null, 'playgama-bridge-config.json'],
+  // Startup order: nothing of the game shows before Bridge is initialized.
+  ['Nothing drawn before Bridge', /<div id="app"><\/div>/.test(html) && !/class="seo-about"/.test(html), 'empty #app'],
+  ['Game script not async', !/<script[^>]*\basync\b/.test(html), 'defer, after the Bridge'],
+  ['Page starts in English', html.includes('<html lang="en">'), 'default language'],
   ['No other external request', urls.length === 0, urls.join(' ') || 'Bridge only'],
   ['No external analytics', !/googletagmanager|google-analytics|gtag\(|youtube\.com/.test(code), 'GA4, gtag, YouTube'],
   ['No storage outside Bridge in the page', !/localStorage/.test(html), 'theme script removed'],

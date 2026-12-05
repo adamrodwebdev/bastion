@@ -59,10 +59,12 @@ class ServiceContainer {
    */
   async bootstrap() {
     const settings = this.saves.settings;
-    // Playgama: the interface follows the portal's language at every launch,
-    // English when the game does not have it. The tag is read at the door.
-    const portal = this.ads.localeAuthoritative ? readLanguageTag(this.ads.locale) : null;
-    const locale = portal ? (this.i18n.match(portal) ?? 'en') : this.i18n.detect(settings.locale);
+    // Playgama: the interface follows the portal's language at every launch, English when
+    // the game does not have it or the portal gives none: never the browser's, the address's
+    // or a saved choice (its rule 3.4.2). The tag is read at the door.
+    const locale = this.ads.localeAuthoritative
+      ? (this.i18n.match(readLanguageTag(this.ads.locale)) ?? 'en')
+      : this.i18n.detect(settings.locale);
     await this.i18n.setLocale(locale);
     this.theme.setMode(settings.theme);
     this.audio.setVolumes({ sfx: settings.sfx, music: settings.music });

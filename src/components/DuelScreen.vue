@@ -22,8 +22,8 @@
     <details class="card duel-help">
       <summary>{{ $t('duel.howTo') }}</summary>
       <p>{{ $t('duel.rules') }}</p>
-      <p>{{ $t('duel.keysP1') }}</p>
-      <p>{{ $t('duel.keysP2') }}</p>
+      <p class="keyboard-only">{{ $t('duel.keysP1') }}</p>
+      <p class="keyboard-only">{{ $t('duel.keysP2') }}</p>
     </details>
 
     <div v-if="result" class="modal" role="dialog" aria-modal="true" aria-labelledby="duel-end">

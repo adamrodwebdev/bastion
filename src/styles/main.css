@@ -5825,3 +5825,11 @@ kbd {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keyboard lists (the guide, the settings, the duel's keys) only where a keyboard and a mouse
+   are the controls: a touch screen names touch actions, never keys (Playgama rule 1.4.7). */
+@media not all and (hover: hover) and (pointer: fine) {
+  .keyboard-only {
+    display: none;
+  }
+}
