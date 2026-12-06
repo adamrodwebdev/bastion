@@ -33,7 +33,7 @@ test.describe('no horizontal scroll', () => {
       await page.goto('/');
       if (screen === 'board') {
         await page.getByRole('button', { name: /^Play/ }).click();
-        await expect(page.locator('canvas').first()).toBeVisible();
+        await expect(page.getByRole('application', { name: /^Game board/ })).toBeVisible();
       }
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 800 });
