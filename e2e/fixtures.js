@@ -82,6 +82,7 @@ export { expect };
  * @param {[number, number]} cell column and row
  */
 export async function tileCentre(canvas, grid, [col, row]) {
+  await expect(canvas).toBeVisible();
   const box = await canvas.boundingBox();
   if (!box) throw new Error('the board is not on screen');
   const rotated = box.height > box.width;

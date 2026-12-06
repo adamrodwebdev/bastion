@@ -5,6 +5,9 @@
 
 import { test, expect, tileCentre } from './fixtures.js';
 
+// The board is found by its role and name: the title screen's scene and Gontran's portrait are canvases
+// too, and the title's may still be on screen under the cloth banner (CI's WebKit, 06/12/2026).
+
 const GRID = { cols: 16, rows: 9 };
 /** Level 1's road (layout "snake"): these tiles each watch two of its stretches. */
 /** @type {Array<[number, number]>} */
@@ -18,7 +21,7 @@ test('Play opens level 1 at once, on the board', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /^Play/ }).click();
   await expect(page.getByRole('heading', { name: 'Bastion — Level 1' })).toBeAttached();
-  await expect(page.locator('canvas').first()).toBeVisible();
+  await expect(page.getByRole('application', { name: /^Game board/ })).toBeVisible();
 });
 
 test('a newcomer wins level 1 with three archer towers', async ({ page }, testInfo) => {
@@ -26,7 +29,7 @@ test('a newcomer wins level 1 with three archer towers', async ({ page }, testIn
   test.setTimeout(240_000);
   await page.goto('/');
   await page.getByRole('button', { name: /^Play/ }).click();
-  const board = page.locator('canvas').first();
+  const board = page.getByRole('application', { name: /^Game board/ });
   await expect(board).toBeVisible();
 
   // The ring itself has no size of its own: its buttons are what shows.
